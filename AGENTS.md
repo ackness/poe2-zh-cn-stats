@@ -93,6 +93,7 @@ Every command runs through mise: `mise run <task> [-- args]` for a task in `mise
 `mise exec -- <command>`.
 
 ```sh
+mise trust && mise install --locked
 mise run setup                                   # npm ci without lifecycle scripts (network)
 mise run test                                    # offline tests
 mise run check                                   # tests + byte-identical regeneration of data/CURRENT
