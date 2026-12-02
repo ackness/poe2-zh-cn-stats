@@ -1,0 +1,225 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { pinOf } from '../../src/pobr/pinned.mjs';
+import { buildFactsLocale, projectChinaDisplay, REQUEST_SCHEMA } from '../../src/release/build-facts.mjs';
+import { readZip } from '../../src/release/stored-zip.mjs';
+import { MEMBER, nativeFiles, tablePackage } from '../pobr/official-fixture.mjs';
+
+const CACHE = fileURLToPath(new URL('../../.cache/', import.meta.url));
+const TARGET = { game: 'poe2', game_patch: '9.10', realm: 'international' };
+const SUPPORT = 'GemEffects.SupportText';
+const ACTIVE = 'ActiveSkills.Description';
+const MONSTER = 'MonsterVarieties.Name';
+const CLASS = 'ItemClasses.Name';
+const FIRE = '{0:+d}% to Fire Resistance';
+const DAMAGE = 'Adds {0:d} to {1:d} damage every 2 seconds';
+const STATIC_NAMES = [
+  'zh-CN/base_items', 'zh-CN/classes', 'zh-CN/mods', 'zh-CN/passive_names', 'zh-CN/rare_words',
+  'zh-CN/skills', 'zh-CN/words', 'zh-TW/base_items', 'zh-TW/mods', 'zh-TW/skills',
+].map(name => `i18n/${name}.json`);
+const json = value => Buffer.from(JSON.stringify(value));
+const curation = { schema: 'poe2-display-supplements/v1', entries: [], corrections: [] };
+
+function fixture(t) {
+  fs.mkdirSync(CACHE, { recursive: true });
+  const dir = fs.mkdtempSync(path.join(CACHE, 'test-build-facts-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const write = (name, raw) => {
+    const file = path.join(dir, name);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, raw, { flag: 'wx' });
+    return { file, ...pinOf(raw) };
+  };
+  const descriptions = nativeFiles('international', null, TARGET.game_patch);
+  const factsFiles = {
+    'facts/manifest.json': json({ fixture: 'facts manifest' }),
+    ...Object.fromEntries(Object.entries(descriptions).map(([name, raw]) => [`stat-descriptions/item-descriptions/${name}`, raw])),
+  };
+  const factsSha = pinOf(factsFiles['facts/manifest.json']).sha256;
+  const facts = write('facts.zip', tablePackage({
+    name: 'facts', gamePatch: TARGET.game_patch, realm: TARGET.realm, language: 'Traditional Chinese',
+    localizedDir: 'display-tables/traditional-chinese/', extra: factsFiles,
+    editLock: lock => { lock.sources.default.language = 'English'; },
+    tables: {
+      GemEffects: { Fire: ['[Fire|Fire] support', '[Fire|火焰]輔助'], Broken: ['[Ring|Ring] support', '[Ring|戒指輔助'] },
+      ActiveSkills: { Bolt: ['Bolt', '閃電'], Removed: ['Old bolt', '舊閃電'] },
+      MonsterVarieties: { Wolf: ['Wolf', '野狼'] }, ItemClasses: { Ring: ['Ring', '戒指'], Belt: ['Belt', '腰帶'] },
+    },
+  }).zip);
+  const chinaText = (name, classes) => ({
+    ...write(name + '.zip', tablePackage({
+      name: 'china_text', extra: Object.fromEntries(Object.entries(nativeFiles('china', null, '9.9')).map(([file, raw]) => [MEMBER + file, raw])),
+      tables: { ActiveSkills: { Bolt: ['Bolt', '闪电'], Removed: ['Old bolt', '旧闪电'] }, ...(classes ? { ItemClasses: classes } : {}) },
+    }).zip), tag: 'inputs/9.9-1',
+  });
+  const overlays = {
+    gem_descriptions: { _meta: { schema: 'repoe-gem-descriptions/v1', ...TARGET, facts_manifest_sha256: factsSha },
+      scopes: { [SUPPORT]: { Fire: '[Fire|Fire] support', Broken: '[Ring|Ring] support' }, [ACTIVE]: { Bolt: 'Bolt' } } },
+    item_class_names: { _meta: { schema: 'repoe-item-class-names/v1', ...TARGET }, scopes: { [CLASS]: { Ring: 'Ring', Belt: 'Belt' } } },
+    minions: { _meta: { target_fields: { facts_manifest_sha256: factsSha } }, minions: [{ monster_variety_id: 'Wolf', name: 'Wolf' }] },
+    spectres: { _meta: { target_fields: { facts_manifest_sha256: factsSha } }, minions: [] },
+    stat_descriptions: { _meta: { facts_manifest_sha256: factsSha,
+      descriptions_manifest_sha256: pinOf(descriptions['manifest.json']).sha256, descriptions_sha256: pinOf(descriptions['descriptions.json']).sha256 },
+    scopes: { global: { descriptors: { fire_resistance: { template: FIRE }, wrong_stat: { template: DAMAGE } } } } },
+  };
+  const targetDir = (name, edit = () => {}) => {
+    const docs = structuredClone(overlays);
+    edit(docs);
+    const files = Object.fromEntries(Object.entries(docs).map(([domain, doc]) => {
+      const rel = `overlay/${domain}.json`;
+      return [rel, write(`${name}/${rel}`, json(doc)).sha256];
+    }));
+    const { file, ...manifest } = write(`${name}/manifest.json`, json({ schema_version: 3, poe_version: TARGET.game_patch,
+      languages: [], domains: { overlay: Object.keys(docs) }, files }));
+    return { dir: path.dirname(file), manifest };
+  };
+  const base = [{ src: '历史名称', en: 'Historical name' }];
+  const request = {
+    schema: REQUEST_SCHEMA, game_patch: TARGET.game_patch, facts, target: targetDir('target'),
+    curation: write('curation.json', json(curation)), stat_lines_base: write('stat-lines.json', json(base)),
+    meta_base: write('meta.json', json({})),
+    static_members: Object.fromEntries(STATIC_NAMES.map(name => [name, write(name, json({}))])),
+  };
+  return { request, base, chinaText, targetDir, out: name => path.join(dir, name) };
+}
+
+const archiveOf = built => readZip(built.zip);
+const readMember = (archive, name) => JSON.parse(archive.get(`data/${TARGET.game_patch}/i18n/${name}.json`).raw);
+const cnEvidence = built => built.receipt.rebuilt['i18n/zh-CN/display_texts.json'];
+
+test('facts locale builds a pinned 14-member package with deterministic ZIP and receipt bytes', async t => {
+  const { request, chinaText, out } = fixture(t);
+  request.china_text = [chinaText('china')];
+  const first = await buildFactsLocale(request, out('first'));
+  await buildFactsLocale({ ...request, static_members: Object.fromEntries(Object.entries(request.static_members).reverse()) }, out('second'));
+  assert.deepEqual(fs.readdirSync(out('first')).sort(), ['SHA256SUMS', 'manifest.json', first.asset, 'receipt.json'].sort());
+  for (const name of fs.readdirSync(out('first'))) {
+    assert.deepEqual(fs.readFileSync(path.join(out('first'), name)), fs.readFileSync(path.join(out('second'), name)), name);
+  }
+  const { receipt } = first;
+  assert.equal(receipt.production_ready, false);
+  assert.equal(receipt.adoption, 'not-adopted');
+  assert.equal(receipt.package.sha256, pinOf(first.zip).sha256);
+  assert.deepEqual(Object.keys(receipt.package.index.languages), ['zh-CN', 'zh-TW']);
+  assert.equal(receipt.package.index.languages['zh-CN'].tables['stat_lines.json'].entries, 2);
+  assert.deepEqual(Object.keys(receipt.package.index.languages['zh-TW'].tables), ['base_items.json', 'display_texts.json', 'mods.json', 'skills.json']);
+  assert.deepEqual(receipt.package.index.languages['zh-TW'].fallback, []);
+  const archive = archiveOf(first), manifest = JSON.parse(archive.get('manifest.json').raw);
+  assert.deepEqual(archive.get('manifest.json').raw, first.manifestRaw);
+  assert.equal(manifest.schema, 'pobr-build-data-part/v1');
+  assert.equal(manifest.kind, 'language');
+  assert.deepEqual(manifest.target, TARGET);
+  assert.equal(archive.size, 15);
+  assert.equal(Object.keys(manifest.files).length, 14);
+  assert.equal(Object.values(receipt.members).filter(member => member.role === 'carried-base').length, 10);
+  for (const [member, expected] of Object.entries(manifest.files)) assert.deepEqual(pinOf(archive.get(member).raw), expected);
+  assert.deepEqual(readMember(archive, 'zh-TW/display_texts').scopes[MONSTER], { Wolf: ['Wolf', '野狼'] });
+  assert.deepEqual(readMember(archive, 'zh-TW/display_texts').scopes[ACTIVE], { Bolt: ['Bolt', '閃電'] });
+  assert.deepEqual(receipt.rebuilt['i18n/zh-TW/display_texts.json'].official_tables.target_rejected[SUPPORT],
+    [{ id: 'Broken', source: 0, reason: 'broken-markup' }]);
+});
+
+test('facts locale uses target templates and stat IDs for new entries from China CSD', async t => {
+  const { request, base, chinaText, targetDir, out } = fixture(t);
+  const withChina = { ...request, china_text: [chinaText('china')] };
+  const first = await buildFactsLocale(withChina, out('first'));
+  const archive = archiveOf(first);
+  assert.deepEqual(readMember(archive, 'zh-CN/stat_lines'), [{ src: '火焰抗性 {0:+d}%', en: FIRE }, ...base].sort((a, b) => a.src > b.src ? 1 : -1));
+  const official = readMember(archive, 'zh-CN/_meta').official;
+  assert.equal(official.sources[0].realm, 'china');
+  assert.equal(official.sources[0].source_identity.game_patch, '9.9');
+  assert.equal(official.counts.added, 1);
+  assert.equal(official.counts.skipped_other_stats, 1);
+  assert.deepEqual(readMember(archive, 'zh-CN/display_texts').scopes[ACTIVE], { Bolt: ['Bolt', '闪电'] });
+  assert.equal(cnEvidence(first).item_classes_source.reason, 'china-text-missing-ItemClasses-table-and-no-catalog');
+
+  const changedTarget = targetDir('different-stats', docs => {
+    const { descriptors } = docs.stat_descriptions.scopes.global;
+    delete descriptors.fire_resistance;
+    descriptors.wrong_stat.member_stats = ['first', 'second'];
+  });
+  const second = await buildFactsLocale({ ...withChina, target: changedTarget }, out('second'));
+  const updated = readMember(archiveOf(second), 'zh-CN/stat_lines');
+  assert.equal(updated.some(row => row.en === FIRE), false);
+  assert.ok(updated.some(row => row.en === DAMAGE && row.src === '每 2 秒附加 {1:d} 至 {0:d} 伤害'));
+});
+
+test('facts locale emits both languages without China input and uses the whole official class table when present', async t => {
+  const { request, base, chinaText, out } = fixture(t);
+  const none = await buildFactsLocale(request, out('none'));
+  const absent = archiveOf(none);
+  assert.equal(absent.size, 15);
+  assert.deepEqual(readMember(absent, 'zh-CN/stat_lines'), base);
+  assert.equal(readMember(absent, 'zh-CN/_meta').official, undefined);
+  const zhCN = readMember(absent, 'zh-CN/display_texts');
+  assert.deepEqual(zhCN.scopes[ACTIVE], {});
+  assert.equal(zhCN.scopes[CLASS], undefined);
+  assert.equal(cnEvidence(none).status, 'no-eligible-china-text');
+
+  const china = chinaText('classes', { Ring: ['Ring', '圆环'], Belt: ['Belt ', '旧腰带'] });
+  const official = await buildFactsLocale({ ...request, china_text: [china] }, out('official'));
+  assert.deepEqual(readMember(archiveOf(official), 'zh-CN/display_texts').scopes[CLASS], { Ring: ['Ring', '圆环'] });
+  assert.deepEqual(cnEvidence(official).item_classes_source, { kind: 'china-text-official-tables', adopted: 1, missing: 1 });
+  assert.deepEqual(cnEvidence(official).official_tables.target_rejected[CLASS], [{ id: 'Belt', source: 0, reason: 'english-differs' }]);
+  const twPath = `data/${TARGET.game_patch}/i18n/zh-TW/display_texts.json`;
+  assert.deepEqual(absent.get(twPath).raw, archiveOf(official).get(twPath).raw);
+});
+
+// Exercise the ownership decision with an already loaded synthetic catalog. The archive and frozen
+// lookup are exercised separately by the native catalog tests and the pinned real candidate build.
+test('China class-table ownership blocks the catalog per-ID fallback even when all official rows fail', () => {
+  const classes = new Map([['Ring', 'Ring'], ['Belt', 'Belt'], ['Changed', 'New Name ']]);
+  const target = { manifestPin: { sha256: 'a'.repeat(64) }, targets: new Map([[CLASS, classes], [MONSTER, new Map()]]) };
+  const records = [['Ring', 'Ring', '目录戒指'], ['Belt', 'Belt', '目录腰带'], ['Changed', 'New Name', '旧名']]
+    .map(([id, english, localized]) => ({ table: 'ItemClasses', field: 'Name', id, english, localized,
+      templates: { english: { syntax_valid: true, placeholders: [], hash_slots: 0 } } }));
+  const catalog = {
+    catalog: { game_patch: '9.8', realm: TARGET.realm, locale: 'zh-CN', records },
+    manifest: { files: { 'catalog.json': { sha256: 'b'.repeat(64) } } },
+    lookup: ({ id }) => ({ status: 'translated', text: records.find(record => id === record.id).localized }),
+  };
+  const source = { localized: { source_identity: { game_patch: '9.9' } } };
+  const project = scopes => projectChinaDisplay(TARGET, target, [{ tables: { source, scopes } }], catalog, {});
+  const fallback = project(new Map());
+  assert.equal(fallback.hasItemClasses, false);
+  assert.deepEqual(fallback.projected.sidecar.scopes[CLASS], { Ring: ['Ring', '目录戒指'], Belt: ['Belt', '目录腰带'] });
+  const official = localized => project(new Map([[CLASS, {
+    english: new Map([['Ring', 'Ring'], ['Belt', 'Belt ']]), localized: new Map([['Ring', localized], ['Belt', '旧腰带']]),
+  }]]));
+  const adopted = official('官方戒指');
+  assert.equal(adopted.hasItemClasses, true);
+  assert.deepEqual(adopted.projected.sidecar.scopes[CLASS], { Ring: ['Ring', '官方戒指'] });
+  const rejected = official('[Ring|戒指');
+  assert.equal(rejected.hasItemClasses, true);
+  assert.deepEqual(rejected.projected.sidecar.scopes[CLASS], {});
+  assert.equal(rejected.projected.sidecar.entries.Ring, '目录戒指');
+  assert.deepEqual(rejected.paired.decisions[CLASS].rejected.filter(row => row.id !== 'Changed'), [
+    { id: 'Ring', source: 0, reason: 'broken-markup' }, { id: 'Belt', source: 0, reason: 'english-differs' },
+  ]);
+});
+
+test('facts locale refuses incorrect input pins and missing or substituted static members before writing', async t => {
+  const { request, out, targetDir } = fixture(t);
+  const words = 'i18n/zh-CN/words.json';
+  const { [words]: removed, ...missing } = request.static_members;
+  const badSha = '0'.repeat(64);
+  for (const [name, edit, message] of [
+    ['missing-members', { static_members: missing }, /missing: i18n\/zh-CN\/words\.json/u],
+    ['substituted-member', { static_members: { ...missing, 'i18n/zh-TW/words.json': removed } },
+      /missing: i18n\/zh-CN\/words\.json.*unexpected: i18n\/zh-TW\/words\.json/u],
+    ['rebuilt-member', { static_members: { ...request.static_members, 'i18n/zh-CN/_meta.json': removed } }, /unexpected: i18n\/zh-CN\/_meta\.json/u],
+    ['missing-member-pin', { static_members: { ...request.static_members, [words]: { file: removed.file } } }, /static_members.*expected \{bytes, sha256\}/u],
+    ['wrong-member-pin', { static_members: { ...request.static_members, [words]: { ...removed, sha256: badSha } } }, /static_members.*differs from its pin/u],
+    ['wrong-facts-pin', { facts: { ...request.facts, sha256: badSha } }, /SHA256 mismatch/u],
+    ['missing-target-pin', { target: { dir: request.target.dir } }, /target: expected/u],
+    ['wrong-target-pin', { target: { ...request.target, manifest: { ...request.target.manifest, sha256: badSha } } }, /target\.manifest.*differs from its pin/u],
+    ['wrong-facts-binding', { target: targetDir('wrong-facts', docs => { docs.stat_descriptions._meta.facts_manifest_sha256 = badSha; }) },
+      /stat_descriptions\.json facts_manifest_sha256 differs/u],
+  ]) {
+    await assert.rejects(buildFactsLocale({ ...request, ...edit }, out(name)), message);
+    assert.equal(fs.existsSync(out(name)), false);
+  }
+});

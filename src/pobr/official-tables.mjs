@@ -9,6 +9,8 @@
 // Ids that fail are omitted, never written as null: in PoBR null means "show English", which would
 // block zh-TW from falling back to converted zh-CN. Every reason is counted for the receipt.
 // Realm is recorded apart from language: official zh-CN is China-client text, zh-TW international.
+import { displayTemplate } from '../native-catalog.mjs';
+import { canonical, nativeBytes } from '../native-localization.mjs';
 import { readZip } from '../release/stored-zip.mjs';
 import { strictJson } from '../strict-json.mjs';
 import { HEX64, sha256 as digest } from './pinned.mjs';
@@ -110,19 +112,49 @@ function column(tables, table, field, label) {
  * locale's language and realm (zh-CN: china; zh-TW: international); the default package the same realm.
  */
 export function readOfficialTables(zipRaw, spec, locale) {
+  const archive = readZip(zipRaw, name => name === 'manifest.json' || name.startsWith(spec.default) || name.startsWith(spec.localized));
+  return readOfficialTablePair(archive, spec, locale);
+}
+
+// Check the selected-source binding as well as the shared lock hash. The default and localized
+// source entries name different resources in that lock; matching realm labels alone is not enough.
+// RePoE's default source may omit the language or declare English explicitly.
+const defaultEnglish = source => !Object.hasOwn(source, 'language') || source.language === 'English';
+
+function verifyTableSource(raw, identity, directory, language) {
+  require(raw && digest(raw) === identity.source_lock_sha256, `${directory}: source-lock.json does not match the capture`);
+  const lock = strictJson(raw);
+  const selected = lock?.schema_version === 1 && object(lock.sources) && Object.hasOwn(lock.sources, identity.source)
+    ? lock.sources[identity.source] : null;
+  require(object(selected) && selected.kind === 'official-client-resource-candidate'
+    && ['game', 'realm', 'game_patch'].every(key => selected[key] === identity[key])
+    && (language === 'English' ? defaultEnglish(selected) : selected.language === language)
+    && canonical(selected.acquisition) === canonical(identity.acquisition)
+    && digest(nativeBytes(selected)) === identity.selected_source_sha256,
+  `${directory}: selected source in source-lock.json does not match the table identity`);
+}
+
+// The facts candidate has already bounded the ZIP read and checked its root identity.
+export function readOfficialTablePair(archive, spec, locale, { strictIdentity = false } = {}) {
   const realm = TABLE_REALMS[locale];
   require(realm, `official_tables: no official table source for ${locale}`);
-  const archive = readZip(zipRaw, name => name === 'manifest.json' || name.startsWith(spec.default) || name.startsWith(spec.localized));
   const rootRaw = archive.get('manifest.json')?.raw;
   require(rootRaw, `${spec.asset}: no root manifest.json`);
   const root = strictJson(rootRaw);
   require(object(root) && root.schema === INPUT_SCHEMA && object(root.files), `${spec.asset}: expected a ${INPUT_SCHEMA} manifest`);
+  if (strictIdentity) for (const directory of [spec.default, spec.localized]) {
+    const expected = ['manifest.json', 'source-lock.json', 'tables.json'].map(name => directory + name);
+    const inventory = names => JSON.stringify([...names].filter(name => name.startsWith(directory)).sort());
+    require(inventory(Object.keys(root.files)) === JSON.stringify(expected) && inventory(archive.keys()) === JSON.stringify(expected),
+      `${spec.asset}: ${directory} ZIP and root manifest must list exactly manifest.json, source-lock.json and tables.json`);
+  }
   const english = tablePackage(archive, root.files, spec.default, spec.default_manifest_sha256, 'default', spec.asset);
   const localized = tablePackage(archive, root.files, spec.localized, spec.localized_manifest_sha256, 'localized', spec.asset);
   const identity = localized.manifest.source_identity;
   require(identity.language === LANGUAGES[locale], `${spec.asset}: ${spec.localized} is ${identity.language}, not ${LANGUAGES[locale]}`);
   require(identity.realm === realm, `${spec.asset}: ${spec.localized} is realm ${identity.realm}; official ${locale} needs realm ${realm}`);
-  require(english.manifest.source_identity.realm === realm && english.manifest.source_identity.language == null,
+  const defaultIdentity = english.manifest.source_identity;
+  require(defaultIdentity.realm === realm && (strictIdentity ? defaultEnglish(defaultIdentity) : defaultIdentity.language == null),
     `${spec.asset}: ${spec.default} must be the default (English) tables of the same realm`);
   // Both sides are decoded from one client capture: the same patch and the same source lock. Rows are
   // paired by Id, so a localized package of another version would pair with the wrong English.
@@ -130,16 +162,25 @@ export function readOfficialTables(zipRaw, spec, locale) {
     && typeof identity.game_patch === 'string' && english.manifest.source_identity.game_patch === identity.game_patch
     && (!object(root.target) || root.target.game_patch === undefined || root.target.game_patch === identity.game_patch),
   `${spec.asset}: ${spec.default} and ${spec.localized} must share one game_patch and source_lock_sha256 (one client capture)`);
+  if (strictIdentity) {
+    require(root.target?.realm === realm && identity.game === 'poe2' && english.manifest.source_identity.game === 'poe2',
+      `${spec.asset}: table identity does not match the capture`);
+    for (const [directory, sideIdentity, language] of [[spec.default, defaultIdentity, 'English'], [spec.localized, identity, LANGUAGES[locale]]]) {
+      verifyTableSource(archive.get(`${directory}source-lock.json`)?.raw, sideIdentity, directory, language);
+    }
+  }
   const scopes = new Map();
   for (const scope of spec.scopes) {
     const [table, field] = scope.split('.');
+    if (strictIdentity && realm === 'china' && !Object.hasOwn(english.tables, table) && !Object.hasOwn(localized.tables, table)) continue;
     scopes.set(scope, { english: column(english.tables, table, field, `${spec.asset} ${spec.default}`),
       localized: column(localized.tables, table, field, `${spec.asset} ${spec.localized}`) });
   }
   const side = (directory, pkg) => ({ member: directory, manifest_sha256: pkg.manifestSha256, format: pkg.manifest.format,
     source_identity: { realm: pkg.manifest.source_identity.realm, game_patch: pkg.manifest.source_identity.game_patch,
       source: pkg.manifest.source_identity.source, ...(pkg.manifest.source_identity.language ? { language: pkg.manifest.source_identity.language } : {}),
-      source_lock_sha256: pkg.manifest.source_identity.source_lock_sha256, acquisition: pkg.manifest.source_identity.acquisition } });
+      source_lock_sha256: pkg.manifest.source_identity.source_lock_sha256, acquisition: pkg.manifest.source_identity.acquisition,
+      ...(strictIdentity ? { selected_source_sha256: pkg.manifest.source_identity.selected_source_sha256 } : {}) } });
   return {
     source: { realm, repository: spec.repository, tag: spec.tag, asset: spec.asset, bytes: spec.bytes, sha256: spec.sha256,
       ...(object(root.target) ? { package_target: root.target } : {}),
@@ -197,6 +238,18 @@ export function itemClassTargets(archive, target) {
 const emptyCounts = () => ({ adopted: 0, shadowed: 0, 'not-in-game': 0, 'ambiguous-target': 0, 'ambiguous-id': 0, 'no-default-row': 0,
   'english-differs': 0, untranslated: 0, 'no-han': 0, 'broken-markup': 0 });
 
+// Display tables are not rendered by the CSD template engine. Keep explicit slot identities and
+// signs (including repeated slots), and don't accept an unsupported change in template syntax.
+function slotProblem(english, text) {
+  const en = displayTemplate(english), localized = displayTemplate(text);
+  if (!en.syntax_valid || !localized.syntax_valid) return 'unresolved-template-syntax';
+  const slots = template => template.placeholders.map(({ index_raw, format_raw, sign_raw }) =>
+    JSON.stringify([index_raw, format_raw, sign_raw])).sort();
+  if (en.hash_slots !== localized.hash_slots || JSON.stringify(slots(en)) !== JSON.stringify(slots(localized))) return 'placeholder-mismatch';
+  if ([...en.placeholders, ...localized.placeholders].some(slot => slot.index_raw === '')) return 'implicit-placeholder';
+  return null;
+}
+
 /**
  * Pure core. sources: readOfficialTables() results, newest first; targets: Map scope -> Map id ->
  * target English (null when ambiguous). Returns {scopes, counts, missing}, where `scopes` is
@@ -205,46 +258,51 @@ const emptyCounts = () => ({ adopted: 0, shadowed: 0, 'not-in-game': 0, 'ambiguo
  * Throws on unpaired markup in the target English of a row it would adopt; a localized value with
  * unpaired markup is omitted ('broken-markup').
  */
-export function pairOfficialTables(sources, targets) {
-  const scopes = new Map(), counts = sources.map(() => ({})), missing = {};
-  for (const scope of new Set(sources.flatMap(source => [...source.scopes.keys()]))) {
+export function pairOfficialTables(sources, targets, { candidate = false } = {}) {
+  const scopes = new Map(), counts = sources.map(() => ({})), missing = {}, decisions = {};
+  const selectedScopes = candidate ? targets.keys() : new Set(sources.flatMap(source => [...source.scopes.keys()]));
+  for (const scope of selectedScopes) {
     const rows = new Map(), target = targets.get(scope);
     require(target instanceof Map, `official_tables: no target English for ${scope}`);
+    const adoptedFrom = new Map(), rejected = [];
     sources.forEach((source, index) => {
       const pair = source.scopes.get(scope);
       if (!pair) return;
       const tally = counts[index][scope] = emptyCounts();
-      for (const [id, text] of pair.localized) {
-        const english = target.get(id), own = pair.english.get(id);
+      const ids = candidate ? new Set([...target.keys(), ...pair.localized.keys()]) : pair.localized.keys();
+      for (const id of ids) {
+        const english = target.get(id), own = pair.english.get(id), text = pair.localized.get(id);
         let reason;
         if (rows.has(id)) reason = 'shadowed';
         else if (english === undefined) reason = 'not-in-game';
         else if (english === null) reason = 'ambiguous-target';
         else if (!pair.english.has(id)) reason = 'no-default-row';
+        else if (!pair.localized.has(id)) reason = 'no-localized-row';
         else if (text === undefined || own === undefined) reason = 'ambiguous-id';
         else if (own !== english) reason = 'english-differs';
         else if (typeof text !== 'string' || !text.trim() || text === english) reason = 'untranslated';
         else if (!han(text)) reason = 'no-han';
         else {
-          // Broken markup in the target English is a new form or a producer bug: fail loudly. A
-          // localized value with broken markup (client typos such as the zh-TW herald_of_blood
-          // "[BloodLoss|失血影響。" and frost_darts "[Projectile|Projectiles|投射物]") is omitted like
-          // any other unusable row.
           const problem = markupProblem(english);
-          require(!problem, `official_tables: ${scope} ${id} has ${problem} markup in its English: ${JSON.stringify(english)}`);
-          if (markupProblem(text)) reason = 'broken-markup';
-          else {
+          if (!candidate) require(!problem, `official_tables: ${scope} ${id} has ${problem} markup in its English: ${JSON.stringify(english)}`);
+          reason = problem ? 'broken-target-markup' : markupProblem(text) ? 'broken-markup' : candidate ? slotProblem(english, text) : null;
+          if (!reason) {
             rows.set(id, [english, text]);
+            if (candidate) adoptedFrom.set(id, index);
             reason = 'adopted';
           }
         }
-        tally[reason]++;
+        tally[reason] = (tally[reason] ?? 0) + 1;
+        if (candidate && !['adopted', 'shadowed'].includes(reason)) rejected.push({ id, source: index, reason });
       }
     });
-    // A scope official_tables owns but fills with nothing would silently drop every catalog row of it.
-    require(rows.size > 0, `official_tables: ${scope} adopts no row (wrong package, scope or game package?)`);
-    scopes.set(scope, new Map([...rows].sort(([a], [b]) => compare(a, b))));
-    missing[scope] = [...target.keys()].filter(id => target.get(id) !== null && !rows.has(id)).length;
+    // Historical mode must not silently replace a catalog scope with an empty official layer.
+    if (!candidate) require(rows.size > 0, `official_tables: ${scope} adopts no row (wrong package, scope or game package?)`);
+    if (rows.size || !candidate) scopes.set(scope, new Map([...rows].sort(([a], [b]) => compare(a, b))));
+    const missingIds = [...target.keys()].filter(id => target.get(id) !== null && !rows.has(id));
+    missing[scope] = missingIds.length;
+    if (candidate) decisions[scope] = { adopted_from: Object.fromEntries([...adoptedFrom].sort(([a], [b]) => compare(a, b))),
+      missing: missingIds.sort(compare), ambiguous_target: [...target.keys()].filter(id => target.get(id) === null).sort(compare), rejected };
   }
-  return { scopes, counts, missing };
+  return { scopes, counts, missing, ...(candidate ? { decisions } : {}) };
 }

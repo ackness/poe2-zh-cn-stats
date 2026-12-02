@@ -14,7 +14,7 @@ description = "Run the offline translation and source-provenance regression test
 run = "npm test"
 
 [tasks.check]
-description = "Run tests, then verify current source hashes and byte-identical offline regeneration"
+description = "Run offline tests and verify the current locale base pins and display curation"
 run = ["npm test", "npm run check"]
 
 [tasks.report]
@@ -33,10 +33,30 @@ run = "node src/cli.mjs native-check"
 description = "Package release/<patch>.json's pinned language publication as pobr-locale-<patch>.zip + receipt.json (and its declared support display) under .cache/release/ (--config, --check, --fetch, --check-release)"
 run = "node src/release/build.mjs"
 
+[tasks."release:build-facts"]
+description = "Build a local pobr-locale-<patch>.zip candidate directly from a pinned RePoE facts ZIP, a no-locale PoBR target directory, optional China-derived ZIPs, curation and pinned base inputs; --request FILE --out .cache/FRESH"
+run = "node --max-old-space-size=6144 src/release/build-facts.mjs"
+
+[tasks."release:historical-replay"]
+description = "Rebuild and compare the archived locale Releases and pinned regeneration recipes in an isolated checkout"
+run = "node src/release/historical-replay.mjs"
+
 [tasks."release:regenerate"]
 description = "Rebuild every member of release/regenerate/<patch>.json's config from pinned producer inputs and compare it byte for byte (--recipe, --fetch, --out, --keep-work)"
 # The official stat-line layer parses a ~200 MB native descriptions package per source (about 1.3 GB RSS).
 run = "node --max-old-space-size=6144 src/release/regenerate.mjs"
+
+[tasks."locale:publish"]
+description = "Build, dry-run or publish locale/<patch>-<n> from unified RePoE facts, auto-discovered China-text Releases, config/locale-base.json and pobr-pack (--patch, --facts, --china-text, --pobr-repo, --dry-run, --yes)"
+run = "node --max-old-space-size=6144 src/release/locale-publish.mjs"
+
+[tasks."locale:dispatch-guard"]
+description = "Verify an incoming repoe-facts-published tag against GitHub Releases and skip stale facts/patches without downgrading"
+run = "node src/release/dispatch.mjs guard"
+
+[tasks."locale:dispatch"]
+description = "Verify a published locale/<patch>-<m> Release and dispatch pobr-locale-published to ackness/pobr (--result FILE | --locale TAG --facts TAG, --dry-run)"
+run = "node src/release/dispatch.mjs dispatch"
 
 [tasks."release:publish"]
 description = "Stage the release:build package as the locale/<patch>-<n> GitHub Release and print the plan; --yes tags, pushes and creates the Release (--config, --dry-run, --reuse)"
@@ -45,6 +65,10 @@ run = "node src/release/publish.mjs"
 [tasks."pobr:display-texts"]
 description = "Project a pinned native catalog into PoBR's display_texts.json; --request FILE --out .cache/FRESH"
 run = "node src/pobr/display-texts.mjs"
+
+[tasks."pobr:facts-display"]
+description = "Build local display-text candidates from a pinned RePoE facts ZIP and optional China-derived ZIPs; --request FILE --out .cache/FRESH"
+run = "node src/pobr/facts-display.mjs"
 
 [tasks."pobr:names"]
 description = "Adapt pinned native names into PoBR's three zh-TW ID-keyed sidecars; --request FILE --out .cache/FRESH"

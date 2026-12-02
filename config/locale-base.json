@@ -1,0 +1,129 @@
+{
+  "schema": "pobr-locale-base/v1",
+  "curation": {
+    "path": "curation/display-supplements.json"
+  },
+  "stat_lines_base": {
+    "tag": "locale/0.5.5.8-1",
+    "revision": "bb6f621596a0e0572f802dc5b1b27d88b3b9a246",
+    "path": "inputs/locale-0.5.5.5-3/i18n/zh-CN/stat_lines.json",
+    "bytes": 3876139,
+    "sha256": "5c151fe654359203c350548bdc27ebe89e830918f96d9c4b18de0db5e069bf95"
+  },
+  "meta_base": {
+    "tag": "locale/0.5.5.8-1",
+    "revision": "bb6f621596a0e0572f802dc5b1b27d88b3b9a246",
+    "path": "inputs/locale-0.5.5.5-3/i18n/zh-CN/_meta.json",
+    "bytes": 2312,
+    "sha256": "06b03f89d5641d818341d25fce77513216f17eb44e97f3a39dbb54b5f58c6c53"
+  },
+  "static_members": {
+    "i18n/zh-CN/base_items.json": {
+      "tag": "locale/0.5.5.8-1",
+      "revision": "bb6f621596a0e0572f802dc5b1b27d88b3b9a246",
+      "path": "inputs/locale-0.5.5.5-4/i18n/zh-CN/base_items.json",
+      "bytes": 370795,
+      "sha256": "910c5ebb7af9efe976f01414dfae4bda22132c23c5138eb0cbadaeb5e86e4d53"
+    },
+    "i18n/zh-CN/classes.json": {
+      "tag": "locale/0.5.5.8-1",
+      "revision": "bb6f621596a0e0572f802dc5b1b27d88b3b9a246",
+      "path": "inputs/locale-0.5.5.5-4/i18n/zh-CN/classes.json",
+      "bytes": 1128,
+      "sha256": "6944676a4fd017fde321ee2758992ee4b18a835ce59ed45e6c9708b01a275bed"
+    },
+    "i18n/zh-CN/mods.json": {
+      "tag": "locale/0.5.5.8-1",
+      "revision": "bb6f621596a0e0572f802dc5b1b27d88b3b9a246",
+      "path": "inputs/locale-0.5.5.5-4/i18n/zh-CN/mods.json",
+      "bytes": 93053,
+      "sha256": "8d62bf95d9a54650fff127815580e169f7e83983235a56dc3ed295c9d1a1a76d"
+    },
+    "i18n/zh-CN/passive_names.json": {
+      "tag": "locale/0.5.5.8-1",
+      "revision": "bb6f621596a0e0572f802dc5b1b27d88b3b9a246",
+      "path": "inputs/locale-0.5.5.5-4/i18n/zh-CN/passive_names.json",
+      "bytes": 134582,
+      "sha256": "6becc784be1f24e4b3dbc4ed8a16335c2602b1c90b4e3f73a5c23e5879af26dd"
+    },
+    "i18n/zh-CN/rare_words.json": {
+      "tag": "locale/0.5.5.8-1",
+      "revision": "bb6f621596a0e0572f802dc5b1b27d88b3b9a246",
+      "path": "inputs/locale-0.5.5.5-4/i18n/zh-CN/rare_words.json",
+      "bytes": 124951,
+      "sha256": "ab23836d0f2034914bf799777134cf51482708425c909f7bf713400c67105915"
+    },
+    "i18n/zh-CN/skills.json": {
+      "tag": "locale/0.5.5.8-1",
+      "revision": "bb6f621596a0e0572f802dc5b1b27d88b3b9a246",
+      "path": "inputs/locale-0.5.5.5-4/i18n/zh-CN/skills.json",
+      "bytes": 33008,
+      "sha256": "16eb4a451e3472c0b06fd36f21c6f308b2ebca24287d5c240a1345491c91eb77"
+    },
+    "i18n/zh-CN/words.json": {
+      "tag": "locale/0.5.5.8-1",
+      "revision": "bb6f621596a0e0572f802dc5b1b27d88b3b9a246",
+      "path": "inputs/locale-0.5.5.5-4/i18n/zh-CN/words.json",
+      "bytes": 132463,
+      "sha256": "7ba0c43e90c3909c725f8a563ab169ccfcbcf3b53c05a2748d17d7508cce58cc"
+    },
+    "i18n/zh-TW/base_items.json": {
+      "tag": "locale/0.5.5.8-1",
+      "revision": "bb6f621596a0e0572f802dc5b1b27d88b3b9a246",
+      "path": "inputs/locale-0.5.5.5-4/i18n/zh-TW/base_items.json",
+      "bytes": 375343,
+      "sha256": "67c3db66b47c39e4148eaa365eec8a0050b6eee2a84032fd579d70f5395025aa"
+    },
+    "i18n/zh-TW/mods.json": {
+      "tag": "locale/0.5.5.8-1",
+      "revision": "bb6f621596a0e0572f802dc5b1b27d88b3b9a246",
+      "path": "inputs/locale-0.5.5.5-4/i18n/zh-TW/mods.json",
+      "bytes": 94179,
+      "sha256": "0de2188d6d86d253ced23aa4edb6d090513c9e9831b6abeccaad2e4e4bba317d"
+    },
+    "i18n/zh-TW/skills.json": {
+      "tag": "locale/0.5.5.8-1",
+      "revision": "bb6f621596a0e0572f802dc5b1b27d88b3b9a246",
+      "path": "inputs/locale-0.5.5.5-4/i18n/zh-TW/skills.json",
+      "bytes": 34080,
+      "sha256": "af64e24e26657e9b5bfa11fb186e145c8ff5fbbabf7a80af6b47e681bd0d02bb"
+    }
+  },
+  "catalog": {
+    "archive": {
+      "tag": "handoff/windows-sc-20261101",
+      "revision": "e61f1332e22dcbd199c3265b61b4e597b7da7b37",
+      "path": "handoff/windows-fk-20261101/catalog.zip",
+      "bytes": 17177228,
+      "sha256": "f4bbbd01c5aeea8f8a19b99c7cea67f38550949d5ef8c62e1245304013d129ef"
+    },
+    "supplement": {
+      "tag": "handoff/reviewed-supplements-20261101",
+      "revision": "5d019466678522e1ff3535b27951ad8056498ff8",
+      "path": "handoff/reviewed-supplements-20261101/runtime.zip",
+      "bytes": 1585,
+      "sha256": "989293a62f212f56c2f8e2b26aec6439709d55600f5cb8360d6c9ab5ccc968a8"
+    }
+  },
+  "compat_seed": {
+    "repository": "ackness/repoe",
+    "tag": "handoff/rollback-0.5.5.4.2-20261101",
+    "revision": "86f655bea4d9ca1ea95eec184c4217ca0912cefc",
+    "path": "handoff/rollback-0.5.5.4.2/game-build-part.zip",
+    "bytes": 3699436,
+    "sha256": "c93d17a4bb5f55a531712489a81d3800bf74c43350b6154ee226a0f5b5da4c64"
+  },
+  "target_compiler": {
+    "repository": "ackness/pobr",
+    "revision": null,
+    "crate": "pobr-pack",
+    "rules_path": "rules",
+    "note": "Pin to the merged ackness/pobr master commit SHA once pobr-pack lands; formal --yes requires a pinned revision."
+  },
+  "historical_replay": {
+    "repository": "ackness/poe2-zh-cn-stats",
+    "tag": "locale/0.5.5.8-1",
+    "revision": "bb6f621596a0e0572f802dc5b1b27d88b3b9a246",
+    "note": "Immutable pre-cleanup commit holding legacy inputs/locale-*, release/0.5.5.*.json and release/regenerate/*.json for on-demand historical replay."
+  }
+}

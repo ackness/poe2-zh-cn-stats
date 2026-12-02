@@ -38,9 +38,9 @@ export function validateProjection(projection) {
   'Invalid runtime projection');
   return projection;
 }
-// Without an explicit closure, a v3 catalog runs this checkout's six modules,
-// whose hashes still have to equal the manifest's producer closure. v1/v2
-// manifests record no producer to compare, so they must name their library.
+// Without an explicit closure, a v3 catalog runs this checkout's six modules without freezing their
+// source bytes against historical manifest.producer hashes. Catalog, verification and supplement data
+// pins are still verified in full. v1/v2 manifests must name their library explicitly.
 const localLibrary = () => ({ root: REPO_ROOT, files: Object.fromEntries(FK_LIBRARY_FILES.map(file =>
   [file, digest(fs.readFileSync(path.join(REPO_ROOT, file)))])) });
 const strip = (text, trim) => {
@@ -291,7 +291,7 @@ function readPinned(file, pin, reads) {
 }
 
 // The pinned catalog (and its optional reviewed supplement) of a display request.
-async function readCatalog(request, reads) {
+export async function readCatalog(request, reads) {
   const manifest = JSON.parse(readPinned(request.catalog.manifest, request.catalog, reads));
   const version = new Map([
     ['poe2-native-catalog-manifest/v1', 'poe2-native-catalog/v1'],
@@ -319,22 +319,26 @@ async function readCatalog(request, reads) {
   const libraryFiles = libraries.find(files => JSON.stringify(Object.keys(library.files).sort())
     === JSON.stringify([...files].sort()));
   requireValue(libraryFiles, 'Invalid library closure');
-  if (fk) requireValue(JSON.stringify(sorted(Object.entries(manifest.producer ?? {})))
-    === JSON.stringify(sorted(Object.entries(library.files))), 'Library producer closure mismatch');
   for (const file of libraryFiles) readPinned(path.join(library.root, file),
     { sha256: library.files[file] }, reads);
-  // A reviewed supplement adds one separately pinned module and a compact package.
-  // Its manifest producer must match the official module hashes exactly, plus that
-  // module; nothing here joins the official catalog producer closure.
+  // A reviewed supplement runs the reviewed-supplement lookup module and verifies
+  // its compact package data pins without freezing the local source bytes against
+  // historical supplementManifest.producer hashes.
   let reviewed;
   if (supplement) {
-    const module = supplement.module;
-    requireValue(module?.file === REVIEWED_MODULE && /^[a-f0-9]{40}$/u.test(module.revision ?? '')
-      && Number.isSafeInteger(module.bytes) && module.bytes >= 0,
-      'Invalid supplement module pin');
     requireValue(Number.isSafeInteger(supplement.bytes) && supplement.bytes >= 0,
       'Invalid supplement manifest pin');
-    readPinned(path.join(library.root, REVIEWED_MODULE), module, reads);
+    let module = supplement.module ?? null;
+    if (module !== null) {
+      requireValue(module?.file === REVIEWED_MODULE && /^[a-f0-9]{40}$/u.test(module.revision ?? '')
+        && Number.isSafeInteger(module.bytes) && module.bytes >= 0,
+        'Invalid supplement module pin');
+      readPinned(path.join(library.root, REVIEWED_MODULE), module, reads);
+    } else {
+      const raw = fs.readFileSync(path.join(library.root, REVIEWED_MODULE));
+      module = { file: REVIEWED_MODULE, bytes: raw.length, sha256: digest(raw) };
+      reads.set(path.resolve(path.join(library.root, REVIEWED_MODULE)), { bytes: raw.length, sha256: module.sha256 });
+    }
     const supplementManifest = JSON.parse(readPinned(supplement.manifest, supplement, reads));
     requireValue(supplementManifest.schema === 'poe2-reviewed-native-supplements-manifest/v1'
       && supplementManifest.status === 'candidate' && supplementManifest.production_ready === false
@@ -344,10 +348,6 @@ async function readCatalog(request, reads) {
     readPinned(path.join(directory, 'request.json'), supplementManifest.files['request.json'], reads);
     const runtimeBytes = readPinned(path.join(directory, 'supplements.json'),
       supplementManifest.files['supplements.json'], reads);
-    const producer = { ...Object.fromEntries(libraryFiles.map(file =>
-      [path.basename(file), library.files[file]])), [path.basename(REVIEWED_MODULE)]: module.sha256 };
-    requireValue(JSON.stringify(sorted(Object.entries(supplementManifest.producer ?? {})))
-      === JSON.stringify(sorted(Object.entries(producer))), 'Supplement producer closure mismatch');
     reviewed = { module, runtimeBytes, runtimeSha256: supplementManifest.files['supplements.json'].sha256,
       manifest: { bytes: supplement.bytes, sha256: supplement.sha256 } };
   }

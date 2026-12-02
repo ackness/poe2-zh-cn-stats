@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { readFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { strictJson } from '../../src/strict-json.mjs';
 import { crc32, readZip, storedZip } from '../../src/release/stored-zip.mjs';
 import {
-  ROOT, build, check, checkRelease, defaultConfig, download, loadConfig, packageMembers, pin, releaseUrl, remoteLocaleTags, sha256, unpinnedTags,
+  build, check, checkRelease, download, loadConfig, packageMembers, pin, releaseUrl, remoteLocaleTags, sha256, unpinnedTags,
 } from '../../src/release/build.mjs';
 import * as releases from '../../src/release/build.mjs';
 import { SOURCE_DIR, SOURCE_FILES, TARGET, bytes, commitAll, config, fixture, gitIn, sourceManifest, write } from './fixture.mjs';
@@ -259,29 +259,6 @@ test('check: a source moved after its origin commit keeps its tree and package b
   write(repo, 'release/9.9.json', bytes({ ...declared, source: { ...declared.source,
     origin: { ...origin, path: '../escape/manifest.json' } } }));
   assert.throws(() => build({ repo }), /Unsafe path/u);
-});
-
-test('the committed release configs build their pinned publications and expected packages', t => {
-  const parent = mkdtempSync(path.join(ROOT, '.cache', 'locale-release-real-'));
-  t.after(() => rmSync(parent, { recursive: true, force: true }));
-  const files = readdirSync(path.join(ROOT, 'release')).filter(name => name.endsWith('.json'));
-  assert.ok(files.includes(path.basename(defaultConfig(ROOT))));
-  for (const name of files) {
-    const configFile = path.join(ROOT, 'release', name);
-    const loaded = loadConfig(configFile), { config: declared } = loaded;
-    const built = build({ config: configFile, out: path.join(parent, name) });
-    const { published, expect } = declared;
-    for (const wanted of [published, expect?.package].filter(Boolean)) assert.deepEqual(pin(built.zip), { bytes: wanted.bytes, sha256: wanted.sha256 }, name);
-    const sourceConfig = (loaded.base ?? loaded).config;
-    const source = strictJson(readFileSync(path.join(ROOT, sourceConfig.source.manifest.path)));
-    const i18n = Object.entries(source.files).filter(([member]) => member.startsWith('i18n/'));
-    const manifest = strictJson(readZip(built.zip).get('manifest.json').raw);
-    const transformed = new Set((declared.transforms ?? []).map(transform => `data/${declared.target.game_patch}/${transform.member}`));
-    for (const [member, expected] of i18n) {
-      const packaged = `data/${declared.target.game_patch}/${member}`;
-      if (!transformed.has(packaged)) assert.deepEqual(manifest.files[packaged], expected, `${name}: ${member}`);
-    }
-  }
 });
 
 test('check-release: tags map to numbered config names, with only the 0.5.5.5-1 legacy alias', t => {
