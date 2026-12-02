@@ -144,6 +144,7 @@ test('local projection invokes pobr-pack with verified compat seed and without l
 test('formal publish rejects preview-only inputs, unauthenticated gh, dirty and off-main before staging', async t => {
   const { repo } = checkout(t);
   const config = loadBaseConfig();
+  config.target_compiler.revision = null;
   write(repo, DEFAULT_BASE_CONFIG, bytes(config));
   const args = { repo, patch, yes: true, runner: unexpected };
   await assert.rejects(runLocalePublish(args), /target_compiler.revision is not pinned/u);
