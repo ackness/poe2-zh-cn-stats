@@ -27,9 +27,7 @@
 
 ## 与 RePoE、PoBR 的关系
 
-RePoE 解码客户端并发布游戏包 `game/<patch>-<n>`；本仓库负责译文、模板与人工补译，发布语言包
-`locale/<patch>-<n>`；PoBR 用 `mise run data:bump` 在 `pipeline/data.lock.json` 里固定这两个 Release 的仓库、
-tag、附件和 SHA-256，运行时只使用打包好的文件。分工和共同约定只在
+RePoE 解码客户端并发布 `facts/<patch>-<n>` 和 `china-text/<patch>-<n>`。本仓库负责译文、模板与人工补译，发布 `locale/<patch>-<n>`。PoBR 在 `pipeline/data.lock.json` 固定数据 Release，运行时使用编译后的数据。分工和共同约定只在
 [PoBR 数据架构](https://github.com/ackness/pobr/blob/master/docs/data-architecture.md)里维护一份；当前跨仓缺口见
 [数据现状](https://github.com/ackness/pobr/blob/master/docs/data-status.md)。
 
@@ -58,7 +56,7 @@ mise run check
 ```
 
 `mise.lock` 固定 Node 版本；`setup` 按 `package-lock.json` 安装依赖并禁用依赖包的生命周期脚本，首次需要联网。
-`check` 运行测试，并离线核对当前交易快照的来源摘要与可重现生成。所有命令都经 mise 执行：有任务的用
+`check` 运行测试，并离线核对语言包基础输入和显示补译。所有命令都经 mise 执行：有任务的用
 `mise run <任务>`，其余用 `mise exec -- <命令>`。
 
 ```sh
@@ -82,30 +80,23 @@ mise run report                # 查看覆盖报告
 
 ```text
 curation/                              人工维护的输入（交易补译、模板、修正、原生补译、显示补译、采集页面）
-data/CURRENT                           当前交易快照的目录名
-data/snapshots/<id>/                   原始交易响应与页面证据（raw/）、词典与报告（generated/）
+config/locale-base.json                语言包发布的固定依赖
+data/                                  本地生成的交易词典快照和当前指针
 reports/                               已提交的可读待办快照，由 workbench 命令生成，不是输入
-release/<patch>[-<n>].json             语言包 Release 的构建配置
-release/regenerate/<patch>[-<n>].json  从固定输入重新生成该包各成员的配方
-inputs/                                配置固定的源字节（只读，与原提交相同）
 src/cli.mjs                            交易词典与原生文本命令入口
 src/trade/                             交易词典：采集、配对、生成与验证
-src/release/                           release:build／release:publish／release:regenerate
+src/release/                           现行语言包发布与历史重放
 src/pobr/                              PoBR 语言文件生产者与历史简中词典生成
-src/*.mjs（其余 7 个）                 原生目录库，路径与字节冻结（见 AGENTS.md）
+src/*.mjs                             原生目录库和补译工作台
 test/<领域>/                           按 src/ 领域分组的离线测试（test/native/ 对应原生目录库）
 docs/                                  数据契约和维护指南
 sources/                               语言来源台账
 .cache/                                本地候选与临时文件，不提交
 ```
 
-哪些可编辑、哪些冻结或生成，以及 7 个原生模块为何冻结在 `src/`，见 [AGENTS.md](AGENTS.md#layout)。
-
 ## 语言包发布
 
-`release:build` 只打包配置固定的源字节，不重新生成；`release:regenerate` 另行从固定输入重新生成各成员并
-逐字节比较；`release:publish` 发布 Release，PoBR 再用 `data:bump` 采用。CI 每次都重建每个已发布的包并与
-Release 逐字节比较。步骤见 [RELEASING.md](RELEASING.md)。`locale/*` 和 `handoff/*` tag 一律不删除、不移动。
+`mise run locale:publish -- --patch <patch>` 自动发现 facts 和国服文本 Release，用固定的 `pobr-pack` 生成目标投影，并暂存语言 ZIP 和回执。维护者可以从 `main` 发布核对通过的语言包。历史输入和配方可用 `mise run release:historical-replay` 重放。见 [RELEASING.md](RELEASING.md)。
 
 ## 来源与权利
 

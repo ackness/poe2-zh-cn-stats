@@ -1,6 +1,6 @@
 # 原生补译工作台
 
-（注：冻结的底层模块 [`src/translation-workbench.mjs`](../src/translation-workbench.mjs) 导出的报告标题仍保留早期命名“原件补译工作表”，文档中统一称“原生”与“补译工作台”。）
+（注：底层模块 [`src/translation-workbench.mjs`](../src/translation-workbench.mjs) 导出的报告标题仍保留早期命名“原件补译工作表”，文档中统一称“原生”与“补译工作台”。）
 
 `curation/native-translations.json` 保存人工或 agent 的补译，原始官方 catalog 保持不可变。
 `reports/native-translation-worklist.json` 是已提交的可读待办清单快照；它记录输入 catalog 的摘要，

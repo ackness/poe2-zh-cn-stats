@@ -1,5 +1,8 @@
 node_modules/
 .cache/
+/inputs/locale-*/
+/data/CURRENT
+/data/snapshots/
 .env
 .env.*
 .DS_Store

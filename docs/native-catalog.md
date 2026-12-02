@@ -124,7 +124,7 @@ v2 初批固定证据的模块闭包是 `native-catalog.mjs`、`native-names.mjs
 当前发布目录使用 `poe2-native-catalog-request/v3`、`poe2-native-catalog/v3` 及
 `poe2-native-catalog-manifest/v3`。源码入口仍是 `native-catalog.mjs`，新增的
 `native-catalog-fk-binding.mjs` 与原五模块共同组成六模块 producer／lookup 闭包；
-消费方固定并核验完整六文件，不能混用历史 v1／v2 producer 摘要。
+历史重放使用原检出。当前 v3 读取器校验数据和 FK 绑定，producer 摘要记录来源。
 
 v3 读取 `repoe-localized-tables/v3`，按显式 `stable-key-pinned-fk-structure/v1` 政策，
 在 source default、source localized、target 三个独立命名空间中验证引用闭包。

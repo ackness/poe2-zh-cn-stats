@@ -11,15 +11,14 @@ Node 内置模块。
 以下是 0.5.5.5 的具体做法，其他补丁的清单与计数不同。
 
 `release/regenerate/0.5.5.5.json` 的 `zh-cn-dictionary` 任务固定了 0.5.5.5 用的生成清单
-（`9aba3687` 的 `handoff/locale-generation-shaman-mantle-20261103/input-manifest.json`），CI 每次都用它重新
+（`9aba3687` 的 `handoff/locale-generation-shaman-mantle-20261103/input-manifest.json`），历史重放用它重新
 生成这 9 个文件并与 `inputs/locale-0.5.5.5/` 逐字节比较。要在本地看到具体输入：
 
 ```sh
-mise run release:regenerate -- --fetch --keep-work
+mise run release:historical-replay
 ```
 
-`--keep-work` 保留 `.cache/regenerate/<target>/work/zh-cn-dictionary/`：其中有清单、按清单取到的全部输入和
-生成结果。
+命令会打印历史检出位置。其中 `.cache/regenerate/` 保存各配方的再生回执和 ZIP。
 
 ## 直接运行
 
@@ -57,4 +56,4 @@ mise exec -- node src/pobr/locale-producer.mjs \
 是另一个入口（`pobr:stat-lines`，见 [PoBR 语言文件生产者](pobr-locale-producers.md#词条译文stat_linesjson)）；
 把旧的选取收据喂回这个固定 profile 只是组合，不是重新选取。繁中文件和 `display_texts.json` 不由这里生成。
 
-生成的文件要进入语言包，按 [RELEASING.md](../RELEASING.md#新补丁) 放进新的源目录并发布。
+现行语言包入口与基础文件引用见 [RELEASING.md](../RELEASING.md#新补丁)。
