@@ -32,10 +32,9 @@ All documents are listed in the [docs index](docs/README.md).
 
 ## Relation to RePoE and PoBR
 
-RePoE decodes the client and publishes the game package `game/<patch>-<n>`. This repository owns the
+RePoE decodes the client and publishes `facts/<patch>-<n>` and `china-text/<patch>-<n>` Releases. This repository owns the
 translations, templates and manual curation and publishes the language package `locale/<patch>-<n>`.
-PoBR pins both Releases (repository, tag, asset and SHA-256) in its `pipeline/data.lock.json` with
-`mise run data:bump` and ships only the packaged files. The split and shared conventions are maintained
+PoBR pins its data Releases in `pipeline/data.lock.json` and ships the compiled data. The split and shared conventions are maintained
 once, in [PoBR's data architecture](https://github.com/ackness/pobr/blob/master/docs/data-architecture.md);
 open cross-repository gaps are in [PoBR's data status](https://github.com/ackness/pobr/blob/master/docs/data-status.md).
 
@@ -66,8 +65,7 @@ mise run check
 ```
 
 `mise.lock` pins Node; `setup` installs the dependencies from `package-lock.json` without lifecycle scripts
-and needs the network once. `check` runs the tests and verifies offline that the current trade snapshot's
-sources match their checksums and regenerate byte for byte. Every command runs through mise: `mise run <task>`
+and needs the network once. `check` runs the tests and verifies the locale base pins and display curation offline. Every command runs through mise: `mise run <task>`
 for a task, `mise exec -- <command>` otherwise.
 
 ```sh
@@ -91,33 +89,26 @@ What to edit, by purpose:
 
 ```text
 curation/                       hand-maintained inputs (trade, templates, overrides, native/display supplements, sources)
-data/CURRENT                    current trade dictionary snapshot directory name
-data/snapshots/<id>/            trade dictionary snapshots (raw responses and generated files)
+config/locale-base.json        fixed dependencies for locale publication
+data/                           locally generated trade snapshots and current pointer
 reports/                        committed workbench queues, generated (not an input)
-release/<patch>[-<n>].json      language package configs
-release/regenerate/<patch>[-<n>].json  regeneration recipes for release configs
-inputs/                         source bytes the configs pin (read-only)
 src/cli.mjs                     command entry for the trade dictionary and native text
 src/trade/                      trade dictionary: fetch, pairing, generation, checks
-src/release/                    release:build, release:publish, release:regenerate
+src/release/                    locale publication and historical replay
 src/pobr/                       PoBR locale producers and the historical zh-CN dictionary producer
-src/*.mjs (the other seven)     native catalog library; paths and bytes are frozen (see AGENTS.md)
+src/*.mjs                      native catalog and translation workbench
 test/<domain>/                  offline tests grouped like src/ (test/native/ covers the native library)
 docs/                           contracts and guides (Chinese)
 sources/                        locale provenance ledger
 .cache/                         local candidates and temporary files, not committed
 ```
 
-What is editable, frozen or generated, and why the seven native modules stay frozen at `src/`, is in
-[AGENTS.md](AGENTS.md#layout).
-
 ## Publishing the language package
 
-`release:build` packages only the source bytes a config pins; `release:regenerate` separately rebuilds the
-members from pinned inputs and compares them byte for byte; `release:publish` creates the Release, which
-PoBR then adopts with `data:bump`. CI rebuilds every published package and compares it with its Release on
-every push. The steps are in [RELEASING.md](RELEASING.md). `locale/*` and `handoff/*` tags are never
-deleted or moved.
+`mise run locale:publish -- --patch <patch>` discovers the facts and China-text Releases, builds the target
+projection with the pinned `pobr-pack` and stages the locale ZIP and its receipt. Maintainers can publish the
+verified package from `main`. Historical inputs and recipes remain available through
+`mise run release:historical-replay`. See [RELEASING.md](RELEASING.md).
 
 ## Sources and rights
 

@@ -184,7 +184,11 @@ test('fresh CLI processes replay exactly and never change current/manual inputs'
   const directory = await mkdtemp(path.join(tmpdir(), 'native-cli-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
   const watched = ['data/CURRENT', 'curation/translations.json', 'curation/overrides.json', 'curation/curated.json'];
-  const before = new Map(await Promise.all(watched.map(async name => [name, await readFile(path.join(root, name))])));
+  const readWatched = name => readFile(path.join(root, name)).catch(error => {
+    if (name === 'data/CURRENT' && error.code === 'ENOENT') return null;
+    throw error;
+  });
+  const before = await Promise.all(watched.map(readWatched));
   const args = ['src/cli.mjs', 'native', '--facts', fixture, '--expected-manifest-sha256', await pin(fixture)];
   const one = execFileSync(process.execPath, args, { cwd: root });
   const two = execFileSync(process.execPath, args, { cwd: root });
@@ -198,7 +202,7 @@ test('fresh CLI processes replay exactly and never change current/manual inputs'
   assert.match(execFileSync(process.execPath, check, { cwd: root }).toString(), /verified/u);
   await writeFile(candidate, Buffer.from('changed'));
   assert.throws(() => execFileSync(process.execPath, check, { cwd: root, stdio: 'pipe' }));
-  for (const [name, bytes] of before) assert.deepEqual(await readFile(path.join(root, name)), bytes);
+  assert.deepEqual(await Promise.all(watched.map(readWatched)), before);
 });
 
 test('generation preserves compiler fingerprint and input package bytes', async () => {

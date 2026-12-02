@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { strictJson } from '../../src/strict-json.mjs';
 import { readZip, storedZip } from '../../src/release/stored-zip.mjs';
-import { ROOT, build, check, checkRelease, loadConfig, pin, releaseUrl, sha256 } from '../../src/release/build.mjs';
+import { build, check, checkRelease, loadConfig, pin, releaseUrl, sha256 } from '../../src/release/build.mjs';
 import { releaseBody, coveredBy, stage } from '../../src/release/publish.mjs';
 import { DISPLAY_ASSET, MANIFEST_ASSET, displayInputs, fetchDisplayInputs, regenCommand } from '../../src/release/support-display.mjs';
 import { bytes, commitAll, fixture, write } from './fixture.mjs';
@@ -211,31 +211,4 @@ test('check-release: the published SHA256SUMS must list the rebuilt display', as
   write(repo, 'release/9.9-1.json', releaseConfig(repo, manifestRaw, { published: { tag: 'locale/9.9-1', asset: 'pobr-locale-9.9.zip', ...pin(plain.zip) } }));
   await assert.rejects(checkRelease(build({ repo }), served([[url('SHA256SUMS'), listing], [url('pobr-locale-9.9.zip'), built.zip]])),
     /SHA256SUMS lists support-display\.zh-CN\.json,supportDescriptions\.zh-CN\.json, but the config declares no support display/u);
-});
-
-test('the committed 0.5.5.5-2 config ships the retained display of handoff/support-display-20261101', t => {
-  const file = path.join(ROOT, 'release/0.5.5.5-2.json');
-  const loaded = loadConfig(file), spec = loaded.config.support_display;
-  assert.equal(spec.mode, 'retained');
-  assert.equal(spec.catalog_sha256, 'de57e010c8bf93f18bf557c650d6cdc06d98bc3fbde58049227b31feda9deea6');
-  assert.equal(loadConfig(path.join(ROOT, 'release/0.5.5.5.json')).config.support_display, undefined);
-  const out = path.join(ROOT, '.cache', `support-display-real-${process.pid}`);
-  t.after(() => rmSync(out, { recursive: true, force: true }));
-  const built = build({ config: file, out });
-  assert.deepEqual(pin(built.zip), loaded.config.expect.package);
-  assert.deepEqual(pin(built.display.assetRaw), spec.asset);
-  // PoBR's web test: the display's dictionary commit is the language package's.
-  assert.equal(strictJson(built.display.assetRaw)._meta.source_commit,
-    strictJson(readFileSync(path.join(ROOT, 'inputs/locale-0.5.5.5/i18n/zh-CN/_meta.json'))).source_commit);
-});
-
-test('support_display is retired for new configs: only an already published config declares one', () => {
-  // Gem descriptions now ship as display_texts.json scopes (GemEffects.SupportText,
-  // ActiveSkills.Description) from official client tables. The published -2 and -3 configs keep their
-  // support display and still rebuild through src/release/support-display.mjs.
-  const configs = readdirSync(path.join(ROOT, 'release')).filter(name => name.endsWith('.json')).sort();
-  const declared = configs.map(name => [name, strictJson(readFileSync(path.join(ROOT, 'release', name)))])
-    .filter(([, config]) => config.support_display !== undefined);
-  assert.ok(declared.length > 0);
-  for (const [name, config] of declared) assert.ok(config.published, `${name} declares support_display but is not published`);
 });

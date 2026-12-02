@@ -173,7 +173,7 @@ export function validateOfficialSpec(spec, label) {
  * identity (capture.json SHA-256, index SHA-256, observed executables); the hash chain is the
  * frozen-verified lock evidence, so the receipt is found by its SHA-256, not by a path.
  */
-export async function readOfficialSource(zipRaw, spec, locale) {
+export async function readOfficialSource(zipRaw, spec, locale, { workDir = tmpdir() } = {}) {
   const realm = OFFICIAL_REALMS[locale];
   require(realm, `official: no official stat-line source for ${locale}`);
   const prefix = spec.member;
@@ -193,7 +193,7 @@ export async function readOfficialSource(zipRaw, spec, locale) {
   }
   require(digest(archive.get(`${prefix}manifest.json`).raw) === spec.manifest_sha256,
     `${spec.asset}: ${prefix}manifest.json differs from the pinned manifest_sha256`);
-  const directory = mkdtempSync(path.join(tmpdir(), 'pobr-official-lines-'));
+  const directory = mkdtempSync(path.join(workDir, 'pobr-official-lines-'));
   let read, candidate;
   try {
     for (const name of NATIVE_FILES) writeFileSync(path.join(directory, name), archive.get(prefix + name).raw, { flag: 'wx' });

@@ -6,16 +6,15 @@ GGG／腾讯交易目录、分裂词缀复用和 PoE2DB 补缺组成独立的交
 ## 使用
 
 本地开发统一使用 mise，`mise.toml` 请求 `node = "latest"`，提交的 `mise.lock` 固定实际稳定版本（与 PoBR 对齐），npm 随该 Node 版本提供。
-首次使用先安装 mise，并执行 `mise trust`、`mise install --locked`。显式升级时运行 `mise lock --bump --platform linux-x64,macos-arm64 node`，检查并提交锁文件；不隐式更新 npm 依赖锁或已有数据收据。初次克隆已经带有经过校验的数据快照，离线校验无需访问游戏网站。
+首次使用先安装 mise，并执行 `mise trust`、`mise install --locked`。显式升级时运行 `mise lock --bump --platform linux-x64,macos-arm64 node`，检查并提交锁文件；不隐式更新 npm 依赖锁或已有数据收据。初次克隆后，可用 `npm run refresh` 生成本地快照。历史快照在 `locale/0.5.5.8-1`。
 
 ```sh
 mise run setup
 mise run check
-mise run report
 ```
 
 `setup` 按 `package-lock.json` 安装依赖，不运行依赖包的生命周期脚本；首次安装需要访问 npm registry。
-`check` 顺序运行现有测试和当前快照的离线校验；只跑测试可用 `mise run test`。
+`check` 运行测试，离线验证语言包基础引用和补译。
 GitHub Actions 使用同一份 mise 工具版本和任务入口，不另外维护一套 Node 版本或校验命令。
 命令统一经 mise 执行：有 mise 任务的用 `mise run <任务>`，其余用 `mise exec -- <命令>`。
 
@@ -31,13 +30,13 @@ mise exec -- npm run refresh
 mise exec -- npm run refresh -- --trade-only
 ```
 
-`--trade-only` 生成不含 PoE2DB 证据的新快照，覆盖率可能下降，不会暗中沿用旧页面。每次成功更新会创建独立快照并切换 `data/CURRENT`。旧快照保留，可通过 Git 历史比较。
+`--trade-only` 生成不含 PoE2DB 证据的新快照，覆盖率可能下降，不会暗中沿用旧页面。每次成功更新会创建独立快照并切换 `data/CURRENT`。旧快照保留在本地，可与历史提交里的快照比较。
 
 修改匹配规则或人工修正后，从当前原始响应重建：
 
 ```sh
 mise exec -- npm run build
-mise run check
+mise exec -- node src/cli.mjs check
 mise run report
 ```
 
@@ -45,7 +44,7 @@ mise run report
 
 成功激活还会同步 `curation/translations.json` 补译工作表。新缺口自动加入，已补全和已退出上游目录的条目保留状态与人工内容。快照内保存同一张表，便于追溯；检测到发布期间有人编辑工作表时，不覆盖这些编辑，按报错重新构建。
 
-`mise run check` 先跑测试，再重新核对原始响应的 SHA-256 和字节数，并离线再生成所有产物进行逐字节比较。它不会联网，不会修改数据。GitHub Actions 也只运行离线测试与校验，不定期抓取网站、不自动发布。
+`mise exec -- node src/cli.mjs check` 核对本地快照中原始响应的 SHA-256 和字节数，再离线生成产物进行逐字节比较。
 
 ### 中断恢复
 
@@ -53,7 +52,7 @@ mise run report
 
 ```sh
 mise exec -- npm run build -- --snapshot .cache/candidate-<时间戳>
-mise exec -- npm run check -- --snapshot .cache/candidate-<时间戳>
+mise exec -- node src/cli.mjs check --snapshot .cache/candidate-<时间戳>
 mise exec -- node src/cli.mjs activate --snapshot .cache/candidate-<时间戳>
 ```
 
@@ -119,7 +118,7 @@ data/snapshots/<时间戳>/
 
 ### 固定提交并读取
 
-从选定的完整 Git commit 读取 `data/CURRENT` 与其指向的快照，两者必须来自同一提交。
+从固定的历史提交读取 `data/CURRENT` 与它指向的快照，例如 `locale/0.5.5.8-1`。两者必须来自同一提交。
 可以使用固定 commit 的本地检出或下载原文件；产品构建不要追踪浮动 `main`。
 本节只介绍独立交易词典；PoBR 的完整语言交付使用 `locale/<patch>-<n>` GitHub Release（见 [RELEASING.md](../RELEASING.md)）。
 
@@ -270,7 +269,7 @@ PoE2DB 候选只在规范化空白后的英文**完全一致**、中文候选唯
 - 来源再次缺失时，可重新使用仍匹配同一 ID＋英文的人工补缺；没有人工内容则回到 `pending`。上一次自动译文不会偷偷充当离线兜底。
 - ID 相同但英文变化时，旧行变为 `retired`；新英文仍缺译文则新增 `pending` 行，不自动套用旧翻译。原英文之后重新出现，才可重新使用对应人工记录。
 - 修改或移除某条人工译文后需重新构建。重复行、非中文译文、缺少备注、占位符数量不符会阻止生成，不切换当前快照。相同 ID 的不同英文分支、`|` 后的不同枚举值分别维护。
-- 提交时同时提交根工作表、`data/CURRENT` 和新快照；不能只提交人工修改而让生成数据保持旧版本。Git 快照保留每次完成更新时的状态与内容。
+- 提交审核后的工作表改动。新快照和 `data/CURRENT` 在本地生成。
 
 `unresolved.json` 仍然只列当前未解决项；`curation/translations.json` 则记录持续工作流。`coverage.json` 的 `translation_worklist` 汇总各状态及人工差异数量，它统计的是工作表中的条目，不是整个词典中所有自动翻译。
 

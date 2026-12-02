@@ -1,16 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { historicalBlob } from '../release/historical-fixture.mjs';
 import { strictJson } from '../../src/strict-json.mjs';
 
 // The locale/0.5.5.5-4 publication: official China text before our supplements, and gem descriptions
 // and monster names from official client tables. Only frozen publications are read, so later curation
 // edits cannot change these claims.
-const read = async file => strictJson(await readFile(new URL(`../../inputs/${file}`, import.meta.url)));
-const lines = await read('locale-0.5.5.5-4/i18n/zh-CN/stat_lines.json');
-const cn = await read('locale-0.5.5.5-4/i18n/zh-CN/display_texts.json');
-const tw = await read('locale-0.5.5.5-4/i18n/zh-TW/display_texts.json');
-const meta = await read('locale-0.5.5.5-4/i18n/zh-CN/_meta.json');
+const read = file => strictJson(historicalBlob(`inputs/${file}`));
+const lines = read('locale-0.5.5.5-4/i18n/zh-CN/stat_lines.json');
+const cn = read('locale-0.5.5.5-4/i18n/zh-CN/display_texts.json');
+const tw = read('locale-0.5.5.5-4/i18n/zh-TW/display_texts.json');
+const meta = read('locale-0.5.5.5-4/i18n/zh-CN/_meta.json');
 const WOLF = 'Metadata/Monsters/Wolves/WolfCompanionPlayerSummoned';
 const GEMS = ['GemEffects.SupportText', 'ActiveSkills.Description'];
 const plain = text => text.replace(/\[([^\]|]*)\|([^\]]*)\]/gu, '$2').replace(/\[([^\]|]*)\]/gu, '$1')
@@ -62,8 +62,8 @@ test('table rows: one English per id across locales, never null, only [A] and [A
     { 'GemEffects.SupportText': 611, 'ActiveSkills.Description': 438, 'MonsterVarieties.Name': 648 });
 });
 
-test('every entry of the retired support description asset is in the zh-CN GemEffects.SupportText scope', async () => {
-  const old = (await read('support-display-0.5.5.5/supportDescriptions.zh-CN.json')).entries;
+test('every entry of the retired support description asset is in the zh-CN GemEffects.SupportText scope', () => {
+  const old = (read('support-display-0.5.5.5/supportDescriptions.zh-CN.json')).entries;
   const byEnglish = new Map();
   for (const [english, text] of Object.values(cn.scopes['GemEffects.SupportText'])) byEnglish.set(plain(english), plain(text));
   assert.equal(Object.keys(old).length, 534);

@@ -12,16 +12,16 @@ export const MEMBER = 'stat-descriptions/china/';
 const sha = raw => createHash('sha256').update(raw).digest('hex');
 const pin = raw => ({ bytes: raw.length, sha256: sha(raw) });
 
-// The four native files, resealed for `realm` (and with `evidence` as the acquisition evidence).
-export function nativeFiles(realm = 'china', evidence = null) {
+// The four native files, resealed for a fixture realm, acquisition evidence and optional patch.
+export function nativeFiles(realm = 'china', evidence = null, gamePatch = 'synthetic-test') {
   const files = Object.fromEntries(NAMES.map(name => [name, readFileSync(new URL(name, FIXTURE))]));
-  if (realm === 'international' && !evidence) return files;
+  if (realm === 'international' && !evidence && gamePatch === 'synthetic-test') return files;
   const lock = JSON.parse(files['source-lock.json']);
-  lock.sources.synthetic.realm = realm;
+  Object.assign(lock.sources.synthetic, { realm, game_patch: gamePatch });
   if (evidence) lock.sources.synthetic.acquisition.evidence = evidence;
   const lockRaw = nativeBytes(lock);
   const manifest = JSON.parse(files['manifest.json']);
-  Object.assign(manifest.source_identity, { realm, acquisition: lock.sources.synthetic.acquisition, selected_source_sha256: sha(nativeBytes(lock.sources.synthetic)),
+  Object.assign(manifest.source_identity, { realm, game_patch: gamePatch, acquisition: lock.sources.synthetic.acquisition, selected_source_sha256: sha(nativeBytes(lock.sources.synthetic)),
     source_lock_sha256: sha(lockRaw) });
   manifest.files['source-lock.json'] = pin(lockRaw);
   return { ...files, 'source-lock.json': lockRaw, 'manifest.json': nativeBytes(manifest) };
@@ -47,10 +47,17 @@ export function chinaPackage({ realm = 'china', files = {}, extra = {}, root = p
 // A synthetic input package of display tables: `tables` is {Table: {Id: [english, localized]}} (a
 // localized value of undefined leaves the row out of the localized package). `language` and `realm`
 // go into the localized source identity; `defaultRealm` into the default one. `localizedIdentity`
-// overrides fields of the localized source identity (e.g. another game_patch).
+// overrides the localized manifest identity; `defaultIdentity` overrides the default manifest identity.
+// `editLock` changes the actual locked entries before pinning them, separately from the manifests.
 export function tablePackage({ tables, language = 'Simplified Chinese', realm = 'china', defaultRealm = realm,
-  localizedDir = 'display-tables/simplified-chinese/', extra = {}, tag = 'inputs/9.9-1', scopes, localizedIdentity = {}, gamePatch = '9.9',
-  editTables = () => {} } = {}) {
+  localizedDir = 'display-tables/simplified-chinese/', extra = {}, tag = 'inputs/9.9-1', scopes, localizedIdentity = {}, defaultIdentity = {}, gamePatch = '9.9',
+  editTables = () => {}, editLock = () => {}, name = 'text' } = {}) {
+  const identity = (realm, language) => ({ kind: 'official-client-resource-candidate', game: 'poe2', game_patch: gamePatch, realm,
+    acquisition: { status: 'unreviewed-acquisition-draft', evidence: [] }, ...(language ? { language } : {}) });
+  const sources = { default: identity(defaultRealm), localized: identity(realm, language) };
+  const lock = { schema_version: 1, sources: structuredClone(sources) };
+  editLock(lock);
+  const lockRaw = nativeBytes(lock);
   const side = localized => {
     const doc = Object.fromEntries(Object.entries(tables).map(([table, rows]) => {
       const field = table === 'GemEffects' ? 'SupportText' : table === 'ActiveSkills' ? 'Description' : 'Name';
@@ -58,19 +65,18 @@ export function tablePackage({ tables, language = 'Simplified Chinese', realm = 
         .map(([id, pair], index) => ({ _row: index, values: { Id: id, [field]: pair[localized ? 1 : 0] } })) }];
     }));
     editTables(doc, localized);
-    const tablesRaw = Buffer.from(JSON.stringify(doc)), lockRaw = Buffer.from('{"schema_version":1}');
+    const tablesRaw = Buffer.from(JSON.stringify(doc)), source = localized ? 'localized' : 'default';
     const manifest = Buffer.from(JSON.stringify({ format: localized ? 'repoe-localized-tables/v1' : 'repoe-native-tables/v1',
       files: { 'source-lock.json': pin(lockRaw), 'tables.json': pin(tablesRaw) },
-      source_identity: { game: 'poe2', game_patch: gamePatch, realm: localized ? realm : defaultRealm, source: localized ? 'localized' : 'default',
-        source_lock_sha256: sha(lockRaw), acquisition: { status: 'unreviewed-acquisition-draft', evidence: [] },
-        ...(localized ? { language, ...localizedIdentity } : {}) } }));
+      source_identity: { ...sources[source], source, source_lock_sha256: sha(lockRaw), selected_source_sha256: sha(nativeBytes(lock.sources[source])),
+        ...(localized ? localizedIdentity : defaultIdentity) } }));
     return { manifest, files: { 'manifest.json': manifest, 'source-lock.json': lockRaw, 'tables.json': tablesRaw } };
   };
   const english = side(false), localized = side(true);
   const members = { ...extra };
   for (const [name, raw] of Object.entries(english.files)) members[`display-tables/default/${name}`] = raw;
   for (const [name, raw] of Object.entries(localized.files)) members[localizedDir + name] = raw;
-  const root = Buffer.from(JSON.stringify({ schema: 'repoe-release-input/v1', name: 'text', target: { game: 'poe2', game_patch: gamePatch, realm },
+  const root = Buffer.from(JSON.stringify({ schema: 'repoe-release-input/v1', name, target: { game: 'poe2', game_patch: gamePatch, realm },
     files: Object.fromEntries(Object.entries(members).map(([name, raw]) => [name, pin(raw)])) }));
   const zip = storedZip({ 'manifest.json': root, ...members });
   const tableScopes = { GemEffects: 'GemEffects.SupportText', ActiveSkills: 'ActiveSkills.Description',

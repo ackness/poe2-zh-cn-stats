@@ -12,8 +12,78 @@ PoBR 读取的运行时文件格式。
 
 四个入口都只写入一个新的 `.cache/` 子目录（父目录必须已存在且不含符号链接），
 产出对应文件和 `receipt.json`。`receipt.json` 记录输入摘要、所执行实现的 SHA-256
-和逐条取舍，`adoption` 固定为 `not-adopted`。生成本身不修改任何已发布目录；产物要进入语言包，
-按 [RELEASING.md](../RELEASING.md#新补丁) 放进新的源目录并发布。
+和逐条取舍，`adoption` 固定为 `not-adopted`。现行发布入口和输入来源见 [RELEASING.md](../RELEASING.md#新补丁)。
+
+## 从统一 facts ZIP 生成本地显示候选
+
+```sh
+mise run pobr:facts-display -- --request .cache/request.json --out .cache/fresh-facts-display
+```
+
+请求使用 `pobr-facts-display-request/v1`：
+
+```json
+{
+  "schema": "pobr-facts-display-request/v1",
+  "game_patch": "0.5.5.8",
+  "facts": { "file": "/path/to/repoe-facts-0.5.5.8.zip", "bytes": 42764339, "sha256": "513002453cbc5818461d6ab31de40620d99a8a253eae82f63bf7f31971d6d10e" },
+  "china_text": []
+}
+```
+
+`facts` 是固定字节的国际服统一 ZIP，可以是本地候选，不必已有 `facts/*` Release。可选的
+`china_text` 列出本地国服派生 ZIP，各项为 `{file, bytes, sha256, tag}`；接受 `china-text/<patch>-<n>`
+及历史 `inputs/<patch>-<n>`。`file` 相对当前目录解析。本命令不下载文件、不读取客户端 raw。
+先核对 ZIP pin、根清单 target 和两侧表的来源锁。默认英文表在来源锁和表清单中都可省略语言或明确写 `English`；
+本地化表必须明示对应语言。国服候选包的 realm 必须是 `china`；不会拿国际服的简体或繁体补成国服文字。
+候选按数字补丁号从近到远，比目标更新的不读取；同一补丁优先用
+`china-text` 通道，同一通道优先用较大序号。逐 scope、逐稳定 ID 取第一个源英文与当前英文
+逐字节相同、通过标记和占位符校验的译文。
+
+输出是 `i18n/<locale>/display_texts.json` **原表显示候选**和 `receipt.json`。回执记录源补丁、realm、
+ZIP 及清单 pin、逐 ID 来源索引和未采用原因。没有可用国服来源或没有匹配行时，继续生成繁中及缺口诊断，
+不写空的简中 sidecar。这里只覆盖 `GemEffects.SupportText`、`ActiveSkills.Description`、
+`MonsterVarieties.Name`、`ItemClasses.Name`；未做 PoBR 运行时 ID 集筛选，不生成词条、词典或可发布语言包，
+也不改动历史 `pobr:display-texts` 入口。缺少整张国服表时该 scope 保留缺口，不从其他表推断。
+
+## 从统一 facts ZIP 构建完整的本地语言包
+
+```sh
+mise run release:build-facts -- --request .cache/locale-request.json --out .cache/fresh-locale
+```
+
+先用同一份国际 facts ZIP 执行 PoBR `pobr-pack build`，省略 `--locale`，取得 `data/<patch>/`
+目录。`release:build-facts` 使用其中 PoBR 实际消费的 ID 和词条模板。构建仅从本地读取固定输入，
+包括 Git 历史中的兼容基础层。历史 `game/*` Release 和预装目标语言包的快照都不在输入中。
+
+请求的 `schema` 为 `pobr-locale-facts-request/v1`，`game_patch` 为目标补丁。以下字段中的文件 pin 均含
+`bytes` 和 `sha256`。`facts`、`china_text` 用 `file` 指定本地 ZIP；基础层、curation 和目录归档
+也可以用 `{revision, path, bytes, sha256}` 指定本地 Git blob，其中 `revision` 是完整的提交 SHA。
+相对文件路径从命令运行目录解析。
+
+| 字段 | 内容 |
+| --- | --- |
+| `facts` | `{file, bytes, sha256}`，本次国际 facts ZIP |
+| `target` | `{dir, manifest: {bytes, sha256}}`，`dir` 指向 `data/<patch>/`。manifest 必须是 v3，`languages` 为 `[]`，`files` 中无 `i18n/` 成员。入口验证宝石、类别、召唤物、灵体及 stat descriptions 的 overlay pin，并核对 facts 来源摘要 |
+| `china_text` | 可选的 `{file, bytes, sha256, tag}` 数组，排序及表行匹配同显示候选。每份合格 ZIP 还需含 `stat-descriptions/china/`，其中的来源身份与国服包补丁一致 |
+| `curation` | [`curation/display-supplements.json`](../curation/display-supplements.json) 的 pin |
+| `stat_lines_base`、`meta_base` | 历史简中 `stat_lines.json` 和 `_meta.json` 的 pin。词条底使用 `{src, en}` 行，`_meta.json` 的底须尚未应用 `official` 或 `supplements` |
+| `static_members` | 固定十项。键为 `i18n/<locale>/<name>.json`，值为对应的 pin。简中含 `base_items`、`classes`、`mods`、`passive_names`、`rare_words`、`skills`、`words`，繁中含 `base_items`、`mods`、`skills` |
+| `catalog` | 可选的 `{archive}`，`archive` 固定带原始 `verification.json` 的 v3 简中目录 ZIP。应用已审核补译时，再给出 `supplement`（固定补译 ZIP）和 `supplement_module: {revision, path}`（固定 `src/translation-workbench.mjs`）。本 checkout 必须匹配目录和补译声明的模块摘要 |
+
+入口逐字节沿用十个基础成员，重算简中 `stat_lines.json`、`_meta.json` 及两种语言的 `display_texts.json`。
+简中词条按国服 CSD、历史基础层和已审核 curation 的顺序处理。新增的官方词条须匹配目标英文模板和 stat ID。
+没有国服来源时，兼容基础层与 curation 仍会出包，`_meta.json` 省略 `official`。
+
+国服表负责简中宝石说明和怪物名的官方逐 ID 值。`ItemClasses.Name` 仅在所有合格国服包都缺少整张表时，
+才从固定目录按稳定 ID 和逐字节相同的当前英文回退。一旦有合格国服包含该表，未通过校验的 ID 保留缺口。
+历史简中目录绑定到国际服英文目标，实际观测客户端的补丁和 realm 未认证。目录行仍参与历史 literal 查询和歧义判断。
+繁中逐 ID 文本来自当前国际 facts 的繁中表。
+
+输出目录的父目录需已存在，并且路径中无符号链接。产物包含 `pobr-locale-<patch>.zip`、`manifest.json`、
+`receipt.json` 和 `SHA256SUMS`。ZIP 是 `pobr-build-data-part/v1` 的 `language` 部件，含根清单及 14 个语言成员，
+可交给 PoBR 本地构建。回执记录输入与成员 pin、类别名来源、表覆盖计数及运行时目标上的拒收原因，
+并标记 `adoption: "not-adopted"`、`production_ready: false`。日常发布通过 `locale:publish` 自动建立这些输入。
 
 ## 显示文本：`display_texts.json`
 
@@ -33,23 +103,9 @@ catalog 与投影相关字段：
   仍须保持同一身份。查询库按来源补丁验证 catalog，不给来源重贴目标补丁号。输出的 `game_patch`
   始终取请求的目标；catalog 的 scope 保留来源英文，使用方仍须逐 ID 比较当前英文，英文改变时不采用旧译文，
   literal 则按英文或去掉引用标记后的显示文本查询；跨补丁的显示别名保留空白，空白变化不采用旧译文。
-- `library: {root, files}` 只有 v3 可以省略。省略时执行本 checkout `src/` 下的六个模块
-  （`native-catalog`、`native-names`、`strict-json`、`native-catalog-binding`、
-  `native-localization`、`native-catalog-fk-binding`），以它们的实际 SHA-256 作为
-  闭包，并且 manifest 的 `producer` 必须等于这组摘要；catalog 若由其他版本的模块
-  产出，就传 `library`，`root` 指向该 producer 修订的 checkout。v1／v2 的 manifest
-  不记录 `producer`，无从比对，所以必须显式传 `library`，沿用它们原有的三模块或
-  五模块闭包。
-- v3 还要求 catalog 和 manifest 都固定的原始 `verification.json`。这份字节作为
-  `expected.verification` 交给 `createCatalogLookup`，由库重新校验严格绑定与 FK
-  绑定。验证文件缺失或被改动时，整次导入失败。它只作构建输入，不进入玩家资产。
-- `supplement: {manifest, bytes, sha256, module: {file, bytes, sha256, revision}}`
-  可选，仅用于 v3。`manifest` 指向 `workbench-export` 产出的
-  `poe2-reviewed-native-supplements-manifest/v1`；`module` 固定
-  `src/translation-workbench.mjs` 在其 Git 修订下的字节。补译 manifest 的
-  `producer` 必须等于六个官方模块摘要加该模块摘要。官方闭包与 catalog
-  manifest 的 `producer` 不包含 workbench 模块。库拒绝未审核、跨范围、过期或
-  来源不符的记录时，本入口不写任何输出。空补译表是合法输入，结果与只用官方目录相同。
+- `library: {root, files}` 只有 v3 可以省略。省略时使用当前检出的六个目录模块；显式提供时逐文件校验 pin 并使用指定检出。历史 `producer` 摘要记录产出来源。v1／v2 仍需指定对应的三模块或五模块库。
+- v3 仍要求 catalog 和 manifest 固定原始 `verification.json`。库通过 `createCatalogLookup` 独立校验严格绑定和 FK 绑定，校验文件缺失或不一致会终止构建。
+- v3 可选 `supplement: {manifest, bytes, sha256[, module]}`。`manifest` 指向 `workbench-export` 的 `poe2-reviewed-native-supplements-manifest/v1`。显式 `module: {file, bytes, sha256, revision}` 固定 workbench 模块；省略时使用当前检出。库拒绝未审核、跨范围、过期或来源不符的记录。
 - `projection: {scopes, literals}` 可选，只允许这两个字段；省略时读取并固定
   [`src/pobr/display-projection.json`](../src/pobr/display-projection.json)。
   这个文件只是新候选的默认值：重新生成配方在 `display-texts` 任务里固定自己的
@@ -343,9 +399,4 @@ PoBR 的 `StatLineTemplate` 没有拒绝未知字段，旧版本会忽略 `origi
 
 ## 重放
 
-0.5.5.5 的 `display_texts.json` 由 `release/regenerate/0.5.5.5.json` 的 `zh-cn-display-texts` 任务在 CI 里每次
-重新生成并逐字节比较：catalog 是 `e61f1332` 的 `handoff/windows-fk-20261101/catalog.zip`，补译是
-`5d019466` 的 `handoff/reviewed-supplements-20261101/runtime.zip`，workbench 模块是 `0e7778c4` 的版本，
-其余模块用本 checkout 的（与该 catalog 的 producer 闭包相同，所以这六个模块和
-`src/translation-workbench.mjs` 不能改字节或移动）。繁中三个文件和 `stat_lines.json` 的两层原生选取暂时
-无法重放，原因与退出条件写在配方的 `frozen`／`composed_evidence` 里。
+`mise run release:historical-replay` 使用 `locale/0.5.5.8-1` 原始检出及配方重放历史显示文件。目录和补译来自配方固定的 `handoff/*`，产出与已发布字节比较。无法再生的成员及原因写在历史配方的 `frozen`／`composed_evidence` 中。

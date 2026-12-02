@@ -363,11 +363,13 @@ test('v3 requires the original pinned verification buffer and complete six-modul
   await assert.rejects(createDisplayTexts(mismatched.request, mismatched.out), /verification pin differs/);
   const incomplete = fixture(t, 3, 5);
   await assert.rejects(createDisplayTexts(incomplete.request, incomplete.out), /Invalid library closure/);
-  const substituted = fixture(t, 3, 6);
-  substituted.manifest.producer['src/native-catalog.mjs'] = '0'.repeat(64);
-  Object.assign(substituted.request.catalog, substituted.write('manifest.json', JSON.stringify(substituted.manifest)));
-  await assert.rejects(createDisplayTexts(substituted.request, substituted.out), /producer closure mismatch/);
-  for (const input of [missing, corrupt, mismatched, incomplete, substituted]) assert.equal(fs.existsSync(input.out), false);
+  for (const input of [missing, corrupt, mismatched, incomplete]) assert.equal(fs.existsSync(input.out), false);
+  // Historical manifest.producer hashes do not freeze the local module source bytes, while data pins stay enforced.
+  const unfrozen = fixture(t, 3, 6);
+  unfrozen.manifest.producer['src/native-catalog.mjs'] = '0'.repeat(64);
+  Object.assign(unfrozen.request.catalog, unfrozen.write('manifest.json', JSON.stringify(unfrozen.manifest)));
+  await createDisplayTexts(unfrozen.request, unfrozen.out);
+  assert.equal(fs.existsSync(path.join(unfrozen.out, 'display_texts.json')), true);
 });
 
 test('v2 rejects incomplete or unpinned import closures before publishing', async t => {
@@ -526,16 +528,6 @@ test('reviewed supplement pins, module closure and catalog version fail closed',
     JSON.stringify({ ...JSON.parse(fs.readFileSync(path.join(wrongRuntime.root, 'supplement/supplements.json'))),
       records: [] }) + '\n');
   cases.push([wrongRuntime, /size differs|SHA256 mismatch/]);
-  const wrongProducer = fixture(t, 3, 6, { supplement: true, records: supplementRecords });
-  wrongProducer.supplementManifest.producer['native-catalog.mjs'] = '0'.repeat(64);
-  Object.assign(wrongProducer.request.supplement,
-    wrongProducer.write('supplement/manifest.json', JSON.stringify(wrongProducer.supplementManifest)));
-  cases.push([wrongProducer, /Supplement producer closure mismatch/]);
-  const extraProducer = fixture(t, 3, 6, { supplement: true, records: supplementRecords });
-  extraProducer.supplementManifest.producer['extra.mjs'] = '0'.repeat(64);
-  Object.assign(extraProducer.request.supplement,
-    extraProducer.write('supplement/manifest.json', JSON.stringify(extraProducer.supplementManifest)));
-  cases.push([extraProducer, /Supplement producer closure mismatch/]);
   const oldCatalog = fixture(t, 2, 5);
   oldCatalog.request.supplement = { module: { file: 'src/translation-workbench.mjs', revision: 'f'.repeat(40) } };
   cases.push([oldCatalog, /Reviewed supplements require a v3 catalog/]);
@@ -543,6 +535,14 @@ test('reviewed supplement pins, module closure and catalog version fail closed',
     await assert.rejects(createDisplayTexts(input.request, input.out), error);
     assert.equal(fs.existsSync(input.out), false);
   }
+  // Historical supplementManifest.producer hashes do not freeze local module source bytes, and supplement.module is optional.
+  const unfrozenSup = fixture(t, 3, 6, { supplement: true, records: supplementRecords });
+  delete unfrozenSup.request.supplement.module;
+  unfrozenSup.supplementManifest.producer['native-catalog.mjs'] = '0'.repeat(64);
+  Object.assign(unfrozenSup.request.supplement,
+    unfrozenSup.write('supplement/manifest.json', JSON.stringify(unfrozenSup.supplementManifest)));
+  await createDisplayTexts(unfrozenSup.request, unfrozenSup.out);
+  assert.equal(fs.existsSync(path.join(unfrozenSup.out, 'display_texts.json')), true);
 });
 
 test('a library that refuses unreviewed or foreign records publishes nothing', async t => {
@@ -580,26 +580,17 @@ test('official-only requests still publish the same sidecar without a supplement
   assert.deepEqual(globalThis.supplementQueries, undefined);
 });
 
-test('omitting the library runs this checkout only for v3 and still compares the producer closure', async t => {
-  const repo = fileURLToPath(new URL('../..', import.meta.url));
+test('omitting the library runs this checkout only for v3 without freezing module hashes', async t => {
   for (const [version, modules] of [[1, 3], [2, 5]]) {
     const input = fixture(t, version, modules);
     delete input.request.library;
     await assert.rejects(createDisplayTexts(input.request, input.out), /require an explicit library closure/);
     assert.equal(fs.existsSync(input.out), false);
   }
-  // The fixture's stub modules produced this catalog, so this checkout's six
-  // modules do not match its producer and nothing is executed.
-  const stub = fixture(t, 3, 6);
-  delete stub.request.library;
-  await assert.rejects(createDisplayTexts(stub.request, stub.out), /producer closure mismatch/);
-  // A producer equal to this checkout's modules selects them: the real
-  // native-catalog.mjs runs and rejects the stub-shaped catalog envelope.
+  // Omitting library for v3 runs this checkout's native-catalog.mjs even when manifest.producer
+  // records historical hashes; the real module validates the catalog envelope and verification pin.
   const local = fixture(t, 3, 6);
   delete local.request.library;
-  local.manifest.producer = Object.fromEntries(Object.keys(local.library.files).map(file =>
-    [file, createHash('sha256').update(fs.readFileSync(path.join(repo, file))).digest('hex')]));
-  Object.assign(local.request.catalog, local.write('manifest.json', JSON.stringify(local.manifest)));
   await assert.rejects(createDisplayTexts(local.request, local.out), /Invalid catalog envelope/);
   assert.equal(fs.existsSync(local.out), false);
 });

@@ -1,0 +1,96 @@
+name: Publish PoBR locale
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: PoE2 patch or a published facts/<patch>-<n> tag
+        required: true
+        type: string
+      publish:
+        description: Publish the verified package
+        default: false
+        type: boolean
+  repository_dispatch:
+    types: [repoe-facts-published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-locale-main
+  cancel-in-progress: false
+
+jobs:
+  locale:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          version: '2026.11.12'
+      - name: Configure Git tagger identity
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Verify incoming facts dispatch
+        id: guard
+        if: github.event_name == 'repository_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FACTS_TAG: ${{ github.event.client_payload.facts }}
+          PATCH: ${{ github.event.client_payload.patch }}
+        run: |
+          args=(--facts "$FACTS_TAG" --event-name "$GITHUB_EVENT_NAME" --github-output "$GITHUB_OUTPUT")
+          if [[ -n "$PATCH" ]]; then
+            args+=(--patch "$PATCH")
+          fi
+          mise run locale:dispatch-guard -- "${args[@]}"
+      - name: Build and verify locale
+        id: build
+        if: github.event_name == 'workflow_dispatch' || steps.guard.outputs.proceed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ inputs.target || github.event.client_payload.facts }}
+          PUBLISH: ${{ inputs.publish || github.event_name == 'repository_dispatch' }}
+          RESULT_FILE: .cache/release/locale-publish/result-${{ github.run_id }}-${{ github.run_attempt }}.json
+        run: |
+          if [[ "$TARGET" =~ ^facts/[0-9]+(\.[0-9]+)+-[1-9][0-9]*$ ]]; then
+            args=(--facts "$TARGET")
+          elif [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$TARGET" =~ ^[0-9]+(\.[0-9]+)+$ ]]; then
+            args=(--patch "$TARGET")
+          else
+            printf '%s\n' 'Expected a patch or a published facts tag (dispatch requires a tag).' >&2
+            exit 2
+          fi
+          if [[ "$PUBLISH" == true ]]; then
+            args+=(--yes --result-out "$RESULT_FILE")
+          fi
+          mise run locale:publish -- "${args[@]}"
+          if [[ "$PUBLISH" == true ]]; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Dispatch PoBR patch-sync PR
+        if: steps.build.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          POBR_DISPATCH_TOKEN: ${{ secrets.POBR_DISPATCH_TOKEN }}
+          RESULT_FILE: .cache/release/locale-publish/result-${{ github.run_id }}-${{ github.run_attempt }}.json
+        run: mise run locale:dispatch -- --result "$RESULT_FILE"
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: locale-publish-evidence
+          include-hidden-files: true
+          path: |
+            .cache/release/locale-publish/*/stage/assets/*
+            .cache/release/locale-publish/*/stage/publish-plan.json
+            .cache/release/locale-publish/*/stage/run-metrics.json
+          if-no-files-found: ignore

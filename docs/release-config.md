@@ -1,8 +1,7 @@
-# 语言包配置参考
+# 历史语言包配置参考
 
-`release:build`、`release:publish`、`release:regenerate` 读取的文件格式。发布步骤见
-[RELEASING.md](../RELEASING.md)；三个仓库各自负责什么、PoBR 如何采用 Release，见
-[PoBR 数据架构](https://github.com/ackness/pobr/blob/master/docs/data-architecture.md)。
+以下格式保存在 `locale/0.5.5.8-1` 的固定检出中。使用 `mise run release:historical-replay`
+运行原来的 `release:build` 和 `release:regenerate`。当前发布入口和常青配置见 [RELEASING.md](../RELEASING.md)。
 
 ## 配置文件名与默认配置
 
@@ -79,7 +78,7 @@ v2 包内 `manifest.json` 的 `source` 多出 `transforms`（`id`、`kind`、`me
 `ActiveSkills.Description` 两个 scope 提供（官方客户端表，见
 [PoBR 语言文件生产者](pobr-locale-producers.md#显示文本display_textsjson)的 `official_tables`），英文来自 RePoE
 游戏包的 `overlay/gem_descriptions.json`。旧附件的 534 条与国服官方 `GemEffects.SupportText`（按英文比较，去掉标记后）
-逐条相同，所以不会丢失内容。已发布的 `release/0.5.5.5-2.json`、`release/0.5.5.5-3.json` 仍然声明它，CI 每次都要
+逐条相同，所以不会丢失内容。已发布的 `release/0.5.5.5-2.json`、`release/0.5.5.5-3.json` 仍然声明它，历史重放会
 重建它们，所以下面的构建路径（`src/release/support-display.mjs`、`support-description-projection.mjs`）保留不动。
 测试 `support_display is retired for new configs` 要求每个声明它的配置都已有 `published`。
 
@@ -220,5 +219,4 @@ scope），繁中 3 个冻结，冻结原因与退出条件写在配方里。`re
 ## 冻结的输入
 
 `inputs/` 下的目录是配置固定的源字节，构建不重新生成也不修改它们。其中的 README 和证据可能还写着
-当年的 `handoff/` 路径或旧的 `src/` 路径：那是固定字节的一部分，不要改。要换内容，就新建目录和配置
-（见 [RELEASING.md](../RELEASING.md#换掉已发布的文件)）。
+当年的 `handoff/` 路径或旧的 `src/` 路径：这些引用随原始检出保留。后续语言包使用新的发布序号，见 [RELEASING.md](../RELEASING.md#换掉已发布的文件)。

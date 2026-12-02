@@ -8,6 +8,7 @@ import { entryId, statTemplates, templateProblem, validateSupplements } from '..
 import { createSupplementLines, supplementLines } from '../../src/pobr/supplement-lines.mjs';
 import { storedZip } from '../../src/release/stored-zip.mjs';
 import { officialLayer } from '../../src/pobr/official-lines.mjs';
+import { historicalBlob } from '../release/historical-fixture.mjs';
 import { chinaPackage } from './official-fixture.mjs';
 
 const TARGET = { game: 'poe2', game_patch: '9.9', realm: 'international', locale: 'zh-CN' };
@@ -311,7 +312,7 @@ test('the committed corrections leave the official China-client Shaman row as it
   // 从[Rune|符文]和[Idol|魔偶]上获得[ShamanOnlyMods|纽带]词缀效果. Official text wins over the
   // 羁绊/雕像 used elsewhere, so no correction may replace it.
   const official = { src: '从符文和魔偶上获得纽带词缀效果', en: 'Gain the benefits of Bonded modifiers on Runes and Idols' };
-  const base = JSON.parse(fs.readFileSync(new URL('../../inputs/locale-0.5.5.5-3/i18n/zh-CN/stat_lines.json', import.meta.url)));
+  const base = JSON.parse(historicalBlob('inputs/locale-0.5.5.5-3/i18n/zh-CN/stat_lines.json'));
   assert.deepEqual(base.filter(row => row.en === official.en), [official]);
   const doc = JSON.parse(fs.readFileSync(new URL('../../curation/display-supplements.json', import.meta.url)));
   const result = supplementLines(base, doc, new Map(), { ...TARGET, game_patch: '0.5.5.5' }, GAME);

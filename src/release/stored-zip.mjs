@@ -82,7 +82,7 @@ export function storedZip(members) {
 // Read a classic (non-ZIP64) archive through its central directory and check
 // every member's CRC. Returns Map name -> {raw, method, mode}. With `select`, only the members whose
 // name it accepts are read (a large input package need not be inflated whole); names stay unique.
-export function readZip(archive, select = null) {
+export function readZip(archive, select = null, { maxMemberBytes } = {}) {
   const endAt = archive.length - 22;
   if (endAt < 0 || archive.readUInt32LE(endAt) !== 0x06054b50) {
     throw new Error('Not a comment-free ZIP archive');
@@ -105,9 +105,11 @@ export function readZip(archive, select = null) {
     if (seen.has(name)) throw new Error(`Duplicate ZIP member: ${name}`);
     seen.add(name);
     if (select && !select(name)) continue;
+    if (maxMemberBytes !== undefined && size > maxMemberBytes) throw new Error(`ZIP member exceeds size limit: ${name}`);
     const dataAt = offset + 30 + archive.readUInt16LE(offset + 26) + archive.readUInt16LE(offset + 28);
     const stored = archive.subarray(dataAt, dataAt + compressed);
-    const raw = method === 0 ? Buffer.from(stored) : method === 8 ? inflateRawSync(stored) : null;
+    const inflateOptions = maxMemberBytes === undefined ? undefined : { maxOutputLength: Math.max(1, size) };
+    const raw = method === 0 ? Buffer.from(stored) : method === 8 ? inflateRawSync(stored, inflateOptions) : null;
     if (raw === null || raw.length !== size || crc32(raw) !== crc) throw new Error(`Corrupt ZIP member: ${name}`);
     members.set(name, { raw, method, mode });
   }
