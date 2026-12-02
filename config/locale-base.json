@@ -115,10 +115,9 @@
   },
   "target_compiler": {
     "repository": "ackness/pobr",
-    "revision": null,
+    "revision": "7dcfba66791ffbc62d2ff67695fb6e4d5cfc02e6",
     "crate": "pobr-pack",
-    "rules_path": "rules",
-    "note": "Pin to the merged ackness/pobr master commit SHA once pobr-pack lands; formal --yes requires a pinned revision."
+    "rules_path": "rules"
   },
   "historical_replay": {
     "repository": "ackness/poe2-zh-cn-stats",
