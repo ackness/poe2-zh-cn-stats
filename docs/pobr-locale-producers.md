@@ -1,16 +1,17 @@
 # PoBR 语言文件生产者
 
-PoBR 只消费本仓库发布的语言包，自己不生成语言数据。下面四个入口把本仓库的配对结果投影成
-PoBR 读取的运行时文件格式。
+PoBR 只消费本仓库发布的语言包，自己不生成语言数据。下表列出本仓库投影和构建 PoBR 运行时语言文件的入口（现行常规发布直接走 `mise run locale:publish`，详见 [RELEASING.md](../RELEASING.md#新补丁)）：
 
 | 输出（PoBR 路径） | 入口 | mise task |
 |---|---|---|
+| `i18n/<locale>/display_texts.json`（从统一 facts ZIP 生成本地候选） | `src/pobr/facts-display.mjs` | `mise run pobr:facts-display` |
+| `pobr-locale-<patch>.zip`（从统一 facts ZIP 构建完整本地语言包） | `src/release/build-facts.mjs` | `mise run release:build-facts` |
 | `i18n/{zh-CN,zh-TW}/display_texts.json` | `src/pobr/display-texts.mjs` | `mise run pobr:display-texts` |
 | `i18n/zh-TW/{base_items,skills,mods}.json` | `src/pobr/name-sidecars.mjs` | `mise run pobr:names` |
 | `i18n/zh-CN/stat_lines.json` | `src/pobr/stat-lines.mjs` | `mise run pobr:stat-lines` |
 | `i18n/zh-CN/stat_lines.json`（官方层、补译与修正）、`_meta.json` | `src/pobr/supplement-lines.mjs`（官方层在 `src/pobr/official-lines.mjs`） | `mise run pobr:supplement-lines` |
 
-四个入口都只写入一个新的 `.cache/` 子目录（父目录必须已存在且不含符号链接），
+各本地入口都只写入一个新的 `.cache/` 子目录（父目录必须已存在且不含符号链接），
 产出对应文件和 `receipt.json`。`receipt.json` 记录输入摘要、所执行实现的 SHA-256
 和逐条取舍，`adoption` 固定为 `not-adopted`。现行发布入口和输入来源见 [RELEASING.md](../RELEASING.md#新补丁)。
 
@@ -69,7 +70,7 @@ mise run release:build-facts -- --request .cache/locale-request.json --out .cach
 | `curation` | [`curation/display-supplements.json`](../curation/display-supplements.json) 的 pin |
 | `stat_lines_base`、`meta_base` | 历史简中 `stat_lines.json` 和 `_meta.json` 的 pin。词条底使用 `{src, en}` 行，`_meta.json` 的底须尚未应用 `official` 或 `supplements` |
 | `static_members` | 固定十项。键为 `i18n/<locale>/<name>.json`，值为对应的 pin。简中含 `base_items`、`classes`、`mods`、`passive_names`、`rare_words`、`skills`、`words`，繁中含 `base_items`、`mods`、`skills` |
-| `catalog` | 可选的 `{archive}`，`archive` 固定带原始 `verification.json` 的 v3 简中目录 ZIP。应用已审核补译时，再给出 `supplement`（固定补译 ZIP）和 `supplement_module: {revision, path}`（固定 `src/translation-workbench.mjs`）。本 checkout 必须匹配目录和补译声明的模块摘要 |
+| `catalog` | 可选的 `{archive}`，`archive` 固定带原始 `verification.json` 的 v3 简中目录 ZIP。应用已审核补译时，再给出 `supplement`（固定补译 ZIP）和可选 `supplement_module: {revision, path}`（显式提供时校验 `src/translation-workbench.mjs` 对应 Git blob 字节） |
 
 入口逐字节沿用十个基础成员，重算简中 `stat_lines.json`、`_meta.json` 及两种语言的 `display_texts.json`。
 简中词条按国服 CSD、历史基础层和已审核 curation 的顺序处理。新增的官方词条须匹配目标英文模板和 stat ID。
@@ -282,9 +283,8 @@ mise run pobr:stat-lines -- --selection <receipt.json> --selection-sha256 <sha> 
   --legacy <stat_lines.json> --legacy-sha256 <sha> --out .cache/fresh-stat-lines
 ```
 
-这是 `src/pobr/native-selected-translations.mjs` 的命令行入口。`--selection` 是 RePoE
-`tools/pobr-data-adapter --ordinary-facts` 写出的 `pobr-ordinary-facts-receipt/v1`
-（`adapter.output_schema` 为符文 `runes/v1` 或天赋树 `passive_tree/v1`，与 repoe adapter 的 `src/schema_id.rs` 一致；
+这是 `src/pobr/native-selected-translations.mjs` 的命令行入口。`--selection` 是历史普通事实投影写出的 `pobr-ordinary-facts-receipt/v1`
+（`adapter.output_schema` 为符文 `runes/v1` 或天赋树 `passive_tree/v1`；
 旧收据里的 Rust 类型路径 `pobr_data::catalog::item_overlay::RunesDef`、
 `pobr_data::catalog::{PassiveNodeDef[],PassiveTreeMeta}` 按同一 ID 接受），`--native` 是 `native` 命令产出的
 `poe2-native-localization-candidate/v1`，`--legacy` 是上一份 `stat_lines.json`。

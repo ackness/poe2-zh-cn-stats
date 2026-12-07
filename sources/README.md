@@ -26,11 +26,9 @@ at commit `860ded5059fc41e0983b3f1f85dae19b131e4d6b` (file SHA-256
 change in `0fb6f913cc3fac980f9d84e855b26103860d6b96`). The
 `retained_input_acceptances.locale-retained-and-target-text-0.5.5.5-international`
 entry is copied verbatim; item pins, decision text and frozen limits are
-unchanged. PoBR's companion narrative remains
-`pipeline/imports/client-source-draft.md` in that repository; the locale
-paragraph's substance is carried by this entry and the former
+unchanged. The locale paragraph's substance is carried by this entry and the former
 [retained-locale-publication](https://github.com/ackness/poe2-zh-cn-stats/blob/b831e31ed2b6325c1aeefedb2918905486e75d6a/docs/retained-locale-publication.md)
-note (removed with its replay tool; `release:build` now packages retained publications).
+note (`release:build` packages retained publications during historical replay).
 
 Per the shared [data
 architecture](https://github.com/ackness/pobr/blob/master/docs/data-architecture.md),

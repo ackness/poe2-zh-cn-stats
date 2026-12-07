@@ -22,7 +22,7 @@ const annotationSchema = 'poe2-native-translation-edits/v1';
 const workbenchSchema = 'poe2-translation-workbench/v1';
 const runtimeSchema = 'poe2-reviewed-native-supplements/v1';
 
-function parseEdits(document) {
+export function parseEdits(document) {
   require(document?.schema === annotationSchema && Array.isArray(document.entries), 'Invalid native translation edits');
   const edits = new Map();
   for (const row of document.entries) {
