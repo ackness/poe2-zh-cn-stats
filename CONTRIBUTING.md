@@ -20,9 +20,7 @@ commands, validation and conventions, and [docs/](docs/README.md) indexes the gu
    `mise run check` is the minimum.
 3. Keep one problem per pull request. Say why in the description and list what you ran.
 
-Frozen files (`inputs/`, published or `expect.package`-pinned configs and the native library modules at the top of `src/`) are
-never edited; a change to published data is a new config and directory, published as a new
-`locale/<patch>-<n>` Release by a maintainer ([RELEASING.md](RELEASING.md)).
+`sources/` is a frozen provenance ledger (never edit it); published `locale/<patch>-<n>` Releases are immutable and updated forward by maintainers via `mise run locale:publish` ([RELEASING.md](RELEASING.md)).
 
 Game text, raw responses and web content belong to their owners; contributing does not grant new rights
 to them.

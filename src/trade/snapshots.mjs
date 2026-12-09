@@ -32,7 +32,7 @@ async function download(url) {
   };
 }
 
-function validateConfig(config) {
+export function validateConfig(config) {
   if (config.trade?.en !== 'https://www.pathofexile.com/api/trade2/data/stats'
       || config.trade?.cn !== 'https://poe.game.qq.com/api/trade2/data/stats') {
     throw new Error('Trade sources must be the two official PoE2 stat catalogs');

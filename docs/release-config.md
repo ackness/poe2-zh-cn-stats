@@ -79,8 +79,7 @@ v2 包内 `manifest.json` 的 `source` 多出 `transforms`（`id`、`kind`、`me
 [PoBR 语言文件生产者](pobr-locale-producers.md#显示文本display_textsjson)的 `official_tables`），英文来自 RePoE
 游戏包的 `overlay/gem_descriptions.json`。旧附件的 534 条与国服官方 `GemEffects.SupportText`（按英文比较，去掉标记后）
 逐条相同，所以不会丢失内容。已发布的 `release/0.5.5.5-2.json`、`release/0.5.5.5-3.json` 仍然声明它，历史重放会
-重建它们，所以下面的构建路径（`src/release/support-display.mjs`、`support-description-projection.mjs`）保留不动。
-测试 `support_display is retired for new configs` 要求每个声明它的配置都已有 `published`。
+重建它们，所以下面的构建路径（`src/release/support-display.mjs`、`support-description-projection.mjs`）保留供历史重放使用。
 
 以下说明只适用于这些已发布的配置。PoBR Web 在辅助宝石上显示的简中说明，作为同一个 Release 的两个额外附件发布，不进 zip：
 

@@ -265,6 +265,52 @@ function checkDocIndexes(root, indexes = DOC_INDEXES, skipDirs = SKIP_DIRS) {
   return errors;
 }
 
+const MISE_RUN_RE = /\bmise\s+run\s+([a-zA-Z0-9_:-]+)/g;
+const CROSS_REPO_LINE_RE = /(?:cd\s+[^\n]*&&|ackness\/pobr|ackness\/repoe|pobr|repoe)/i;
+const MISE_TASK_DEF_RE = /^\[tasks\."?([^"\]]+)"?\]/gm;
+
+function definedMiseTasks(root) {
+  const misePath = path.join(root, 'mise.toml');
+  if (!fs.existsSync(misePath)) return new Set();
+  const text = fs.readFileSync(misePath, 'utf8');
+  return new Set([...text.matchAll(MISE_TASK_DEF_RE)].map(m => m[1]));
+}
+
+function checkMiseTaskReferences(root, skipDirs = SKIP_DIRS) {
+  const tasks = definedMiseTasks(root);
+  if (!tasks.size) return [];
+  const rootResolved = fs.realpathSync(root);
+  const errors = [];
+  for (const mdPath of iterMarkdownFiles(rootResolved, skipDirs)) {
+    const relPath = path.relative(rootResolved, mdPath).split(path.sep).join('/');
+    if (relPath.startsWith('test/fixtures/')) continue;
+    const lines = fs.readFileSync(mdPath, 'utf8').split(/\r?\n/);
+    for (let i = 0; i < lines.length; i += 1) {
+      if (CROSS_REPO_LINE_RE.test(lines[i])) continue;
+      for (const match of lines[i].matchAll(MISE_RUN_RE)) {
+        const task = match[1];
+        if (task.startsWith('<') || task.endsWith(':')) continue;
+        if (!tasks.has(task)) {
+          errors.push(`${relPath}:${i + 1}: unknown mise task \`mise run ${task}\``);
+        }
+      }
+    }
+  }
+  return errors;
+}
+
+function checkReadmeLanguageSwitchers(root) {
+  const enPath = path.join(root, 'README.md');
+  const zhPath = path.join(root, 'README.zh-CN.md');
+  if (!fs.existsSync(enPath) || !fs.existsSync(zhPath)) return [];
+  const errors = [];
+  const enHead = fs.readFileSync(enPath, 'utf8').split(/\r?\n/).slice(0, 15).join('\n');
+  const zhHead = fs.readFileSync(zhPath, 'utf8').split(/\r?\n/).slice(0, 15).join('\n');
+  if (!enHead.includes('README.zh-CN.md')) errors.push('README.md: missing language switcher link to README.zh-CN.md near top');
+  if (!zhHead.includes('README.md')) errors.push('README.zh-CN.md: missing language switcher link to README.md near top');
+  return errors;
+}
+
 function makeTempRepo(t, files) {
   const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'locale-docs-test-')));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
@@ -315,7 +361,23 @@ test('doc checker detects missing targets, broken anchors, escapes and unindexed
   assert.match(joined, /docs\/README\.md: unindexed document release-config\.md/);
 });
 
+test('doc checker detects unknown mise tasks and missing README language switchers', t => {
+  const root = makeTempRepo(t, {
+    'mise.toml': '[tasks.check]\nrun = "npm test"\n',
+    'README.md': '# Title\n\nRun `mise run nonexistent`.\n',
+    'README.zh-CN.md': '# 标题\n',
+  });
+  const taskErrors = checkMiseTaskReferences(root);
+  assert.ok(taskErrors.some(e => e.includes('mise run nonexistent')));
+  assert.equal(checkReadmeLanguageSwitchers(root).length, 2);
+});
+
 test('repository Markdown relative links, anchors and docs index are valid', () => {
-  const errors = [...checkLinks(ROOT), ...checkDocIndexes(ROOT)];
+  const errors = [
+    ...checkLinks(ROOT),
+    ...checkDocIndexes(ROOT),
+    ...checkMiseTaskReferences(ROOT),
+    ...checkReadmeLanguageSwitchers(ROOT),
+  ];
   assert.deepEqual(errors, [], errors.join('\n'));
 });

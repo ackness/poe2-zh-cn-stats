@@ -12,9 +12,7 @@ mise exec -- node src/native-catalog.mjs --config /absolute/catalog-request.json
 mise exec -- node --test test/native/
 ```
 
-`src/` 下的原生目录库（`native-catalog`、`native-names`、`strict-json`、`native-catalog-binding`、
-`native-catalog-fk-binding`、`native-localization`，以及 `translation-workbench`）字节和路径冻结，
-原因见 [AGENTS.md](../AGENTS.md#layout)。
+`src/` 下的原生目录库模块均受离线单测与校验保护，可按需修改并记录实现摘要（见 [AGENTS.md](../AGENTS.md#layout)）。
 
 导出仅写本 checkout 下全新的 `.cache` 目录。`manifest.json` 固定
 `catalog.json` 和 `request.json` 的字节数及 SHA-256；固定 consumer commit 和
