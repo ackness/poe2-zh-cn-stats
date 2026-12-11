@@ -38,9 +38,9 @@ export const CODE = ['src/release/build.mjs', 'src/release/package.mjs', 'src/re
 export const PRODUCER_PATHS = ['src', 'release', 'inputs', 'package.json', 'package-lock.json', 'mise.toml', 'mise.lock'];
 const HEX40 = /^[0-9a-f]{40}$/u;
 const HEX64 = /^[0-9a-f]{64}$/u;
-const PATCH = /^[0-9]+(?:\.[0-9]+)+$/u;
+const PATCH = /^[0-9]+\.[0-9]+(?:\.[0-9]+(?:\.[0-9]+)*[a-z]?)?$/u;
 // release/<patch>.json, or release/<patch>-<n>.json for a package meant to be published as locale/<patch>-<n>.
-const CONFIG_NAME = /^([0-9]+(?:\.[0-9]+)+)(?:-([1-9][0-9]*))?$/u;
+const CONFIG_NAME = /^([0-9]+\.[0-9]+(?:\.[0-9]+(?:\.[0-9]+)*[a-z]?)?)(?:-([1-9][0-9]*))?$/u;
 
 export function require(condition, message) {
   if (!condition) throw new Error(message);
@@ -79,14 +79,21 @@ export function isPin(value) {
 
 // --- configuration -------------------------------------------------------------------------------
 
-const patchKey = name => {
-  const [, patch, sequence] = CONFIG_NAME.exec(name);
-  return [...patch.split('.').map(Number), -1, Number(sequence ?? 0)];
-};
+function splitPatchNumbers(patch) {
+  const suffix = /[a-z]$/u.test(patch) ? patch.charCodeAt(patch.length - 1) : 0;
+  const numeric = suffix ? patch.slice(0, -1) : patch;
+  return { nums: numeric.split('.').map(Number), suffix };
+}
 function comparePatches(a, b) {
-  const [x, y] = [patchKey(a), patchKey(b)];
-  for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] ?? -1) !== (y[i] ?? -1)) return (x[i] ?? -1) - (y[i] ?? -1);
-  return 0;
+  const [, patchA, seqA] = CONFIG_NAME.exec(a);
+  const [, patchB, seqB] = CONFIG_NAME.exec(b);
+  const left = splitPatchNumbers(patchA), right = splitPatchNumbers(patchB);
+  for (let i = 0; i < Math.min(left.nums.length, right.nums.length); i++) {
+    if (left.nums[i] !== right.nums[i]) return left.nums[i] - right.nums[i];
+  }
+  return (left.nums.length - right.nums.length)
+    || (left.suffix - right.suffix)
+    || (Number(seqA ?? 0) - Number(seqB ?? 0));
 }
 
 // The highest release/<patch>[-<n>].json that is not on hold: patches compared numerically, then
@@ -108,7 +115,7 @@ export function configSequence(loaded) {
 
 // Every locale tag has one config name; the first retained publication predates numbered configs.
 export function configForTag(tag) {
-  require(/^locale\/[0-9]+(?:\.[0-9]+)+-[1-9][0-9]*$/u.test(tag), `Invalid locale tag: ${tag}`);
+  require(/^locale\/[0-9]+\.[0-9]+(?:\.[0-9]+(?:\.[0-9]+)*[a-z]?)?-[1-9][0-9]*$/u.test(tag), `Invalid locale tag: ${tag}`);
   return tag === 'locale/0.5.5.5-1' ? 'release/0.5.5.5.json' : `release/${tag.slice('locale/'.length)}.json`;
 }
 

@@ -49,9 +49,9 @@ export const PUBLISH_PLAN_SCHEMA = 'pobr-locale-publish-plan/v1';
 export const PUBLISH_RESULT_SCHEMA = 'pobr-locale-publish-result/v1';
 
 const HEX40 = /^[0-9a-f]{40}$/u;
-export const FACTS_TAG = /^facts\/([0-9]+(?:\.[0-9]+)+)-([1-9][0-9]*)$/u;
-export const LOCALE_TAG = /^locale\/([0-9]+(?:\.[0-9]+)+)-([1-9][0-9]*)$/u;
-const CHINA_TAG = /^(china-text|inputs)\/([0-9]+(?:\.[0-9]+)+)-([1-9][0-9]*)$/u;
+export const FACTS_TAG = /^facts\/([0-9]+\.[0-9]+(?:\.[0-9]+(?:\.[0-9]+)*[a-z]?)?)-([1-9][0-9]*)$/u;
+export const LOCALE_TAG = /^locale\/([0-9]+\.[0-9]+(?:\.[0-9]+(?:\.[0-9]+)*[a-z]?)?)-([1-9][0-9]*)$/u;
+const CHINA_TAG = /^(china-text|inputs)\/([0-9]+\.[0-9]+(?:\.[0-9]+(?:\.[0-9]+)*[a-z]?)?)-([1-9][0-9]*)$/u;
 const SUMS_LINE = /^([0-9a-f]{64}) [ *]([A-Za-z0-9._-]+)$/u;
 const BASE_TAG = /^(?:locale|handoff)\/[a-zA-Z0-9._-]+$/u;
 
