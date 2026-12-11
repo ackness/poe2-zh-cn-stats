@@ -266,7 +266,7 @@ function checkDocIndexes(root, indexes = DOC_INDEXES, skipDirs = SKIP_DIRS) {
 }
 
 const MISE_RUN_RE = /\bmise\s+run\s+([a-zA-Z0-9_:-]+)/g;
-const CROSS_REPO_LINE_RE = /(?:cd\s+[^\n]*&&|ackness\/pobr|ackness\/repoe|pobr|repoe)/i;
+const CROSS_REPO_LINE_RE = /(?:cd\s+[^\n]*&&|ackness\/pobr|ackness\/repoe|\b(?:in|from)\s+(?:pobr|repoe)\b)/i;
 const MISE_TASK_DEF_RE = /^\[tasks\."?([^"\]]+)"?\]/gm;
 
 function definedMiseTasks(root) {
@@ -361,14 +361,17 @@ test('doc checker detects missing targets, broken anchors, escapes and unindexed
   assert.match(joined, /docs\/README\.md: unindexed document release-config\.md/);
 });
 
-test('doc checker detects unknown mise tasks and missing README language switchers', t => {
+test('doc checker detects unknown mise tasks (including pobr:* own tasks) and missing README language switchers', t => {
   const root = makeTempRepo(t, {
-    'mise.toml': '[tasks.check]\nrun = "npm test"\n',
-    'README.md': '# Title\n\nRun `mise run nonexistent`.\n',
+    'mise.toml': '[tasks.check]\nrun = "npm test"\n[tasks."pobr:names"]\nrun = "node src/pobr/name-sidecars.mjs"\n',
+    'README.md': '# Title\n\nRun `mise run nonexistent`, `mise run pobr:names`, and `mise run pobr:nonexistent`.\nIn `ackness/pobr`, run `mise run data:adopt`.\n',
     'README.zh-CN.md': '# 标题\n',
   });
   const taskErrors = checkMiseTaskReferences(root);
   assert.ok(taskErrors.some(e => e.includes('mise run nonexistent')));
+  assert.ok(taskErrors.some(e => e.includes('mise run pobr:nonexistent')));
+  assert.ok(!taskErrors.some(e => e.includes('mise run pobr:names')));
+  assert.ok(!taskErrors.some(e => e.includes('mise run data:adopt')));
   assert.equal(checkReadmeLanguageSwitchers(root).length, 2);
 });
 

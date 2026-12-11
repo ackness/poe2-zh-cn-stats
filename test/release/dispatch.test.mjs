@@ -243,3 +243,18 @@ test('guard CLI writes GITHUB_OUTPUT for proceed and stale skip', async t => {
   assert.match(text, /^status=proceed$/mu);
   assert.match(text, new RegExp(`^facts=${FACTS_TAG}$`, 'mu'));
 });
+
+test('1.0 single-letter hotfix patches parse and sort cleanly without downgrading', async () => {
+  const { comparePatches, PATCH: patchRe } = await import('../../src/pobr/facts-display.mjs');
+  const { parseFactsTag, parseLocaleTag } = await import('../../src/release/dispatch.mjs');
+  assert.equal(patchRe.test('1.0.0b'), true);
+  assert.equal(patchRe.test('1.0a'), false);
+  assert.equal(patchRe.test('1.0.0B'), false);
+  assert.equal(patchRe.test('1.0.0ab'), false);
+  assert.equal(comparePatches('1.0.0', '1.0.0b'), -1);
+  assert.equal(comparePatches('1.0.0b', '1.0.0c'), -1);
+  assert.equal(comparePatches('1.0.0b', '1.0.1'), -1);
+  assert.equal(comparePatches('1.0.0b', '1.0.0b'), 0);
+  assert.equal(parseFactsTag('facts/1.0.0b-1').patch, '1.0.0b');
+  assert.equal(parseLocaleTag('locale/1.0.0b-2').patch, '1.0.0b');
+});

@@ -18,19 +18,25 @@ const CN = `${TABLE_ROOT}simplified-chinese/`;
 export const REPOSITORY = 'ackness/repoe';
 const MIB = 1024 * 1024;
 export const MAX_ZIP_BYTES = 256 * MIB;
-export const PATCH = /^(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*))+$/u;
-const CHINA_TAG = /^(china-text|inputs)\/([\d.]+)-([1-9]\d*)$/u;
+export const PATCH = /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*))*[a-z]?)?$/u;
+const CHINA_TAG = /^(china-text|inputs)\/([0-9]+\.[0-9]+(?:\.[0-9]+(?:\.[0-9]+)*[a-z]?)?)-([1-9]\d*)$/u;
 const require = (ok, message) => { if (!ok) throw new Error(message); };
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 
+function splitPatch(value) {
+  const suffix = /[a-z]$/u.test(value) ? value.slice(-1) : '';
+  const numeric = suffix ? value.slice(0, -1) : value;
+  return { parts: numeric.split('.').map(BigInt), suffix };
+}
+
 export function comparePatches(a, b) {
-  const left = a.split('.').map(BigInt), right = b.split('.').map(BigInt);
-  for (let i = 0; i < Math.min(left.length, right.length); i++) {
-    const order = compare(left[i], right[i]);
+  const left = splitPatch(a), right = splitPatch(b);
+  for (let i = 0; i < Math.min(left.parts.length, right.parts.length); i++) {
+    const order = compare(left.parts[i], right.parts[i]);
     if (order) return order;
   }
-  return compare(left.length, right.length);
+  return compare(left.parts.length, right.parts.length) || compare(left.suffix, right.suffix);
 }
 
 export function validatePin(spec, keys, label) {
