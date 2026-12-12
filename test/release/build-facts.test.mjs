@@ -23,7 +23,7 @@ const STATIC_NAMES = [
 const json = value => Buffer.from(JSON.stringify(value));
 const curation = { schema: 'poe2-display-supplements/v1', entries: [], corrections: [] };
 
-function fixture(t) {
+function fixture(t, nameTables = {}) {
   fs.mkdirSync(CACHE, { recursive: true });
   const dir = fs.mkdtempSync(path.join(CACHE, 'test-build-facts-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
@@ -47,6 +47,7 @@ function fixture(t) {
       GemEffects: { Fire: ['[Fire|Fire] support', '[Fire|火焰]輔助'], Broken: ['[Ring|Ring] support', '[Ring|戒指輔助'] },
       ActiveSkills: { Bolt: ['Bolt', '閃電'], Removed: ['Old bolt', '舊閃電'] },
       MonsterVarieties: { Wolf: ['Wolf', '野狼'] }, ItemClasses: { Ring: ['Ring', '戒指'], Belt: ['Belt', '腰帶'] },
+      ...nameTables,
     },
   }).zip);
   const chinaText = (name, classes) => ({
@@ -120,6 +121,28 @@ test('facts locale builds a pinned 14-member package with deterministic ZIP and 
   assert.deepEqual(readMember(archive, 'zh-TW/display_texts').scopes[ACTIVE], { Bolt: ['Bolt', '閃電'] });
   assert.deepEqual(receipt.rebuilt['i18n/zh-TW/display_texts.json'].official_tables.target_rejected[SUPPORT],
     [{ id: 'Broken', source: 0, reason: 'broken-markup' }]);
+});
+
+test('international names stay scoped to the Traditional Chinese catalog', async t => {
+  const tables = {
+    Characters: { Duelist: ['Duelist', '決鬥者'] },
+    Ascendancy: { Duelist2: ['Knight', '騎士'], Untranslated: ['Other', 'Other'] },
+    PassiveSkills: { notable: ['Expert Planning', '精密計畫'] },
+    BaseItemTypes: { sword: ['Sword', '劍'] },
+  };
+  const { request, out } = fixture(t, tables);
+  const result = await buildFactsLocale(request, out('names'));
+  const archive = archiveOf(result);
+  const tw = readMember(archive, 'zh-TW/display_texts');
+  const cn = readMember(archive, 'zh-CN/display_texts');
+  assert.deepEqual(result.receipt.package.index.languages['zh-CN'].fallback, ['zh-TW']);
+  for (const [table, rows] of Object.entries(tables)) {
+    const scope = table + '.Name';
+    const [id, pair] = Object.entries(rows)[0];
+    assert.deepEqual(tw.scopes[scope], { [id]: pair });
+    assert.equal(result.receipt.rebuilt['i18n/zh-TW/display_texts.json'].official_tables.adopted[scope], 1);
+    assert.equal(cn.scopes[scope], undefined);
+  }
 });
 
 test('facts locale uses target templates and stat IDs for new entries from China CSD', async t => {

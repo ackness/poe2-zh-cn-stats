@@ -112,6 +112,16 @@ test('facts display CLI produces zh-TW and missing diagnostics without a China c
   assert.equal(result.locales['zh-CN'].sources[0].counts[GEM]['english-differs'], 1);
 });
 
+test('facts display rejects incomplete name tables even with verified pins', t => {
+  const { makeFacts, invoke } = fixtures(t);
+  const facts = makeFacts({ editTables: (doc, localized) => {
+    if (!localized) doc.BaseItemTypes = { rows: [] };
+  } });
+  const { result } = invoke({ schema: SCHEMA, game_patch: PATCH, facts });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /no BaseItemTypes table/u);
+});
+
 test('facts display accepts legacy default-language omission and the CDN English lock declaration', t => {
   const { makeFacts, invoke } = fixtures(t);
   for (const [name, facts] of [
