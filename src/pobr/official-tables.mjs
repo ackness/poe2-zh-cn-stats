@@ -22,6 +22,7 @@ export const ITEM_CLASS_SCOPE = 'ItemClasses.Name';
 export const GEM_SCOPES = ['GemEffects.SupportText', 'ActiveSkills.Description'];
 export const TABLE_SCOPES = [...GEM_SCOPES, NAME_SCOPE, ITEM_CLASS_SCOPE];
 export const NAME_SCOPES = ['BaseItemTypes.Name', 'Characters.Name', 'Ascendancy.Name', 'PassiveSkills.Name'];
+export const INTERNATIONAL_NAME_SCOPES = [...NAME_SCOPES, 'ActiveSkills.DisplayedName'];
 export const TABLE_REALMS = { 'zh-CN': 'china', 'zh-TW': 'international' };
 const LANGUAGES = { 'zh-CN': 'Simplified Chinese', 'zh-TW': 'Traditional Chinese' };
 const FORMATS = { default: 'repoe-native-tables/v1', localized: 'repoe-localized-tables/v1' };
@@ -177,7 +178,7 @@ export function readOfficialTablePair(archive, spec, locale, { strictIdentity = 
     return Object.hasOwn(english.tables, table) || Object.hasOwn(localized.tables, table);
   });
   const scopes = new Map();
-  for (const scope of withNames ? [...spec.scopes, ...NAME_SCOPES] : spec.scopes) {
+  for (const scope of withNames ? [...spec.scopes, ...INTERNATIONAL_NAME_SCOPES] : spec.scopes) {
     const [table, field] = scope.split('.');
     if (strictIdentity && realm === 'china' && !Object.hasOwn(english.tables, table) && !Object.hasOwn(localized.tables, table)) continue;
     scopes.set(scope, { english: column(english.tables, table, field, `${spec.asset} ${spec.default}`),

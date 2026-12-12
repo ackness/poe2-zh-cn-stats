@@ -43,6 +43,9 @@ function fixture(t, nameTables = {}) {
     name: 'facts', gamePatch: TARGET.game_patch, realm: TARGET.realm, language: 'Traditional Chinese',
     localizedDir: 'display-tables/traditional-chinese/', extra: factsFiles,
     editLock: lock => { lock.sources.default.language = 'English'; },
+    editTables: (doc, localized) => {
+      for (const row of doc.ActiveSkills.rows) row.values.DisplayedName = localized ? '閃電箭' : 'Lightning Bolt';
+    },
     tables: {
       GemEffects: { Fire: ['[Fire|Fire] support', '[Fire|火焰]輔助'], Broken: ['[Ring|Ring] support', '[Ring|戒指輔助'] },
       ActiveSkills: { Bolt: ['Bolt', '閃電'], Removed: ['Old bolt', '舊閃電'] },
@@ -136,6 +139,8 @@ test('international names stay scoped to the Traditional Chinese catalog', async
   const tw = readMember(archive, 'zh-TW/display_texts');
   const cn = readMember(archive, 'zh-CN/display_texts');
   assert.deepEqual(result.receipt.package.index.languages['zh-CN'].fallback, ['zh-TW']);
+  assert.deepEqual(tw.scopes['ActiveSkills.DisplayedName'].Bolt, ['Lightning Bolt', '閃電箭']);
+  assert.equal(cn.scopes['ActiveSkills.DisplayedName'], undefined);
   for (const [table, rows] of Object.entries(tables)) {
     const scope = table + '.Name';
     const [id, pair] = Object.entries(rows)[0];

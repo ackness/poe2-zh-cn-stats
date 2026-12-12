@@ -28,6 +28,7 @@ import {
 import { officialLayer, readOfficialSource } from '../pobr/official-lines.mjs';
 import {
   GEM_SCOPES,
+  INTERNATIONAL_NAME_SCOPES,
   ITEM_CLASS_SCOPE,
   NAME_SCOPE,
   NAME_SCOPES,
@@ -475,7 +476,7 @@ export async function buildFactsLocale(request, out, { repo = ROOT } = {}) {
 
   // 6. Rebuild i18n/zh-TW/display_texts.json directly from the pinned international facts ZIP.
   const twTargets = new Map(targetData.targets);
-  for (const scope of NAME_SCOPES) {
+  for (const scope of INTERNATIONAL_NAME_SCOPES) {
     const pair = facts.scopes.get(scope);
     if (pair) twTargets.set(scope, englishTargets(pair));
   }

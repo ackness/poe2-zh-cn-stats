@@ -20,6 +20,7 @@ mise run locale:publish -- --facts facts/0.5.5.10-1 --yes
 正式发布需要已认证的 `gh`、可在远端 `main` 核实的干净提交、Rustup/Cargo，以及已合并到 PoBR `master` 并写入 `target_compiler.revision` 的 `pobr-pack` 提交。这个 pin 只在升级编译器时调整。GitHub Actions 的 **Publish PoBR locale** 可填 patch 或 facts tag，启用 `publish` 才会发布。受权的上游也可发送 `repoe-facts-published`，`client_payload.facts` 填正式 facts tag。工作流在 `main` 上运行，先通过 `mise run locale:dispatch-guard` 从 RePoE 核对已发布状态与最新序号，跳过已被更新序号或更新补丁取代的旧事件，再构建并发布 `locale/<patch>-<m>`。仅在正式发布成功后，工作流才会运行 `mise run locale:dispatch` 二次核对 Release 与 `SHA256SUMS`，并使用可选仓库密钥 `POBR_DISPATCH_TOKEN`（最小权限：`ackness/pobr` 的 `contents: write`）向 `ackness/pobr` 发送 `pobr-locale-published`；未配置该密钥或处于 dry-run 时跳过派发且不使已发布的语言包失败。
 
 新版 facts 还提供职业、升华、天赋和物品基底的英文与国际服繁中名称。构建时按 ID 配对，四张表必须成套出现。
+同时提取 `ActiveSkills.DisplayedName`，供没有独立宝石基底译名的技能使用。
 译名只写入 `zh-TW/display_texts.json` 对应的作用域，供简中缺译时回退。旧 facts 没有这些表时仍可重建。
 
 ## 本地预演
