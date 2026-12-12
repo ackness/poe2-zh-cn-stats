@@ -21,14 +21,17 @@ import {
   REPOSITORY as REPOE_REPOSITORY,
   chinaSpec,
   comparePatches,
+  englishTargets,
   readDisplayPair,
   validatePin,
 } from '../pobr/facts-display.mjs';
 import { officialLayer, readOfficialSource } from '../pobr/official-lines.mjs';
 import {
   GEM_SCOPES,
+  INTERNATIONAL_NAME_SCOPES,
   ITEM_CLASS_SCOPE,
   NAME_SCOPE,
+  NAME_SCOPES,
   TABLE_SCOPES,
   gemTargets,
   pairOfficialTables,
@@ -60,7 +63,6 @@ export const STATIC_MEMBERS = [
 ];
 const OVERLAY_NAMES = ['gem_descriptions', 'item_class_names', 'minions', 'spectres', 'stat_descriptions'];
 const CHINA_CSD_MEMBER = 'stat-descriptions/china/';
-const CATALOG_SCOPES = ['BaseItemTypes.Name', 'Characters.Name', 'Ascendancy.Name', 'PassiveSkills.Name'];
 const CHINA_TABLE_ONLY_SCOPES = [...GEM_SCOPES, NAME_SCOPE];
 const REBUILT_MEMBERS = new Set([
   'i18n/zh-CN/_meta.json',
@@ -285,7 +287,7 @@ export function projectChinaDisplay(target, targetData, china, catalogLoaded, { 
     ?? sources.find(source => Object.values(source.counts).some(count => count.adopted))?.localized.manifest_sha256
     ?? factsManifestSha;
   const projected = projectDisplayTexts(catalog, lookup, catalogSha, {
-    scopes: catalogLoaded ? [...CATALOG_SCOPES, ...TABLE_SCOPES] : TABLE_SCOPES,
+    scopes: catalogLoaded ? [...NAME_SCOPES, ...TABLE_SCOPES] : TABLE_SCOPES,
     literals: 'all-catalog-conflict-participants',
   }, {
     names,
@@ -420,6 +422,9 @@ export async function buildFactsLocale(request, out, { repo = ROOT } = {}) {
   const statLinesRaw = Buffer.from(JSON.stringify(supResult.lines, null, 2) + '\n');
   const metaRaw = Buffer.from(JSON.stringify({
     ...metaBase,
+    // Keep historical packages reproducible. New international catalogs supply
+    // the scoped names needed by the Simplified Chinese display fallback.
+    ...(facts.scopes.has('Characters.Name') ? { fallback: ['zh-TW'] } : {}),
     ...(officialMeta ? { official: officialMeta } : {}),
     supplements: supplementsMeta,
   }, null, 2) + '\n');
@@ -470,13 +475,18 @@ export async function buildFactsLocale(request, out, { repo = ROOT } = {}) {
         };
 
   // 6. Rebuild i18n/zh-TW/display_texts.json directly from the pinned international facts ZIP.
-  const twPaired = pairOfficialTables([facts], targetData.targets, { candidate: true });
+  const twTargets = new Map(targetData.targets);
+  for (const scope of INTERNATIONAL_NAME_SCOPES) {
+    const pair = facts.scopes.get(scope);
+    if (pair) twTargets.set(scope, englishTargets(scope, pair));
+  }
+  const twPaired = pairOfficialTables([facts], twTargets, { candidate: true });
   const twTableReceipts = [{ ...facts.source, counts: twPaired.counts[0] }];
   const twProjected = projectDisplayTexts(
     { game_patch: patch, realm: target.realm, locale: 'zh-TW', records: [] },
     () => { throw new Error('No catalog lookup without a catalog'); },
     facts.source.localized.manifest_sha256,
-    { scopes: [...TABLE_SCOPES], literals: 'all-catalog-conflict-participants' },
+    { scopes: [...twTargets.keys()], literals: 'all-catalog-conflict-participants' },
     {
       game: {
         sha256: targetData.manifestPin.sha256,
@@ -584,7 +594,7 @@ export async function buildFactsLocale(request, out, { repo = ROOT } = {}) {
         scopes: Object.fromEntries(Object.entries(twProjected.sidecar.scopes).map(([k, v]) => [k, Object.keys(v).length])),
         carried_from: twProjected.sidecar.carried_from ?? [],
         official_tables: {
-          adopted: Object.fromEntries([...targetData.targets.keys()].map(scope => [scope, twPaired.scopes.get(scope)?.size ?? 0])),
+          adopted: Object.fromEntries([...twTargets.keys()].map(scope => [scope, twPaired.scopes.get(scope)?.size ?? 0])),
           missing: twPaired.missing,
           counts: twPaired.counts,
           target_rejected: targetRejected(twPaired.decisions),
