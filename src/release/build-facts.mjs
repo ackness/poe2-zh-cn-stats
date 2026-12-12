@@ -478,7 +478,7 @@ export async function buildFactsLocale(request, out, { repo = ROOT } = {}) {
   const twTargets = new Map(targetData.targets);
   for (const scope of INTERNATIONAL_NAME_SCOPES) {
     const pair = facts.scopes.get(scope);
-    if (pair) twTargets.set(scope, englishTargets(pair));
+    if (pair) twTargets.set(scope, englishTargets(scope, pair));
   }
   const twPaired = pairOfficialTables([facts], twTargets, { candidate: true });
   const twTableReceipts = [{ ...facts.source, counts: twPaired.counts[0] }];

@@ -81,9 +81,22 @@ export function readDisplayPair(spec, patch, locale, { raw: providedRaw = null }
   return { ...source, root, source: { ...source.source, root_manifest: pinOf(manifestRaw), scopes: [...source.scopes.keys()] } };
 }
 
-export function englishTargets(pair) {
-  return new Map([...pair.english].flatMap(([id, value]) =>
+export function englishTargets(scope, pair) {
+  const targets = new Map([...pair.english].flatMap(([id, value]) =>
     value === undefined ? [[id, null]] : value?.trim() ? [[id, value]] : []));
+  // Class selectors have only English names. Check uniqueness before missing
+  // translations are filtered out, or a duplicate can appear unambiguous.
+  if (scope === 'Characters.Name') {
+    const seen = new Map();
+    for (const [id, english] of targets) {
+      if (english === null) continue;
+      if (seen.has(english)) {
+        targets.set(seen.get(english), null);
+        targets.set(id, null);
+      } else seen.set(english, id);
+    }
+  }
+  return targets;
 }
 
 export function createFactsDisplayCandidate(request, out) {
@@ -103,7 +116,7 @@ export function createFactsDisplayCandidate(request, out) {
     'Output must be a fresh repository cache candidate');
 
   const facts = readDisplayPair({ ...request.facts, repository: REPOSITORY, asset: `repoe-facts-${patch}.zip` }, patch, 'zh-TW');
-  const targets = new Map([...facts.scopes].map(([scope, pair]) => [scope, englishTargets(pair)]));
+  const targets = new Map([...facts.scopes].map(([scope, pair]) => [scope, englishTargets(scope, pair)]));
   const china = [], excluded = [];
   for (const { spec, patch: sourcePatch } of ranked) {
     if (comparePatches(sourcePatch, patch) > 0) {

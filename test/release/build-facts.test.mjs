@@ -128,7 +128,7 @@ test('facts locale builds a pinned 14-member package with deterministic ZIP and 
 
 test('international names stay scoped to the Traditional Chinese catalog', async t => {
   const tables = {
-    Characters: { Duelist: ['Duelist', '決鬥者'] },
+    Characters: { Duelist: ['Duelist', '決鬥者'], A: ['Duplicate', '重名'], B: ['Duplicate', undefined] },
     Ascendancy: { Duelist2: ['Knight', '騎士'], Untranslated: ['Other', 'Other'] },
     PassiveSkills: { notable: ['Expert Planning', '精密計畫'] },
     BaseItemTypes: { sword: ['Sword', '劍'] },
