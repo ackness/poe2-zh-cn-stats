@@ -53,10 +53,10 @@ function fixture(t, nameTables = {}) {
       ...nameTables,
     },
   }).zip);
-  const chinaText = (name, classes) => ({
+  const chinaText = (name, classes, extraTables = {}) => ({
     ...write(name + '.zip', tablePackage({
       name: 'china_text', extra: Object.fromEntries(Object.entries(nativeFiles('china', null, '9.9')).map(([file, raw]) => [MEMBER + file, raw])),
-      tables: { ActiveSkills: { Bolt: ['Bolt', '闪电'], Removed: ['Old bolt', '旧闪电'] }, ...(classes ? { ItemClasses: classes } : {}) },
+      tables: { ActiveSkills: { Bolt: ['Bolt', '闪电'], Removed: ['Old bolt', '旧闪电'] }, ...(classes ? { ItemClasses: classes } : {}), ...extraTables },
     }).zip), tag: 'inputs/9.9-1',
   });
   const overlays = {
@@ -87,7 +87,7 @@ function fixture(t, nameTables = {}) {
     meta_base: write('meta.json', json({})),
     static_members: Object.fromEntries(STATIC_NAMES.map(name => [name, write(name, json({}))])),
   };
-  return { request, base, chinaText, targetDir, out: name => path.join(dir, name) };
+  return { request, base, chinaText, targetDir, write, out: name => path.join(dir, name) };
 }
 
 const archiveOf = built => readZip(built.zip);
@@ -148,6 +148,65 @@ test('international names stay scoped to the Traditional Chinese catalog', async
     assert.equal(result.receipt.rebuilt['i18n/zh-TW/display_texts.json'].official_tables.adopted[scope], 1);
     assert.equal(cn.scopes[scope], undefined);
   }
+});
+
+test('China base names require a reviewed exact ID and English, and defer to a compatible China table', async t => {
+  const gem = 'Metadata/Items/Gems/SkillGemExample', sword = 'Metadata/Items/Weapons/Sword';
+  const changed = 'Metadata/Items/Gems/Old', removed = 'Metadata/Items/Gems/Gone';
+  const { request, chinaText, write, out } = fixture(t, {
+    Characters: {}, Ascendancy: {}, PassiveSkills: {},
+    BaseItemTypes: { [gem]: ['Example', '範例'], [sword]: ['Sword', '劍'], [changed]: ['New', '新'] },
+  });
+  const batch = {
+    game_patch: '9.10', facts_sha256: request.facts.sha256, sources: ['synthetic'],
+    origin: 'agent', author: 'test', basis: 'official-terms', note: 'fixture', status: 'reviewed',
+    review: { by: 'test', note: 'fixture' },
+    rows: { [gem]: ['Example', '示例'], [sword]: ['Sword', '长剑'], [changed]: ['Old', '旧'], [removed]: ['Gone', '删除'] },
+  };
+  const build = (name, edits, china = []) => buildFactsLocale({ ...request, china_text: china,
+    curation: write(name + '.json', json({ ...curation, base_names: { ...batch, ...edits } })) }, out(name));
+  const scope = 'BaseItemTypes.Name';
+  const first = await build('reviewed', {});
+  const cn = readMember(archiveOf(first), 'zh-CN/display_texts');
+  assert.deepEqual(cn.scopes[scope], { [gem]: batch.rows[gem], [sword]: batch.rows[sword] });
+  assert.deepEqual(cn.origins.scopes[scope], { [gem]: 'agent', [sword]: 'agent' });
+  assert.deepEqual(cnEvidence(first).supplemented_base_names, [gem, sword]);
+  assert.equal(cn.entries.Example, undefined);
+  const official = await build('official', {}, [chinaText('china', null, {
+    BaseItemTypes: { [gem]: ['Example', '官方示例'], [sword]: ['Other', '旧剑'] },
+  })]);
+  const display = readMember(archiveOf(official), 'zh-CN/display_texts');
+  assert.deepEqual(display.scopes[scope], { [gem]: ['Example', '官方示例'], [sword]: batch.rows[sword] });
+  assert.deepEqual(display.origins.scopes[scope], { [sword]: 'agent' });
+  assert.equal(cnEvidence(official).official_tables.adopted[scope], 1);
+  for (const [name, edits] of [['draft', { status: 'draft', review: null }], ['later', { game_patch: '10.0' }]]) {
+    const skipped = await build(name, edits);
+    assert.equal(readMember(archiveOf(skipped), 'zh-CN/display_texts').scopes[scope], undefined);
+  }
+  await assert.rejects(build('invalid', { rows: { [gem]: ['Example', 'invalid'] } }), /invalid name pair/u);
+  await assert.rejects(build('invalid-patch', { game_patch: 'future' }), /invalid game_patch/u);
+});
+
+test('a current untranslated catalog row leaves room for a reviewed name', () => {
+  const id = 'Metadata/Items/Gems/SkillGemExample', english = 'Example';
+  const target = { manifestPin: { sha256: 'a'.repeat(64) }, targets: new Map([[CLASS, new Map()], [MONSTER, new Map()]]) };
+  const record = { table: 'BaseItemTypes', field: 'Name', id, english,
+    templates: { english: { syntax_valid: true, placeholders: [], hash_slots: 0 } } };
+  const catalog = {
+    catalog: { ...TARGET, locale: 'zh-CN', records: [record] },
+    manifest: { files: { 'catalog.json': { sha256: 'b'.repeat(64) } } },
+    lookup: () => ({ status: 'untranslated' }),
+  };
+  const names = { ...curation, base_names: {
+    game_patch: TARGET.game_patch, facts_sha256: 'c'.repeat(64), sources: ['synthetic'],
+    origin: 'agent', author: 'test', basis: 'official-terms', note: 'fixture', status: 'reviewed',
+    review: { by: 'test', note: 'fixture' }, rows: { [id]: [english, '示例'] },
+  } };
+  const get = () => projectChinaDisplay(TARGET, target, [], catalog, { names, baseNames: new Map([[id, english]]) })
+    .projected.sidecar.scopes['BaseItemTypes.Name'][id];
+  assert.deepEqual(get(), [english, '示例']);
+  catalog.lookup = () => ({ status: 'translated', text: '已有译名' });
+  assert.deepEqual(get(), [english, '已有译名']);
 });
 
 test('facts locale uses target templates and stat IDs for new entries from China CSD', async t => {

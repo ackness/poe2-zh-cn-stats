@@ -23,6 +23,11 @@ mise run locale:publish -- --facts facts/0.5.5.10-1 --yes
 同时提取 `ActiveSkills.DisplayedName`，供没有独立宝石基底译名的技能使用。
 译名只写入 `zh-TW/display_texts.json` 对应的作用域，供简中缺译时回退。旧 facts 没有这些表时仍可重建。
 
+国服新宝石和装备基底的补译放在 `curation/display-supplements.json` 的 `base_names`。
+记录国服文本出处、核对时的 facts 摘要及复核意见。只有已复核、版本不晚于目标、ID 和英文名与目标一致的条目
+才写入简中 `BaseItemTypes.Name`，并保留补译来源。可用的国服客户端配对结果优先。
+在预演的 `receipt.json` 中可查看 `supplemented_base_names`。旧版 `base_items.json` 保持原样，供旧分享识别。
+
 ## 本地预演
 
 正式 facts 尚未发布时，可用本地 facts ZIP 和已有的 `pobr-pack` checkout 预演。默认仍从 RePoE 查询国服包。

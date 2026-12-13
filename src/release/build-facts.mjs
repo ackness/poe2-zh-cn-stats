@@ -64,6 +64,7 @@ export const STATIC_MEMBERS = [
 const OVERLAY_NAMES = ['gem_descriptions', 'item_class_names', 'minions', 'spectres', 'stat_descriptions'];
 const CHINA_CSD_MEMBER = 'stat-descriptions/china/';
 const CHINA_TABLE_ONLY_SCOPES = [...GEM_SCOPES, NAME_SCOPE];
+const BASE_NAME_SCOPE = 'BaseItemTypes.Name';
 const REBUILT_MEMBERS = new Set([
   'i18n/zh-CN/_meta.json',
   'i18n/zh-CN/stat_lines.json',
@@ -275,19 +276,24 @@ async function loadCatalog(spec, target, repo) {
   }
 }
 
-export function projectChinaDisplay(target, targetData, china, catalogLoaded, { factsManifestSha, names, packageTexts }) {
-  const paired = pairOfficialTables(china.map(item => item.tables), targetData.targets, { candidate: true });
+export function projectChinaDisplay(target, targetData, china, catalogLoaded, { factsManifestSha, names, packageTexts, baseNames }) {
+  const targets = new Map(targetData.targets);
+  const hasBases = baseNames && china.some(item => item.tables.scopes.has(BASE_NAME_SCOPE));
+  if (hasBases) targets.set(BASE_NAME_SCOPE, baseNames);
+  const paired = pairOfficialTables(china.map(item => item.tables), targets, { candidate: true });
   const sources = china.map((item, index) => ({ ...item.tables.source, counts: paired.counts[index] }));
   const hasItemClasses = china.some(item => item.tables.scopes.has(ITEM_CLASS_SCOPE));
   // Ownership applies to scoped IDs. Catalog rows still participate in literal ambiguity checks.
-  const owned = hasItemClasses ? [...CHINA_TABLE_ONLY_SCOPES, ITEM_CLASS_SCOPE] : CHINA_TABLE_ONLY_SCOPES;
+  const owned = [...CHINA_TABLE_ONLY_SCOPES];
+  if (hasItemClasses) owned.push(ITEM_CLASS_SCOPE);
+  if (hasBases) owned.push(BASE_NAME_SCOPE);
   const catalog = catalogLoaded?.catalog ?? { game_patch: target.game_patch, realm: target.realm, locale: 'zh-CN', records: [] };
   const lookup = catalogLoaded?.lookup ?? (() => { throw new Error('No catalog lookup without a catalog'); });
   const catalogSha = catalogLoaded?.manifest.files['catalog.json'].sha256
     ?? sources.find(source => Object.values(source.counts).some(count => count.adopted))?.localized.manifest_sha256
     ?? factsManifestSha;
   const projected = projectDisplayTexts(catalog, lookup, catalogSha, {
-    scopes: catalogLoaded ? [...NAME_SCOPES, ...TABLE_SCOPES] : TABLE_SCOPES,
+    scopes: [...NAME_SCOPES, ...TABLE_SCOPES],
     literals: 'all-catalog-conflict-participants',
   }, {
     names,
@@ -301,7 +307,25 @@ export function projectChinaDisplay(target, targetData, china, catalogLoaded, { 
     },
     tables: { scopes: new Map(owned.map(scope => [scope, paired.scopes.get(scope) ?? new Map()])), receipt: { sources } },
   });
-  return { projected, paired, hasItemClasses };
+  // Keep the historical ID dictionary intact for older imports. Only the scoped
+  // name changes, and only while the target ID still has the reviewed English.
+  const batch = names?.base_names;
+  const supplemented = [];
+  if (batch) require(PATCH.test(batch.game_patch), 'base_names: invalid game_patch');
+  if (baseNames && batch?.status === 'reviewed' && comparePatches(batch.game_patch, target.game_patch) <= 0) {
+    const sidecar = projected.sidecar;
+    for (const [id, pair] of Object.entries(batch.rows).sort(([a], [b]) => compare(a, b))) {
+      if (baseNames.get(id) !== pair[0]) continue;
+      const current = sidecar.scopes[BASE_NAME_SCOPE]?.[id];
+      if (current?.[0] === pair[0] && current[1]?.trim() && current[1] !== pair[0]
+        && (hasBases || comparePatches(catalog.game_patch, batch.game_patch) >= 0)) continue;
+      (sidecar.scopes[BASE_NAME_SCOPE] ??= {})[id] = pair;
+      sidecar.origins ??= { entries: {}, scopes: {} };
+      (sidecar.origins.scopes[BASE_NAME_SCOPE] ??= {})[id] = batch.origin;
+      supplemented.push(id);
+    }
+  }
+  return { projected, paired, hasItemClasses, supplemented };
 }
 
 function buildPackageTexts(statLines, passiveNamesRaw) {
@@ -431,10 +455,11 @@ export async function buildFactsLocale(request, out, { repo = ROOT } = {}) {
 
   // 5. Rebuild i18n/zh-CN/display_texts.json using the official tables and the optional historical catalog.
   const catalogLoaded = request.catalog ? await loadCatalog(request.catalog, target, repo) : null;
-  const { projected: cnProjected, paired: cnPaired, hasItemClasses: hasChinaItemClasses } = projectChinaDisplay(
+  const { projected: cnProjected, paired: cnPaired, hasItemClasses: hasChinaItemClasses, supplemented } = projectChinaDisplay(
     target, targetData, china, catalogLoaded, {
       factsManifestSha: facts.source.default.manifest_sha256,
       names: curationDoc,
+      baseNames: facts.scopes.get(BASE_NAME_SCOPE)?.english,
       packageTexts: buildPackageTexts(supResult.lines, staticMembers.get('i18n/zh-CN/passive_names.json')),
     },
   );
@@ -578,11 +603,12 @@ export async function buildFactsLocale(request, out, { repo = ROOT } = {}) {
         status: china.length === 0 ? 'no-eligible-china-text'
           : cnPaired.scopes.size ? 'china-text-matched' : 'no-compatible-china-table-row',
         item_classes_source: itemClassesSource,
+        ...(supplemented.length ? { supplemented_base_names: supplemented } : {}),
         scopes: Object.fromEntries(Object.entries(cnProjected.sidecar.scopes).map(([k, v]) => [k, Object.keys(v).length])),
         entries: Object.keys(cnProjected.sidecar.entries).length,
         carried_from: cnProjected.sidecar.carried_from ?? [],
         official_tables: {
-          adopted: Object.fromEntries([...targetData.targets.keys()].map(scope => [scope, cnPaired.scopes.get(scope)?.size ?? 0])),
+          adopted: Object.fromEntries(Object.keys(cnPaired.missing).map(scope => [scope, cnPaired.scopes.get(scope)?.size ?? 0])),
           missing: cnPaired.missing,
           owned_catalog_rows: cnProjected.owned_catalog_rows,
           counts: cnPaired.counts,
