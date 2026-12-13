@@ -1,5 +1,6 @@
 // curation/display-supplements.json (poe2-display-supplements/v1): this project's own zh-CN text for
-// what no official source supplies yet. Two inputs live here:
+// what no official source supplies yet. Inputs:
+// - `base_names`: reviewed China-realm gem and equipment names for exact BaseItemTypes IDs;
 // - `entries`: stat-line templates outside the trade catalog and names with no catalog table
 //   (MonsterVarieties.Name), keyed by entry_id = SHA-256 of the canonical identity;
 // - `corrections`: declared, exact row edits of a pinned base stat_lines.json member (a wrong legacy
@@ -149,9 +150,24 @@ function validateCorrection(correction, label) {
 
 // Throws unless `doc` is a valid file; returns it. Ids are unique; a pair is corrected at most once.
 export function validateSupplements(doc) {
-  keys(doc, ['schema', 'entries', 'corrections'], [], 'display-supplements');
+  keys(doc, ['schema', 'entries', 'corrections'], ['base_names'], 'display-supplements');
   require(doc.schema === SCHEMA && Array.isArray(doc.entries) && Array.isArray(doc.corrections),
     `display-supplements: expected schema ${SCHEMA} with entries and corrections arrays`);
+  if (Object.hasOwn(doc, 'base_names')) {
+    const batch = doc.base_names;
+    keys(batch, ['game_patch', 'facts_sha256', 'sources', 'origin', 'basis', 'author', 'note', 'status', 'review', 'rows'],
+      [], 'base_names');
+    attribution(batch, 'base_names', BASES);
+    require(nonempty(batch.game_patch) && HEX64.test(batch.facts_sha256)
+      && Array.isArray(batch.sources) && batch.sources.length && batch.sources.every(nonempty),
+    'base_names: expected patch, facts SHA-256 and China text sources');
+    require(object(batch.rows) && Object.keys(batch.rows).length, 'base_names: expected rows keyed by base ID');
+    for (const [id, pair] of Object.entries(batch.rows)) {
+      require(/^Metadata\/Items\/[A-Za-z0-9_/]+$/u.test(id) && Array.isArray(pair) && pair.length === 2
+        && pair.every(s => nonempty(s) && s === s.trim() && !/[\r\n{}#\[\]\\]/u.test(s))
+        && /\p{Script=Han}/u.test(pair[1]) && pair[0] !== pair[1], `base_names: invalid name pair for ${id}`);
+    }
+  }
   const ids = new Set();
   for (const [index, entry] of doc.entries.entries()) {
     validateEntry(entry, `entries[${index}]`);

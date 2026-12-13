@@ -76,7 +76,8 @@ export function readDisplayPair(spec, patch, locale, { raw: providedRaw = null }
     require(member, `${label}: missing ${dir}manifest.json`);
     return pinOf(member).sha256;
   };
-  const source = readOfficialTablePair(archive, { ...spec, default: DEFAULT, localized, scopes: TABLE_SCOPES,
+  const source = readOfficialTablePair(archive, { ...spec, default: DEFAULT, localized,
+    scopes: intl ? TABLE_SCOPES : [...TABLE_SCOPES, 'BaseItemTypes.Name'],
     default_manifest_sha256: manifestPin(DEFAULT), localized_manifest_sha256: manifestPin(localized) }, locale, { strictIdentity: true });
   return { ...source, root, source: { ...source.source, root_manifest: pinOf(manifestRaw), scopes: [...source.scopes.keys()] } };
 }
