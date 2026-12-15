@@ -5536,6 +5536,513 @@
       "note": "按 1.0.0.2.5 英文词条与同版技能及国服术语补译。",
       "status": "reviewed",
       "review": {"by": "Codex", "note": "按英文、机制、数值和占位符复核。"}
+    },
+    {
+      "entry_id": "4873788fac757000f416847a350f975ecf0628aa9b068d1dac6d3a58a55c1375",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Arrows gain Critical Damage Bonus as they travel farther, up to\n{0}% increased Critical Damage Bonus after 7 metres", "stats": ["arrow_critical_strike_damage_+%_max_as_distance_travelled_increases"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "箭矢飞行得越远，暴击伤害加成越高，\n飞行 7 米后最多提高 {0}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "9315763faf8bf7f6832cfe0eb83a0bed32cfac1adad4b70d90e00f825b1ed1d9",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Blind you inflict with Hits against Enemies is also applied to You", "stats": ["blind_reflected_to_self"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "你击中敌人时施加的致盲也会施加给你",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "a965473522827dc3808575e1369fae74f195472ac161b0bceb020b74cfd6de0e",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Chance to Deflect Hits is Lucky if Stealth has broken Recently", "stats": ["deflect_chance_is_lucky_if_stealth_has_broken_recently"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "若你近期打破过潜行状态，偏转所受击中的几率为幸运",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "6cacf622f2b3a83cd2f168866d1d975c415934b7e626d4004fac36d439bcfaf3",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Critical Hits Break {0}% increased Armour", "stats": ["armour_break_+%_on_critical_strikes"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "暴击粉碎的护甲量提高 {0}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "53098b4e7512ffda1467ed1260f573df28fdc37491ece4ea72d5974483f945fd",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Deal 20% more Damage for 8 seconds when you are Hit by an Enemy when on Low Life\nHits against you have 50% more Critical Damage Bonus", "stats": ["keystone_pain_attunement"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "低血时被敌人击中后，造成的伤害总增 20%，持续 8 秒\n对你的击中，其暴击伤害加成总增 50%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "aa933c621fc1dbf9d0396bed8825300449054e7a8b69b493fb81343c716146fd",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Enemies in your Presence have double Power", "stats": ["enemies_in_presence_have_double_monster_power"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "在场敌人的威力值翻倍",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "1cbf532b8603f6e384739a7a609fc82f1a0fcc7657c42457e97b6173e0ec652c",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Enemies in your Storms have {0:+d}% to all Elemental Resistances", "stats": ["enemies_in_your_storms_have_resist_all_elements_%"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "你风暴中的敌人所有元素抗性 {0:+d}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "1ce5773538f9e59d13f2b903ad6a6483e7c6f4311b0ae4a29e7043ea54c53b97",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Engage applies Parried on Hit while in Off-hand\n Hits do not remove the Parried Debuff while in your Main Hand\n All Hits count as Consuming the Parried Debuff while in your Main Hand", "stats": ["local_unique_greentusk"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "装备在副手时，迅猛突刺击中时会施加被招架\n装备在主手时，击中不会移除被招架减益\n装备在主手时，所有击中均视为消耗了被招架减益",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "47bcfa0a9f83a571e2c4283731a8d820f158b92316aaf3f28ae76d893b8da20a",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Fragment Skills deal {0}% increased Damage", "stats": ["fragment_skill_damage_+%"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "碎片技能的伤害提高 {0}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "98e2856a6b8f482eb9f855e51cd7f5d726b49180727b5df87cf0f8677d0e6254",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Lose {0}% of current Runic Ward when Effect ends to gain\n{1}% of that amount as Guard for {2} seconds", "stats": ["local_unique_flask_gain_%_of_lost_ward_as_guard_when_flask_effect_ends", "local_unique_flask_lose_%_of_current_ward_when_flask_effect_ends", "local_unique_flask_lost_ward_gained_as_guard_duration_ms_when_flask_effect_ends"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "效果结束时，失去当前符文结界的 {0}%，\n并获得相当于该次损失量的 {1}% 的防卫，持续 {2} 秒",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "7e140f8f626ea340e0107ce897ab839be14edeed2513dadc532c23b070a6e198",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Modifiers which add a percentage of maximum Energy Shield to your Stun or Ailment Threshold add a percentage of maximum Mana to your Stun or Ailment Threshold instead", "stats": ["keystone_add_mana_to_thresholds_instead_of_energy_shield"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "将能量护盾上限的一定百分比计入你的晕眩或异常状态阈值的词缀，改为按相同比例将魔力上限计入对应阈值",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "1b33523d45a062aae99bfe3bd00a79d9c25402dc6c53d703c22bc93d8e397b82",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Packleader", "stats": ["you_have_packleader_buff"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "怪物群首领",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "2cdf3e01f2298c4af8cba89ab574e0679e5ce02b0c77f2c1bf87d5f80c50511c",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Parried lasts for an additional {0:+d} second", "stats": ["additional_parry_duration_seconds"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "被招架的持续时间 {0:+d} 秒",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "da55f6b2a0a534d56b4624faca777f3160752721b28d1eb6e2ad0a091e13c27f",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Parried lasts for an additional {0:+d} seconds", "stats": ["additional_parry_duration_seconds"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "被招架的持续时间 {0:+d} 秒",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "5e1138cd88996480d61d853363ab93b67e2b450aef19e086a8fb0005d9299ba6",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Regenerate {0}% of maximum Mana per second if you have collected a Remnant Recently", "stats": ["recover_%_mana_per_minute_while_you_have_picked_up_a_remnant_recently"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "若你近期拾取过残片，每秒再生等同于魔力上限 {0}% 的魔力",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "5a17fad1898f53460f720cdadc7dbb79c251c6645d8d74c1a7565ee31c5f13f0",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Remove a Curse on you when you use a Mana Flask", "stats": ["remove_curse_on_mana_flask_use"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "使用魔力药剂时，移除你身上的一个诅咒",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "f8d0d32e1abe7dafc89038b059d17372f13c6538060737546d9deee47b841e91",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Skills which require Glory generate {0} Glory every\nsecond if you have used a Life Flask Recently", "stats": ["glory_skills_generate_x_glory_per_second_if_you_have_used_a_life_flask_recently"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "若你近期使用过生命药剂，\n需要荣耀的技能每秒产生 {0} 点荣耀",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "d8b5078e0c24ce247cecc5ddc691daef6e016265d6c7589e844769ed3cbdceca",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Spend a Power Charge if able when you Hit an enemy to Trigger Moonbeams", "stats": ["spend_power_charge_to_trigger_moonbeam_on_hit"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "击中敌人时，若可以，则消耗一个暴击球来触发月华碎影",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "efb255eb01973af2abd23e71d1df2c7927ba151be290473fd418ee8cb41a5d75",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Sword Skills have {0}% increased Area of Effect per Enemy killed Recently, up to a maximum of {1}%", "stats": ["sword_notable_area_of_effect_+%_per_enemy_killed_recently_cap", "sword_notable_area_of_effect_+%_per_enemy_killed_recently_with_cap"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "你近期每击败一个敌人，剑类技能的效果范围就提高 {0}%，最多提高 {1}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "1d4b91f62aa36eb655e1939fe3401c7873e6428925883deb26f7a5ced1a391fe",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Trigger Blood Nova when you use a Life Flask", "stats": ["display_trigger_blood_nova_on_using_life_flask"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "使用生命药剂时触发鲜血新星",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "e247b960cfa9a336732cdfdded876f1647ee4ec23b20a2d5c5af1c24d95ecda7",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Your Companions use your Life Flasks when reaching Low Life", "stats": ["keystone_emergency_aid"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "你的伙伴进入低血状态时，会使用你的生命药剂",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "6a70dbbf537047dab07d471da7d84fa01954b304234a82a637b6008ae58b9026",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Your Curses have {0}% increased Effect if 50% of Curse Duration expired", "stats": ["while_curse_is_50%_expired_curse_effect_+%"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "若诅咒持续时间已过 50%，该诅咒的效果提高 {0}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "81c7b302633476ff2f7ee5e62151349473e841650268a8fcecf44b6a41b7299d",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Your Shades are Spectral", "stats": ["your_shades_are_spectral"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "你的幽影为灵体",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "c5161ee79e30e4f008101fc3041d3f51aad78453771b3553b5df4daa06fdebe2",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0:+d} to maximum number of Summoned Totems which cast Spells", "stats": ["additional_spell_casting_totems_allowed"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "可召唤的施法图腾数量上限 {0:+d}",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "1dcad6a4c80b5b0d626f43472cf09786a8e92e0111b6764d3c0e3dede1911e28",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% increased Attack Speed if you've used a Flask in the past 8 seconds", "stats": ["attack_speed_+%_if_used_flask_in_past_8_seconds"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "若你在过去 8 秒内使用过药剂，攻击速度提高 {0}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "4817e70b47a4940703894db760c88ff141b1dc340208cb8ed79822ebc3201664",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% increased Attack Speed with Swords per Enemy killed Recently, up to a maximum of {1}%", "stats": ["sword_notable_attack_speed_+%_per_enemy_killed_recently_cap", "sword_notable_attack_speed_+%_per_enemy_killed_recently_with_cap"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "你近期每击败一个敌人，使用剑时的攻击速度就提高 {0}%，最多提高 {1}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "ce23a2c3cca4ec7090ea9f3034bd72cb36c96c3df704947075a0bc954d23293a",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% increased Chance to Block if you've Blocked a Hit with a Blocking Skill Recently", "stats": ["block_chance_+%_if_blocked_with_active_block_recently"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "若你近期使用格挡技能格挡过一次击中，格挡几率提高 {0}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "e14fb1672f865db689c3178299a7762121daf402b468892d81e2748d800d1aad",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% increased Critical Damage Bonus against Enemies that are on Low Life", "stats": ["critical_strike_damage_+%_against_low_life_monsters"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "对低血敌人的暴击伤害加成提高 {0}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "b6113b02fcf58e19329f8fe4957bdf35ef1b74bb92ab693b5e203300bdbb5a9f",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% increased Critical Damage Bonus against High Alert Enemies", "stats": ["critical_damage_bonus_+_against_enemies_on_high_alert"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "对高度戒备敌人的暴击伤害加成提高 {0}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "049caf721c60df1ee2cfd8d3d76d0ba88f3f9050da99e439bd351fe42ffab29e",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% increased Critical Damage Bonus against Stunned Enemies", "stats": ["critical_strike_multiplier_+_vs_stunned_enemies"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "对被晕眩敌人的暴击伤害加成提高 {0}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "b5db106fa4aaca427e6436300161af92b784292607bcf8f7e13f0df4f962577a",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% increased Damage against High Alert Enemies", "stats": ["damage_+%_against_enemies_on_high_alert"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "对高度戒备敌人造成的伤害提高 {0}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "549d86a5d83d4c38aa85c3047b27c976f5901663be45e1e06aae087b677f733c",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% increased Damage if you've used a Life Flask in the past 8 seconds", "stats": ["damage_+%_if_used_life_flask_in_past_8_seconds"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "若你在过去 8 秒内使用过生命药剂，伤害提高 {0}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "c085761c6a989ca17b719946679a6e8d39e774ed14965b83d1a97c00d14f3681",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% increased Damage while a Buried Blade is in your Presence", "stats": ["damage_+%_while_blade_pillar_in_presence"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "你的在场范围内有埋藏之刃时，伤害提高 {0}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "a02028fe4677e25c8641decacafbf5e10aa7ed3657904615517b6780f3fd412d",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% increased Mana Cost Efficiency of Attacks if you've\nused a Mana Flask in the past 8 seconds", "stats": ["attack_mana_cost_efficiency_+%_if_used_mana_flask_in_past_8_seconds"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "若你在过去 8 秒内使用过魔力药剂，\n攻击的魔力消耗效能提高 {0}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "6d593369243e4b92b43615b4511b16f9bbc472b9bc9a0fe9d717b49e32e1533f",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% increased Mana Recovery Rate if you've used a Mana Flask in the past 8 seconds", "stats": ["mana_recovery_rate_+%_if_used_mana_flask_in_past_8_seconds"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "若你在过去 8 秒内使用过魔力药剂，魔力回复速度提高 {0}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "d4d43b067f1ea2ac99d2db79fe7fef9b0ecd570139361c2eb5e081d6e1d89e5e",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% increased Melee Damage with Hits on targets within 2 metres", "stats": ["melee_damage_+%_at_close_range"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "对 2 米内目标造成的近战击中伤害提高 {0}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "e808aa1943da32fd712c5d5d2926b8d7cb62b08b5c95daa2b0f48677e3156671",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% increased Physical Damage per Blinded Enemy in your Presence", "stats": ["physical_damage_+%_per_blind_enemy_in_your_presence"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "你在场范围内每有一个被致盲的敌人，物理伤害就提高 {0}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "607773bc76edaf323824d2a380e08f6406c7acd9fc9a8c6367e1e7721a573eb4",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% increased effect of Intimidate", "stats": ["base_intimidate_effect_+%"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "威吓效果提高 {0}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "e2a97bed513509e4328c30cd4646ca57675ef4f76f69132ef1b2fe0b256eca1f",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% reduced maximum Charges", "stats": ["local_max_charges_+%"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "充能上限降低 {0}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
     }
   ],
   "corrections": [
@@ -5946,16 +6453,18 @@
       "https://poe2db.tw/tw/The_Hallowed_Monarch · https://poe2db.tw/tw/Riptide · https://poe2db.tw/tw/Pale_Sovereigns_Demand",
       "facts/1.0.0.2.5-1 · AscendancyDuelist1ThreeWeaponSetsNode_、AscendancyWitch1Notable9、passive_keystone_conduit。",
       "https://poe2db.tw/tw/Molten_Tenet · https://poe2db.tw/tw/The_Flame_of_Hope · https://poe2db.tw/cn/Conduit_of_the_Stormy_Seas",
-      "RuneConvertChaos 的符文名参照两服原文。"
+      "RuneConvertChaos 的符文名参照两服原文。",
+      "https://poe2db.tw/tw/Greentusk · https://poe2db.tw/cn/Mj%C3%B6lner · https://poe2db.tw/tw/Mj%C3%B6lner",
+      "同版交易 skill.triggered_blood_nova_from_life_flask、enchant.stat_2954116742（53150、5660、58183），繁中对应同 ID 天赋和技能。亲和按两服同 ID 核对英文，暂译仅供显示。"
     ],
     "origin": "agent",
     "basis": "official-terms",
     "author": "Codex",
-    "note": "国服职业与升华按当季公告核对。圣洁君临、激流猎手和苍白王谕按两服交易基底与物品资料交叉核对。DNT Poison Coating 保留开发标记并附暂译。亲和词条保留国服未翻译的英文短语，并附中文暂译。",
+    "note": "国服职业与升华按当季公告核对。圣洁君临、激流猎手和苍白王谕按两服交易基底与物品资料交叉核对。DNT Poison Coating 保留开发标记并附暂译。亲和名称、虹吸药剂充能与魔法匕首整名采用解释性补译，原始英文仍保留在物品原文中。",
     "status": "reviewed",
     "review": {
       "by": "Codex",
-      "note": "按名称、角色 ID、公告和交易条目核对，仅在对应 facts 包采用。两条亲和为解释性补译。"
+      "note": "按名称、角色 ID、公告和交易条目核对，仅在对应 facts 包采用。亲和名称是临时中文解释。"
     },
     "rows": {
       "Characters.Name": {
@@ -6043,6 +6552,150 @@
       "DNT Poison Coating": [
         "开发占位「武器涂毒」（DNT Poison Coating）",
         "開發佔位「武器塗毒」（DNT Poison Coating）"
+      ],
+      "Greentusk": [
+        "翠绿獠牙",
+        "綠獠牙"
+      ],
+      "Mjolner": [
+        "沉默之雷",
+        "沉默之雷"
+      ],
+      "Blood Nova": [
+        "鲜血新星",
+        "鮮血新星"
+      ],
+      "Allocates Honed Blade": [
+        "配置磨砺之刃",
+        "配置砥礪之刃"
+      ],
+      "Allocates Hinekora's Protection": [
+        "配置辛格拉的庇佑",
+        "配置悉妮蔻拉的庇護"
+      ],
+      "Allocates Ossification": [
+        "配置骨化作用",
+        "配置骨化"
+      ],
+      "Crescent Dagger of Celebration": [
+        "庆祝之新月匕首",
+        "慶祝之新月匕首"
+      ],
+      "Grants Greater Aegis Affinity": [
+        "获得高阶守护亲和",
+        "獲得高階守護親和"
+      ],
+      "Grants Greater Anima Affinity": [
+        "获得高阶灵魂亲和",
+        "獲得高階靈魂親和"
+      ],
+      "Grants Greater Arcana Affinity": [
+        "获得高阶奥秘亲和",
+        "獲得高階奧秘親和"
+      ],
+      "Grants Greater Defiance Affinity": [
+        "获得高阶抗争亲和",
+        "獲得高階抗爭親和"
+      ],
+      "Grants Greater Glacial Affinity": [
+        "获得高阶冰川亲和",
+        "獲得高階冰川親和"
+      ],
+      "Grants Greater Resilience Affinity": [
+        "获得高阶韧性亲和",
+        "獲得高階韌性親和"
+      ],
+      "Grants Lesser Agility Affinity": [
+        "获得低阶敏捷亲和",
+        "獲得低階敏捷親和"
+      ],
+      "Grants Lesser Anima Affinity": [
+        "获得低阶灵魂亲和",
+        "獲得低階靈魂親和"
+      ],
+      "Grants Lesser Bewitchment Affinity": [
+        "获得低阶惑咒亲和",
+        "獲得低階惑咒親和"
+      ],
+      "Grants Lesser Defiance Affinity": [
+        "获得低阶抗争亲和",
+        "獲得低階抗爭親和"
+      ],
+      "Grants Lesser Glacial Affinity": [
+        "获得低阶冰川亲和",
+        "獲得低階冰川親和"
+      ],
+      "Grants Lesser Leadership Affinity": [
+        "获得低阶统御亲和",
+        "獲得低階統御親和"
+      ],
+      "Grants Lesser Menace Affinity": [
+        "获得低阶威胁亲和",
+        "獲得低階威脅親和"
+      ],
+      "Grants Lesser Wasting Affinity": [
+        "获得低阶衰败亲和",
+        "獲得低階衰敗親和"
+      ],
+      "Grants Moderate Anemia Affinity": [
+        "获得中阶贫血亲和",
+        "獲得中階貧血親和"
+      ],
+      "Grants Moderate Bewitchment Affinity": [
+        "获得中阶惑咒亲和",
+        "獲得中階惑咒親和"
+      ],
+      "Grants Moderate Conduction Affinity": [
+        "获得中阶传导亲和",
+        "獲得中階傳導親和"
+      ],
+      "Grants Moderate Dispersion Affinity": [
+        "获得中阶扩散亲和",
+        "獲得中階擴散親和"
+      ],
+      "Grants Moderate Elusion Affinity": [
+        "获得中阶躲避亲和",
+        "獲得中階躲避親和"
+      ],
+      "Grants Moderate Enhancement Affinity": [
+        "获得中阶增强亲和",
+        "獲得中階增強親和"
+      ],
+      "Grants Moderate Glacial Affinity": [
+        "获得中阶冰川亲和",
+        "獲得中階冰川親和"
+      ],
+      "Grants Moderate Initiative Affinity": [
+        "获得中阶先机亲和",
+        "獲得中階先機親和"
+      ],
+      "Grants Moderate Liturgy Affinity": [
+        "获得中阶祷仪亲和",
+        "獲得中階禱儀親和"
+      ],
+      "Grants Moderate Satiety Affinity": [
+        "获得中阶饱足亲和",
+        "獲得中階飽足親和"
+      ],
+      "Grants Moderate Scorching Affinity": [
+        "获得中阶灼热亲和",
+        "獲得中階灼熱親和"
+      ],
+      "Grants Moderate Skulking Affinity": [
+        "获得中阶潜行亲和",
+        "獲得中階潛行親和"
+      ],
+      "Grants Moderate Static Affinity": [
+        "获得中阶静电亲和",
+        "獲得中階靜電親和"
+      ],
+      "Mjölner": [
+        "沉默之雷",
+        "沉默之雷"
+      ],
+      "When stealing Siphons Flask Charges, instead gain a random Abyss Modifier for 20 seconds": [
+        "偷取「虹吸药剂充能」词缀时，改为获得一个随机深渊词缀，持续 20 秒",
+        "偷取「虹吸藥劑充能」詞綴時，改為獲得一個隨機深淵詞綴，持續 20 秒"
       ]
     }
   },
