@@ -45,6 +45,7 @@ function fixture(t, nameTables = {}) {
     editLock: lock => { lock.sources.default.language = 'English'; },
     editTables: (doc, localized) => {
       for (const row of doc.ActiveSkills.rows) row.values.DisplayedName = localized ? '閃電箭' : 'Lightning Bolt';
+      for (const row of doc.ActiveSkills.rows) row.values.ShortDescription = localized ? '號令落雷' : 'Command a bolt';
     },
     tables: {
       GemEffects: { Fire: ['[Fire|Fire] support', '[Fire|火焰]輔助'], Broken: ['[Ring|Ring] support', '[Ring|戒指輔助'] },
@@ -209,6 +210,49 @@ test('China profile gem names reach the display scope without renaming related e
   assert.deepEqual(cn.scopes['BaseItemTypes.Name'][shock], ['Shock and Awe', '雷霆震慑']);
   assert.equal(cn.scopes['BaseItemTypes.Name'][sibling], undefined);
   assert.deepEqual(cnEvidence(built).supplemented_base_names, [banner, shock]);
+});
+
+test('only reviewed, exact English gem supplements reach display-only scopes, with provenance', async t => {
+  const id = 'Metadata/Items/Gems/SkillGemExample';
+  const { request, out, write, chinaText } = fixture(t, {
+    Characters: {}, Ascendancy: {}, PassiveSkills: {}, BaseItemTypes: { [id]: ['Example', 'Example'] },
+  });
+  const batch = {
+    game_patch: TARGET.game_patch, facts_sha256: request.facts.sha256, sources: ['synthetic'],
+    origin: 'agent', author: 'test', basis: 'official-terms', note: 'fixture', status: 'reviewed',
+    review: { by: 'test', note: 'fixture' },
+    commands: { BoltVariant: ['Bolt', '命令落雷'] },
+    rows: {
+      'BaseItemTypes.Name': { [id]: ['Example', '示例', '範例'] },
+      [ACTIVE]: { Bolt: ['Bolt', '闪电补译', '閃電補譯'] },
+      [SUPPORT]: {
+        Fire: ['[Fire|Fire] support ', '错版', '錯版'],
+        Broken: ['[Ring|Ring] support', '戒指辅助', '戒指輔助'],
+      },
+    },
+  };
+  const build = (name, edits = {}) => buildFactsLocale({ ...request, china_text: [chinaText(name)],
+    curation: write(name + '.json', json({ ...curation, gem_text: { ...batch, ...edits } })) }, out(name));
+  const built = await build('gem-preview');
+  for (const [lang, word] of [['zh-CN', '示例'], ['zh-TW', '範例']]) {
+    const sidecar = readMember(archiveOf(built), lang + '/display_texts');
+    assert.deepEqual(sidecar.scopes['PoBR.BaseItemTypes.Name'][id], ['Example', word]);
+    assert.deepEqual(sidecar.scopes['PoBR.Command.ShortDescription'].BoltVariant,
+      ['Command a bolt', lang === 'zh-TW' ? '號令落雷' : '命令落雷']);
+    assert.equal(sidecar.scopes['BaseItemTypes.Name']?.[id], undefined);
+    assert.equal(sidecar.entries.Example, undefined);
+    assert.equal(sidecar.scopes['PoBR.' + ACTIVE], undefined);
+    assert.equal(sidecar.scopes['PoBR.' + SUPPORT].Fire, undefined);
+    assert.equal(sidecar.origins.scopes['PoBR.' + SUPPORT].Broken, 'agent');
+    assert.deepEqual(built.receipt.rebuilt['i18n/' + lang + '/display_texts.json'].supplemented_gem_text[SUPPORT], ['Broken']);
+  }
+  for (const [name, edits] of [['unreviewed', { status: 'draft', review: null }], ['future', { game_patch: '10.0' }]]) {
+    assert.equal(cnEvidence(await build(name, edits)).supplemented_gem_text, undefined);
+  }
+  await assert.rejects(build('malformed', { rows: { [ACTIVE]: { Bolt: ['Bolt', '[缺失', '閃電'] } } }), /invalid display text/u);
+  const updated = await build('new-capture', { facts_sha256: '0'.repeat(64) });
+  assert.equal(cnEvidence(updated).supplemented_gem_text['Command.ShortDescription'], undefined);
+  await assert.rejects(build('bad-link', { commands: { BoltVariant: ['Absent', '无效'] } }), /missing ShortDescription/u);
 });
 
 test('a current untranslated catalog row leaves room for a reviewed name', () => {

@@ -194,6 +194,14 @@ export function readOfficialTablePair(archive, spec, locale, { strictIdentity = 
       ...(object(root.target) ? { package_target: root.target } : {}),
       default: side(spec.default, english), localized: side(spec.localized, localized), scopes: [...spec.scopes] },
     scopes,
+    // Command gems share an empty Description. The reviewed variant links
+    // refer to the commanded skill's ShortDescription in the same capture.
+    ...(strictIdentity && realm === 'international' && [english, localized].every(pkg =>
+      pkg.tables.ActiveSkills?.rows?.every(row => Object.hasOwn(row.values, 'ShortDescription')))
+      ? { shortDescriptions: {
+        english: column(english.tables, 'ActiveSkills', 'ShortDescription', spec.asset),
+        localized: column(localized.tables, 'ActiveSkills', 'ShortDescription', spec.asset),
+      } } : {}),
   };
 }
 

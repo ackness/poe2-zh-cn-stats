@@ -28,6 +28,12 @@ mise run locale:publish -- --facts facts/0.5.5.10-1 --yes
 才写入简中 `BaseItemTypes.Name`，并保留补译来源。可用的国服客户端配对结果优先。
 在预演的 `receipt.json` 中可查看 `supplemented_base_names`。旧版 `base_items.json` 保持原样，供旧分享识别。
 
+宝石显示补译放在同一文件的 `gem_text`。按稳定 ID 和逐字节相同的英文原文核对，
+已复核的补译只写入独立的 `PoBR.*` 显示表。客户端已有译文优先，导入匹配不读取这些补译。
+缺少说明的召唤物指令可在 `commands` 里用宝石变体 ID 关联被命令技能的 ID 和简中补译。
+英文与繁中取自该技能的 `ActiveSkills.ShortDescription`。关联仅适用原补丁及原 facts 摘要，
+更新前须逐条复核。没有可信原文的说明留空。采纳记录见 `supplemented_gem_text`。
+
 ## 本地预演
 
 正式 facts 尚未发布时，可用本地 facts ZIP 和已有的 `pobr-pack` checkout 预演。默认仍从 RePoE 查询国服包。

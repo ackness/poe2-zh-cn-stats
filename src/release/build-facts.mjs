@@ -328,6 +328,43 @@ export function projectChinaDisplay(target, targetData, china, catalogLoaded, { 
   return { projected, paired, hasItemClasses, supplemented };
 }
 
+// Display supplements never enter official tables or the reverse name index.
+// Match the exact raw English, including whitespace, before shipping either script.
+function addGemText(sidecar, batch, targets, patch, facts) {
+  if (!batch || batch.status !== 'reviewed') return {};
+  require(PATCH.test(batch.game_patch), 'gem_text: invalid game_patch');
+  if (comparePatches(batch.game_patch, patch) > 0) return {};
+  const adopted = {};
+  for (const [scope, rows] of Object.entries(batch.rows).sort(([a], [b]) => compare(a, b))) {
+    const key = `PoBR.${scope}`;
+    for (const [id, [source, cn, tw]] of Object.entries(rows).sort(([a], [b]) => compare(a, b))) {
+      if (targets.get(scope)?.get(id) !== source) continue;
+      const current = sidecar.scopes[scope]?.[id];
+      if (current?.[0] === source && current[1]?.trim() && current[1] !== source) continue;
+      (sidecar.scopes[key] ??= {})[id] = [source, sidecar.locale === 'zh-CN' ? cn : tw];
+      sidecar.origins ??= { entries: {}, scopes: {} };
+      (sidecar.origins.scopes[key] ??= {})[id] = batch.origin;
+      (adopted[scope] ??= []).push(id);
+    }
+  }
+  // Unlike an exact text pair, a cross-table association cannot be carried
+  // forward to a different capture without reviewing the links again.
+  if (batch.commands && batch.facts_sha256 === facts.source.sha256 && patch === batch.game_patch) {
+    const key = 'PoBR.Command.ShortDescription';
+    for (const [variant, [id, cn]] of Object.entries(batch.commands).sort(([a], [b]) => compare(a, b))) {
+      const source = facts.shortDescriptions?.english.get(id);
+      const tw = facts.shortDescriptions?.localized.get(id);
+      require(source?.trim() && tw?.trim() && /\p{Script=Han}/u.test(tw),
+        `gem_text: missing ShortDescription pair for ${id}`);
+      (sidecar.scopes[key] ??= {})[variant] = [source, sidecar.locale === 'zh-CN' ? cn : tw];
+      sidecar.origins ??= { entries: {}, scopes: {} };
+      (sidecar.origins.scopes[key] ??= {})[variant] = batch.origin;
+      (adopted['Command.ShortDescription'] ??= []).push(variant);
+    }
+  }
+  return Object.keys(adopted).length ? { supplemented_gem_text: adopted } : {};
+}
+
 function buildPackageTexts(statLines, passiveNamesRaw) {
   const passives = strictJson(passiveNamesRaw);
   require(object(passives) && Object.values(passives).every(text => typeof text === 'string'),
@@ -463,7 +500,6 @@ export async function buildFactsLocale(request, out, { repo = ROOT } = {}) {
       packageTexts: buildPackageTexts(supResult.lines, staticMembers.get('i18n/zh-CN/passive_names.json')),
     },
   );
-  const zhCnDisplayRaw = Buffer.from(JSON.stringify(cnProjected.sidecar) + '\n');
 
   const cnItemClassesShipped = Object.keys(cnProjected.sidecar.scopes[ITEM_CLASS_SCOPE] ?? {}).length;
   const itemClassesTargetCount = targetData.targets.get(ITEM_CLASS_SCOPE).size;
@@ -521,6 +557,9 @@ export async function buildFactsLocale(request, out, { repo = ROOT } = {}) {
       tables: { scopes: twPaired.scopes, receipt: { sources: twTableReceipts } },
     },
   );
+  const cnGemText = addGemText(cnProjected.sidecar, curationDoc.gem_text, twTargets, patch, facts);
+  const twGemText = addGemText(twProjected.sidecar, curationDoc.gem_text, twTargets, patch, facts);
+  const zhCnDisplayRaw = Buffer.from(JSON.stringify(cnProjected.sidecar) + '\n');
   const zhTwDisplayRaw = Buffer.from(JSON.stringify(twProjected.sidecar) + '\n');
 
   // 7. Assemble all i18n members and package as a deterministic pobr-build-data-part/v1 ZIP.
@@ -604,6 +643,7 @@ export async function buildFactsLocale(request, out, { repo = ROOT } = {}) {
           : cnPaired.scopes.size ? 'china-text-matched' : 'no-compatible-china-table-row',
         item_classes_source: itemClassesSource,
         ...(supplemented.length ? { supplemented_base_names: supplemented } : {}),
+        ...cnGemText,
         scopes: Object.fromEntries(Object.entries(cnProjected.sidecar.scopes).map(([k, v]) => [k, Object.keys(v).length])),
         entries: Object.keys(cnProjected.sidecar.entries).length,
         carried_from: cnProjected.sidecar.carried_from ?? [],
@@ -617,6 +657,7 @@ export async function buildFactsLocale(request, out, { repo = ROOT } = {}) {
         ...(cnProjected.names ? { names: cnProjected.names.counts } : {}),
       },
       'i18n/zh-TW/display_texts.json': {
+        ...twGemText,
         scopes: Object.fromEntries(Object.entries(twProjected.sidecar.scopes).map(([k, v]) => [k, Object.keys(v).length])),
         carried_from: twProjected.sidecar.carried_from ?? [],
         official_tables: {

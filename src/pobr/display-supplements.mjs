@@ -1,6 +1,7 @@
 // curation/display-supplements.json (poe2-display-supplements/v1): this project's own zh-CN text for
 // what no official source supplies yet. Inputs:
 // - `base_names`: reviewed China-realm gem and equipment names for exact BaseItemTypes IDs;
+// - gem_text: display-only names and descriptions for both scripts, never import aliases;
 // - `entries`: stat-line templates outside the trade catalog and names with no catalog table
 //   (MonsterVarieties.Name), keyed by entry_id = SHA-256 of the canonical identity;
 // - `corrections`: declared, exact row edits of a pinned base stat_lines.json member (a wrong legacy
@@ -150,7 +151,7 @@ function validateCorrection(correction, label) {
 
 // Throws unless `doc` is a valid file; returns it. Ids are unique; a pair is corrected at most once.
 export function validateSupplements(doc) {
-  keys(doc, ['schema', 'entries', 'corrections'], ['base_names'], 'display-supplements');
+  keys(doc, ['schema', 'entries', 'corrections'], ['base_names', 'gem_text'], 'display-supplements');
   require(doc.schema === SCHEMA && Array.isArray(doc.entries) && Array.isArray(doc.corrections),
     `display-supplements: expected schema ${SCHEMA} with entries and corrections arrays`);
   if (Object.hasOwn(doc, 'base_names')) {
@@ -166,6 +167,38 @@ export function validateSupplements(doc) {
       require(/^Metadata\/Items\/[A-Za-z0-9_/]+$/u.test(id) && Array.isArray(pair) && pair.length === 2
         && pair.every(s => nonempty(s) && s === s.trim() && !/[\r\n{}#\[\]\\]/u.test(s))
         && /\p{Script=Han}/u.test(pair[1]) && pair[0] !== pair[1], `base_names: invalid name pair for ${id}`);
+    }
+  }
+  if (Object.hasOwn(doc, 'gem_text')) {
+    const batch = doc.gem_text;
+    keys(batch, ['game_patch', 'facts_sha256', 'sources', 'origin', 'basis', 'author', 'note', 'status', 'review', 'rows'],
+      ['commands'], 'gem_text');
+    attribution(batch, 'gem_text', BASES);
+    require(nonempty(batch.game_patch) && HEX64.test(batch.facts_sha256)
+      && Array.isArray(batch.sources) && batch.sources.length && batch.sources.every(nonempty),
+    'gem_text: expected patch, facts SHA-256 and sources');
+    const validId = id => /^[A-Za-z0-9_]+$/u.test(id) && !Object.hasOwn(Object.prototype, id);
+    const validText = text => nonempty(text) && text === text.trim() && /\p{Script=Han}/u.test(text)
+      && !/[\r\n{}<>#\[\]\\]/u.test(text);
+    if (Object.hasOwn(batch, 'commands')) {
+      require(object(batch.commands), 'gem_text.commands: expected a variant to skill mapping');
+      for (const [variant, pair] of Object.entries(batch.commands)) {
+        require(validId(variant) && Array.isArray(pair) && pair.length === 2 && nonempty(pair[0])
+          && validId(pair[0]) && validText(pair[1]), `gem_text.commands: invalid mapping for ${variant}`);
+      }
+    }
+    keys(batch.rows, [], ['BaseItemTypes.Name', 'ActiveSkills.Description', 'GemEffects.SupportText'], 'gem_text.rows');
+    require(Object.keys(batch.rows).length, 'gem_text: no scopes');
+    for (const [scope, rows] of Object.entries(batch.rows)) {
+      require(object(rows) && Object.keys(rows).length, 'gem_text: expected rows keyed by stable ID');
+      for (const [id, row] of Object.entries(rows)) {
+        const valid = scope === 'BaseItemTypes.Name'
+          ? /^Metadata\/Items\/Gems?\/[A-Za-z0-9_]+$/u.test(id)
+          : validId(id);
+        require(valid && Array.isArray(row) && row.length === 3 && nonempty(row[0])
+          && row.slice(1).every(text => validText(text) && text !== row[0]),
+        `gem_text: invalid display text for ${scope} ${id}`);
+      }
     }
   }
   const ids = new Set();
