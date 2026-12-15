@@ -328,6 +328,34 @@ export function projectChinaDisplay(target, targetData, china, catalogLoaded, { 
   return { projected, paired, hasItemClasses, supplemented };
 }
 
+// Older China catalogs used placeholder ascendancies on the same IDs.
+// Recheck the live English and preserve any usable same-identity translation.
+function addDisplayLabels(sidecar, batch, targets, patch, factsSha) {
+  if (batch?.status !== 'reviewed' || batch.game_patch !== patch || batch.facts_sha256 !== factsSha) return {};
+  const adopted = {};
+  const cn = sidecar.locale === 'zh-CN';
+  if (cn) for (const [scope, group] of Object.entries(batch.rows)) {
+    for (const [id, pair] of Object.entries(group)) {
+      if (targets.get(scope)?.get(id) !== pair[0]) continue;
+      const current = sidecar.scopes[scope]?.[id];
+      if (current?.[0] === pair[0] && current[1]?.trim() && current[1] !== pair[0]) continue;
+      (sidecar.scopes[scope] ??= {})[id] = pair;
+      sidecar.origins ??= { entries: {}, scopes: {} };
+      (sidecar.origins.scopes[scope] ??= {})[id] = batch.origin;
+      (adopted[scope] ??= []).push(id);
+    }
+  }
+  for (const [english, pair] of Object.entries(batch.literals)) {
+    const text = pair[cn ? 0 : 1];
+    if (!text || Object.hasOwn(sidecar.entries, english)) continue;
+    sidecar.entries[english] = text;
+    sidecar.origins ??= { entries: {}, scopes: {} };
+    sidecar.origins.entries[english] = batch.origin;
+    (adopted.entries ??= []).push(english);
+  }
+  return Object.keys(adopted).length ? { supplemented_display_labels: adopted } : {};
+}
+
 // Display supplements never enter official tables or the reverse name index.
 // Match the exact raw English, including whitespace, before shipping either script.
 function addGemText(sidecar, batch, targets, patch, facts, staticMembers) {
@@ -573,6 +601,8 @@ export async function buildFactsLocale(request, out, { repo = ROOT } = {}) {
   );
   const cnGemText = addGemText(cnProjected.sidecar, curationDoc.gem_text, twTargets, patch, facts, staticMembers);
   const twGemText = addGemText(twProjected.sidecar, curationDoc.gem_text, twTargets, patch, facts, staticMembers);
+  const cnLabels = addDisplayLabels(cnProjected.sidecar, curationDoc.display_labels, twTargets, patch, request.facts.sha256);
+  const twLabels = addDisplayLabels(twProjected.sidecar, curationDoc.display_labels, twTargets, patch, request.facts.sha256);
   const zhCnDisplayRaw = Buffer.from(JSON.stringify(cnProjected.sidecar) + '\n');
   const zhTwDisplayRaw = Buffer.from(JSON.stringify(twProjected.sidecar) + '\n');
 
@@ -658,6 +688,7 @@ export async function buildFactsLocale(request, out, { repo = ROOT } = {}) {
         item_classes_source: itemClassesSource,
         ...(supplemented.length ? { supplemented_base_names: supplemented } : {}),
         ...cnGemText,
+        ...cnLabels,
         scopes: Object.fromEntries(Object.entries(cnProjected.sidecar.scopes).map(([k, v]) => [k, Object.keys(v).length])),
         entries: Object.keys(cnProjected.sidecar.entries).length,
         carried_from: cnProjected.sidecar.carried_from ?? [],
@@ -672,6 +703,7 @@ export async function buildFactsLocale(request, out, { repo = ROOT } = {}) {
       },
       'i18n/zh-TW/display_texts.json': {
         ...twGemText,
+        ...twLabels,
         scopes: Object.fromEntries(Object.entries(twProjected.sidecar.scopes).map(([k, v]) => [k, Object.keys(v).length])),
         carried_from: twProjected.sidecar.carried_from ?? [],
         official_tables: {

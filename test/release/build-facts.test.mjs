@@ -212,6 +212,36 @@ test('China profile gem names reach the display scope without renaming related e
   assert.deepEqual(cnEvidence(built).supplemented_base_names, [banner, shock]);
 });
 
+test('class and standalone labels require the reviewed capture and never replace the other realm', async t => {
+  const { request, out, write } = fixture(t, {
+    Characters: { Hero: ['Duelist', '決鬥者'] }, Ascendancy: { Duelist1: ['Master at Arms', '萬兵之主'] },
+    BaseItemTypes: {}, PassiveSkills: {},
+  });
+  const batch = {
+    game_patch: TARGET.game_patch, facts_sha256: request.facts.sha256, sources: ['synthetic'],
+    origin: 'agent', author: 'test', basis: 'official-terms', note: 'fixture', status: 'reviewed',
+    review: { by: 'test', note: 'fixture' },
+    rows: { 'Characters.Name': { Hero: ['Former name', '错名'] }, 'Ascendancy.Name': {
+      Duelist1: ['Master at Arms', '武器大师'], Duelist2: ['Unused', '未启用'],
+    } },
+    literals: { 'Grants Skill': ['获得技能', '獲得技能'], 'Old item': [null, '舊物品'] },
+  };
+  const build = (name, edits = {}) => buildFactsLocale({ ...request,
+    curation: write(name + '.json', json({ ...curation, display_labels: { ...batch, ...edits } })) }, out(name));
+  const built = await build('names');
+  const cn = readMember(archiveOf(built), 'zh-CN/display_texts');
+  const tw = readMember(archiveOf(built), 'zh-TW/display_texts');
+  assert.deepEqual(cn.scopes['Ascendancy.Name'], { Duelist1: ['Master at Arms', '武器大师'] });
+  assert.equal(cn.scopes['Characters.Name']?.Hero, undefined);
+  assert.equal(tw.scopes['Ascendancy.Name'].Duelist1[1], '萬兵之主');
+  assert.equal(cn.entries['Grants Skill'], '获得技能');
+  assert.equal(cn.entries['Old item'], undefined);
+  assert.equal(tw.origins.entries['Old item'], 'agent');
+  const changed = await build('changed', { facts_sha256: '0'.repeat(64) });
+  assert.equal(cnEvidence(changed).supplemented_display_labels, undefined);
+  await assert.rejects(build('invalid', { literals: { Item: ['{0}', null] } }), /invalid literal/u);
+});
+
 test('only reviewed, exact English gem supplements reach display-only scopes, with provenance', async t => {
   const id = 'Metadata/Items/Gems/SkillGemExample';
   const { request, out, write, chinaText } = fixture(t, {

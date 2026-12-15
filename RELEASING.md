@@ -36,6 +36,11 @@ mise run locale:publish -- --facts facts/0.5.5.10-1 --yes
 旧构筑的退役效果可在 `legacy` 里关联历史基底。仅当冻结词典的字节摘要与历史版本一致、
 目标 facts 摘要及版本匹配时才写入 `PoBR.LegacyGem.Name`。旧译不参与当前宝石选择与导入。
 
+职业、升华与独立短语可在 `display_labels` 记录核对来源。该批次只对指定 facts 摘要和补丁生效。
+职业与升华的简中译名还须匹配本版 ID 和完整英文。独立短语仅补充词典未收录的键，并保留
+现有的冲突标记。请在 `supplemented_display_labels` 核对采纳清单。数值词条仍用 `entries`
+的 `stat-line` 记录，必须匹配英文模板和关联的属性 ID 集合。
+
 ## 本地预演
 
 正式 facts 尚未发布时，可用本地 facts ZIP 和已有的 `pobr-pack` checkout 预演。默认仍从 RePoE 查询国服包。
