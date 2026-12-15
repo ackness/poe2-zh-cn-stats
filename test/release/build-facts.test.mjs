@@ -187,6 +187,30 @@ test('China base names require a reviewed exact ID and English, and defer to a c
   await assert.rejects(build('invalid-patch', { game_patch: 'future' }), /invalid game_patch/u);
 });
 
+test('China profile gem names reach the display scope without renaming related effects', async t => {
+  const banner = 'Metadata/Items/Gems/SkillGemCulturalBannerKalguur';
+  const shock = 'Metadata/Items/Gems/SkillGemShockAndAwe';
+  const sibling = 'Metadata/Items/Gems/SkillGemCulturalBannerKarui';
+  const { request, out, write } = fixture(t, {
+    Characters: {}, Ascendancy: {}, PassiveSkills: {},
+    BaseItemTypes: {
+      [banner]: ['Kalguuran Standard', '卡爾葛之律'],
+      [shock]: ['Shock and Awe', '雷霆震懾'],
+      [sibling]: ['Karui Standard', '卡魯之律'],
+    },
+  });
+  const source = fileURLToPath(new URL('../../curation/display-supplements.json', import.meta.url));
+  const names = JSON.parse(fs.readFileSync(source, 'utf8'));
+  const built = await buildFactsLocale({ ...request,
+    curation: write('profile.json', json({ ...curation, base_names: names.base_names })),
+  }, out('profile'));
+  const cn = readMember(archiveOf(built), 'zh-CN/display_texts');
+  assert.deepEqual(cn.scopes['BaseItemTypes.Name'][banner], ['Kalguuran Standard', '卡古兰战旗']);
+  assert.deepEqual(cn.scopes['BaseItemTypes.Name'][shock], ['Shock and Awe', '雷霆震慑']);
+  assert.equal(cn.scopes['BaseItemTypes.Name'][sibling], undefined);
+  assert.deepEqual(cnEvidence(built).supplemented_base_names, [banner, shock]);
+});
+
 test('a current untranslated catalog row leaves room for a reviewed name', () => {
   const id = 'Metadata/Items/Gems/SkillGemExample', english = 'Example';
   const target = { manifestPin: { sha256: 'a'.repeat(64) }, targets: new Map([[CLASS, new Map()], [MONSTER, new Map()]]) };

@@ -3053,7 +3053,9 @@
     "sources": [
       "https://poe.game.qq.com/api/trade2/data/items (2026-12-13, SHA-256 bb0bd02a04aa20d85b581772faa327789bbea95be2a71d4b6867b3373a3eac7d)",
       "https://www.pathofexile.com/api/trade2/data/items (2026-12-13, SHA-256 29d8a21bf7f69a8a6f8717be00ed152182ffd0d8a1d85ea6e1a3e82c08562fc8)",
-      "WeGame PoE2 GetSkills (2026-12-13): Summon Squire (KnightSummonSquireSkill), Galvanising Blades II (4% more per Buried Blade within 2 metres)."
+      "WeGame PoE2 GetSkills (2026-12-13): Summon Squire (KnightSummonSquireSkill), Galvanising Blades II (4% more per Buried Blade within 2 metres).",
+      "WeGame PoE2 GetSkills (2026-12-15) · 卡古兰战旗，等级 18，放置旗帜时生成 7 个符文印记，每 0.75 秒生成一个，0.4 秒后激活，再过 0.3 秒爆炸，上限 20。",
+      "WeGame PoE2 GetSkills (2026-12-15) · 雷霆震慑，DuelistLightningGlorySkillGem，剑类技能，消耗 50 点荣耀，感电时产生 5 点荣耀，增益持续 10 秒，附带充能电矢。"
     ],
     "origin": "agent",
     "basis": "official-terms",
@@ -3061,8 +3063,8 @@
     "note": "国服交易目录里的新宝石、改名宝石和剑类基底。两服目录没有共同 ID，按名称、相邻条目、技能含义和游戏表核对。召唤侍从和电光之刃 II 来自国服助手，分别核对技能图标和辅助数值。",
     "status": "reviewed",
     "review": {
-      "by": "Hypatia (Codex)",
-      "note": "已独立核对 1.0.0.2.5 的基底 ID、英文名和交易目录。定身对应 Pin，未收录 Pinned。同名的元素穿透、撕裂冲刺和蒙坦特剑保留各自的 ID。"
+      "by": "Hypatia (Codex), Codex (2026-12-15)",
+      "note": "已独立核对 1.0.0.2.5 的基底 ID、英文名和交易目录。定身对应 Pin，未收录 Pinned。同名的元素穿透、撕裂冲刺和蒙坦特剑保留各自的 ID。另按国服技能特征复核卡古兰战旗与雷霆震慑，分别对应符文印记与充能电矢这两个附属效果。"
     },
     "rows": {
       "Metadata/Items/Gem/SkillGemCyclone": ["Cyclone", "旋风斩"],
@@ -3097,6 +3099,7 @@
       "Metadata/Items/Gems/SkillGemCloakOfDarkness": ["Cloak of Darkness", "黑暗斗篷"],
       "Metadata/Items/Gems/SkillGemClusterTrap": ["Cluster Trap", "集束陷阱"],
       "Metadata/Items/Gems/SkillGemConcussiveTrap": ["Concussive Trap", "震荡陷阱"],
+      "Metadata/Items/Gems/SkillGemCulturalBannerKalguur": ["Kalguuran Standard", "卡古兰战旗"],
       "Metadata/Items/Gems/SkillGemEarthrend": ["Earthrend", "裂地斩"],
       "Metadata/Items/Gems/SkillGemEchoingStrikes": ["Echoing Strikes", "回音击"],
       "Metadata/Items/Gems/SkillGemElectrocutionTrap": ["Electrocution Trap", "电殛陷阱"],
@@ -3114,6 +3117,7 @@
       "Metadata/Items/Gems/SkillGemRendingDash": ["Rending Dash", "撕裂冲刺"],
       "Metadata/Items/Gems/SkillGemSandScour": ["Sand Scour", "沙暴斩"],
       "Metadata/Items/Gems/SkillGemSeethingMetal": ["Seething Metal", "沸腾金属"],
+      "Metadata/Items/Gems/SkillGemShockAndAwe": ["Shock and Awe", "雷霆震慑"],
       "Metadata/Items/Gems/SkillGemSoulExtraction": ["Soul Extraction", "灵魂萃取"],
       "Metadata/Items/Gems/SkillGemVipersBite": ["Viper's Bite", "毒蛇之咬"],
       "Metadata/Items/Gems/SkillGemWeaverTrap": ["Weaver's Trap", "织网者陷阱"],
