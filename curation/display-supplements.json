@@ -6043,6 +6043,201 @@
       "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
       "status": "reviewed",
       "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "f7187058cce14485511bbde66d3ca5265cd776709bb5f266f72a5d4e5297ead1",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "1% increased Chaos Damage over Time per {0}% Capped Chaos Resistance", "stats": ["chaos_damage_over_time_+%_per_x_capped_chaos_damage_resistance_for_growing_peril"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "混沌抗性每有 {0}%（不计超出上限的部分），混沌持续伤害就提高 1%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "bb1cf79881c9662b3f523cf44ba61892405f2cd52af9bafd77527c55eaa4155a",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Embrace the Night", "stats": ["keystone_darkness"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "拥抱黑夜",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "1e28ad0b829b97f5c483584c1bd9abe3c95c1a5e79db34391c075fe9bd01e0a5",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Flammability cannot be inflicted on you", "stats": ["cannot_gain_flammability"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "无法对你施加易燃",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "2e0455a14edaf30c4dd3ce7ac462dd7b72d3837c53e23c8eed981c46c86ab2c9",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Gain Arcane Surge when you use a Mana Flask", "stats": ["gain_arcane_surge_on_mana_flask_use"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "使用魔力药剂时获得秘术增强",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "fd7bbd49aa3fc225bc1c3edc365c8f64db58c1cf0bd4503a689ae3ed655fcbb6",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Gain Champion of Sarn for {0} seconds when you enter a Sand Stance", "stats": ["gain_skilled_gladiator_for_x_ms_when_enterring_sand_stance"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "进入沙姿态时，获得萨恩冠军，持续 {0} 秒",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。沙姿态为暂译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "6a4766d09b9d84b98ad3cf0091ae32724650e2e4455f9347feb7359e79386a26",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Gain Redblade Ferocity for {1} second when your Warcry counts at least {0} Power", "stats": ["unique_shield_redblade_banner_ferocity_duration_ms", "unique_shield_redblade_banner_warcry_power_threshold"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "当你的战吼计入至少 {0} 点威力值时，获得红刃狂暴，持续 {1} 秒",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "cd58148148eb76255107d6814f24c8ab0d461cdf29e8502f696dc0385e47d437",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Gain Redblade Ferocity for {1} seconds when your Warcry counts at least {0} Power", "stats": ["unique_shield_redblade_banner_ferocity_duration_ms", "unique_shield_redblade_banner_warcry_power_threshold"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "当你的战吼计入至少 {0} 点威力值时，获得红刃狂暴，持续 {1} 秒",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "37d59ddad93f6fd388b8c10e18cf6f87a0283cc3e65f2ffcef3fbf8766cb66a0",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Gain {0} Rage when any Life Flask effect ends if you have at least 200 Strength", "stats": ["gain_x_rage_on_life_flask_effect_ended_if_at_least_200_strength"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "你拥有至少 200 点力量时，任意生命药剂效果结束时获得 {0} 点怒火",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "b235bbb3bae03aabe91efecc9f1c73c9bba3f98d5e7e15a1d82305509d494a83",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Runic Influx", "stats": ["has_alternating_damage_taken_+%_final"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "符文涌流",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "cc6b4c4480b1dd170e281dc7c9aa891cfaad76070ffebdf7dc10899dc90f0220",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Surprise enemies in your Presence when you break Stealth", "stats": ["surprise_enemies_in_presence_when_you_lose_stealth"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "打破潜行状态时，使在场的敌人惊愕",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "f2a83b0da619123c028a9acb21313ecbfe2b719fd905140ade92e72a30e1f01f",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Trigger Curtain Call when your Marks Activate", "stats": ["unique_trigger_hold_your_applause_when_mark_activates"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "你的印记激活时，触发谢幕",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "5b1a24e513649bf799378b35d21aca3373251367a18f1b1799f5b70ca07dfd6f",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Your Totems cannot die if they have been Summoned Recently", "stats": ["totems_cannot_die_if_summoned_recently"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "你近期召唤的图腾无法死亡",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "604b1c0a1ceee952847bfe8e6922bd913cf9eaa5fd5377c557abaf261aee3a3d",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds", "stats": ["damage_+%_if_consumed_frenzy_charge_in_past_8_seconds"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "若你在过去 8 秒内消耗过狂怒球，伤害提高 {0}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "f372f60eee3eeaf0b76bbfd0d1c20436dbc7fb7c722059c3013166be60f1f33c",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% increased Flask Charges gained on kill from High Alert Enemies", "stats": ["flask_charges_gained_+%_from_enemy_on_high_alert_killed"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "击败高度戒备的敌人时，获得的药剂充能提高 {0}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "c06b524920bd00bf10a5001395fde82f0f7db52b0a0281d4b25c97da0f097d46",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% increased Rage effect per Buried Blade in your Presence", "stats": ["rage_effect_+%_per_blade_pillar_in_presence"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
+      "text": "你在场范围内每有一把埋藏之刃，怒火效果就提高 {0}%",
+      "origin": "agent",
+      "basis": "official-terms",
+      "author": "Codex",
+      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "status": "reviewed",
+      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
     }
   ],
   "corrections": [
@@ -6386,6 +6581,35 @@
         "by": "claude-opus-5-5",
         "note": "已核对：基线中仅这 6 行含反斜杠，6 行 from 各恰好一次，to 仅把“\\”改为“\\n”，其余文字不变，无冲突，修正后 src/en 行数一致，form 检查通过。游戏 stat_descriptions.json 中献祭 2 行与魔力药剂行的英文在该处为换行；增益反射与失血 2 行的英文不在 stat_descriptions，以基线 en（已用 \\n）为准。"
       }
+    },
+    {
+      "correction_id": "open-weakness-stray-token",
+      "locale": "zh-CN",
+      "member": "stat_lines.json",
+      "rows": [
+        {
+          "from": {
+            "src": "击中带有弱点暴露的敌人时，EatenSoul吞噬一个灵魂",
+            "en": "Eat a Soul when you Hit an enemy with an Open Weakness"
+          },
+          "to": {
+            "src": "击中带有弱点暴露的敌人时，吞噬一个灵魂",
+            "en": "Eat a Soul when you Hit an enemy with an Open Weakness"
+          }
+        }
+      ],
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "Codex",
+      "note": "移除误入正文的 EatenSoul 标签。",
+      "evidence": [
+        "2026-12-15 交易目录 explicit.stat_1393838912，国服与国际服同 ID 英文和简中逐字核对。"
+      ],
+      "status": "reviewed",
+      "review": {
+        "by": "Codex",
+        "note": "修正后与国服交易条目一致，未改变触发条件。"
+      }
     }
   ],
   "gem_text": {
@@ -6455,7 +6679,8 @@
       "https://poe2db.tw/tw/Molten_Tenet · https://poe2db.tw/tw/The_Flame_of_Hope · https://poe2db.tw/cn/Conduit_of_the_Stormy_Seas",
       "RuneConvertChaos 的符文名参照两服原文。",
       "https://poe2db.tw/tw/Greentusk · https://poe2db.tw/cn/Mj%C3%B6lner · https://poe2db.tw/tw/Mj%C3%B6lner",
-      "同版交易 skill.triggered_blood_nova_from_life_flask、enchant.stat_2954116742（53150、5660、58183），繁中对应同 ID 天赋和技能。亲和按两服同 ID 核对英文，暂译仅供显示。"
+      "同版交易 skill.triggered_blood_nova_from_life_flask、enchant.stat_2954116742（53150、5660、58183），繁中对应同 ID 天赋和技能。亲和按两服同 ID 核对英文，暂译仅供显示。",
+      "按完整词条的英文分行核对夜卫、低血和深渊珠宝的独立诊断文本。"
     ],
     "origin": "agent",
     "basis": "official-terms",
@@ -6506,12 +6731,12 @@
         "6 點天賦點數轉為武器套裝天賦點數"
       ],
       "Grants Lesser Impact Affinity": [
-        "获得低阶冲击亲和（Lesser Impact Affinity）",
-        "獲得低階衝擊親和（Lesser Impact Affinity）"
+        "获得低阶冲击亲和",
+        "獲得低階衝擊親和"
       ],
       "Grants Moderate Influence Affinity": [
-        "获得中阶影响亲和（Moderate Influence Affinity）",
-        "獲得中階影響親和（Moderate Influence Affinity）"
+        "获得中阶影响亲和",
+        "獲得中階影響親和"
       ],
       "The Hallowed Monarch": [
         "圣洁君临",
@@ -6696,6 +6921,34 @@
       "When stealing Siphons Flask Charges, instead gain a random Abyss Modifier for 20 seconds": [
         "偷取「虹吸药剂充能」词缀时，改为获得一个随机深渊词缀，持续 20 秒",
         "偷取「虹吸藥劑充能」詞綴時，改為獲得一個隨機深淵詞綴，持續 20 秒"
+      ],
+      "Grants Greater Assault Affinity": [
+        "获得高阶突袭亲和",
+        "獲得高階突襲親和"
+      ],
+      "Grants Greater Entropy Affinity": [
+        "获得高阶熵增亲和",
+        "獲得高階熵增親和"
+      ],
+      "Grants Lesser Entropy Affinity": [
+        "获得低阶熵增亲和",
+        "獲得低階熵增親和"
+      ],
+      "Grants Moderate Berserk Affinity": [
+        "获得中阶盛怒亲和",
+        "獲得中階盛怒親和"
+      ],
+      "If you would lose Energy Shield or Life from taking Damage, Reserve that much Nightguard instead if able": [
+        "若你将因受到伤害而失去能量护盾或生命，则在可行时改为保留等量的夜卫",
+        "若你將因受到傷害而失去能量護盾或生命，則在可行時改為保留等量的夜衛"
+      ],
+      "Deal 20% more Damage for 8 seconds when you are Hit by an Enemy when on Low Life": [
+        "低血时被敌人击中后，造成的伤害总增 20%，持续 8 秒",
+        "低血時被敵人擊中後，造成的傷害總增 20%，持續 8 秒"
+      ],
+      "Desecration makes this item unstable": [
+        "渎灵会使物品不稳定。",
+        "褻瀆會使此物品不穩定。"
       ]
     }
   },
