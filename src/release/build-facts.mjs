@@ -358,7 +358,7 @@ function addDisplayLabels(sidecar, batch, targets, patch, factsSha) {
 
 // Display supplements never enter official tables or the reverse name index.
 // Match the exact raw English, including whitespace, before shipping either script.
-function addGemText(sidecar, batch, targets, patch, facts, staticMembers) {
+function addGemText(sidecar, batch, targets, patch, facts) {
   if (!batch || batch.status !== 'reviewed') return {};
   require(PATCH.test(batch.game_patch), 'gem_text: invalid game_patch');
   if (comparePatches(batch.game_patch, patch) > 0) return {};
@@ -378,19 +378,6 @@ function addGemText(sidecar, batch, targets, patch, facts, staticMembers) {
   // Unlike an exact text pair, a cross-table association cannot be carried
   // forward to a different capture without reviewing the links again.
   const sameCapture = batch.facts_sha256 === facts.source.sha256 && patch === batch.game_patch;
-  if (batch.legacy && sameCapture) {
-    const key = 'PoBR.LegacyGem.Name';
-    const raw = staticMembers.get(`i18n/${sidecar.locale}/base_items.json`);
-    if (digest(raw) === batch.legacy.base_names_sha256[sidecar.locale]) {
-      const names = strictJson(raw);
-      for (const [effect, [base, english]] of Object.entries(batch.legacy.effects).sort(([a], [b]) => compare(a, b))) {
-        require(typeof names[base] === 'string' && /\p{Script=Han}/u.test(names[base]),
-          `gem_text.legacy: missing historical name for ${base}`);
-        (sidecar.scopes[key] ??= {})[`${base}|${effect}`] = [english, names[base]];
-        (adopted['LegacyGem.Name'] ??= []).push(effect);
-      }
-    }
-  }
   if (batch.commands && sameCapture) {
     const key = 'PoBR.Command.ShortDescription';
     for (const [variant, [id, cn]] of Object.entries(batch.commands).sort(([a], [b]) => compare(a, b))) {
@@ -599,8 +586,8 @@ export async function buildFactsLocale(request, out, { repo = ROOT } = {}) {
       tables: { scopes: twPaired.scopes, receipt: { sources: twTableReceipts } },
     },
   );
-  const cnGemText = addGemText(cnProjected.sidecar, curationDoc.gem_text, twTargets, patch, facts, staticMembers);
-  const twGemText = addGemText(twProjected.sidecar, curationDoc.gem_text, twTargets, patch, facts, staticMembers);
+  const cnGemText = addGemText(cnProjected.sidecar, curationDoc.gem_text, twTargets, patch, facts);
+  const twGemText = addGemText(twProjected.sidecar, curationDoc.gem_text, twTargets, patch, facts);
   const cnLabels = addDisplayLabels(cnProjected.sidecar, curationDoc.display_labels, twTargets, patch, request.facts.sha256);
   const twLabels = addDisplayLabels(twProjected.sidecar, curationDoc.display_labels, twTargets, patch, request.facts.sha256);
   const zhCnDisplayRaw = Buffer.from(JSON.stringify(cnProjected.sidecar) + '\n');

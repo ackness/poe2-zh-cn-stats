@@ -247,11 +247,8 @@ test('only reviewed, exact English gem supplements reach display-only scopes, wi
   const { request, out, write, chinaText } = fixture(t, {
     Characters: {}, Ascendancy: {}, PassiveSkills: {}, BaseItemTypes: { [id]: ['Example', 'Example'] },
   });
-  const cn = write('history.json', json({ [id]: '旧技能' }));
-  request.static_members['i18n/zh-CN/base_items.json'] = cn;
   const batch = {
     game_patch: TARGET.game_patch, facts_sha256: request.facts.sha256, sources: ['synthetic'],
-    legacy: { base_names_sha256: { 'zh-CN': cn.sha256, 'zh-TW': '0'.repeat(64) }, effects: { Old: [id, 'Old name'] } },
     origin: 'agent', author: 'test', basis: 'official-terms', note: 'fixture', status: 'reviewed',
     review: { by: 'test', note: 'fixture' },
     commands: { BoltVariant: ['Bolt', '命令落雷'] },
@@ -270,7 +267,6 @@ test('only reviewed, exact English gem supplements reach display-only scopes, wi
   for (const [lang, word] of [['zh-CN', '示例'], ['zh-TW', '範例']]) {
     const sidecar = readMember(archiveOf(built), lang + '/display_texts');
     assert.deepEqual(sidecar.scopes['PoBR.BaseItemTypes.Name'][id], ['Example', word]);
-    assert.deepEqual(sidecar.scopes['PoBR.LegacyGem.Name']?.[id + '|Old'], lang === 'zh-CN' ? ['Old name', '旧技能'] : undefined);
     assert.deepEqual(sidecar.scopes['PoBR.Command.ShortDescription'].BoltVariant,
       ['Command a bolt', lang === 'zh-TW' ? '號令落雷' : '命令落雷']);
     assert.equal(sidecar.scopes['BaseItemTypes.Name']?.[id], undefined);
@@ -286,7 +282,6 @@ test('only reviewed, exact English gem supplements reach display-only scopes, wi
   await assert.rejects(build('malformed', { rows: { [ACTIVE]: { Bolt: ['Bolt', '[缺失', '閃電'] } } }), /invalid display text/u);
   const updated = await build('new-capture', { facts_sha256: '0'.repeat(64) });
   assert.equal(cnEvidence(updated).supplemented_gem_text['Command.ShortDescription'], undefined);
-  assert.equal(cnEvidence(updated).supplemented_gem_text['LegacyGem.Name'], undefined);
   await assert.rejects(build('bad-link', { commands: { BoltVariant: ['Absent', '无效'] } }), /missing ShortDescription/u);
 });
 

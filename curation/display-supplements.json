@@ -5886,29 +5886,14 @@
     "facts_sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951",
     "sources": [
       "facts/1.0.0.2.5-1 · BaseItemTypes.Name、ActiveSkills.DisplayedName、ActiveSkills.ShortDescription、ActiveSkills.Description 和 GemEffects.SupportText 的英文及繁中原文",
-      "locale/1.0.0.2.5-2 · 同名宝石、招架、月华碎影和穿刺等简中术语",
-      "PoBR 0.5.5.10 · skill_gems.json 与 base_items.json 按旧基底 ID 关联，使用同摘要的冻结简繁名称，保留旧效果身份"
+      "locale/1.0.0.2.5-2 · 同名宝石、招架、月华碎影和穿刺等简中术语"
     ],
     "origin": "agent",
     "basis": "official-terms",
     "author": "Codex",
     "note": "仅供显示。按原文补译缺失的名称和说明，参考繁中客户端中标记损坏的说明。保留开发占位、未启用及原文未完的提示。",
     "status": "reviewed",
-    "review": { "by": "Codex", "note": "复核 18 对 ID 与精确英文、简繁术语及 11 条指令短说明。已修订穿甲弩箭、持续吟唱和吸纳。巨灵按怪物技能表交叉核对，侍从按命令序号和技能身份核对，未实测游戏内派发。另核对六条 0.5.5.10 历史基底与效果及两份冻结词典的摘要，旧名仅作显示。仅作非官方显示补译。" },
-    "legacy": {
-      "base_names_sha256": {
-        "zh-CN": "910c5ebb7af9efe976f01414dfae4bda22132c23c5138eb0cbadaeb5e86e4d53",
-        "zh-TW": "67c3db66b47c39e4148eaa365eec8a0050b6eee2a84032fd579d70f5395025aa"
-      },
-      "effects": {
-        "GalvanicShardsAmmoPlayer": ["Metadata/Items/Gem/SkillGemGalvanicShards", "Galvanic Shards"],
-        "ShockburstRoundsAmmoPlayer": ["Metadata/Items/Gem/SkillGemShockburstRounds", "Shockburst Rounds"],
-        "SupportColdPenetrationPlayer": ["Metadata/Items/Gems/SupportGemColdPenetration", "Cold Penetration"],
-        "SupportFirePenetrationPlayer": ["Metadata/Items/Gems/SupportGemFirePenetration", "Fire Penetration I"],
-        "SupportLightningPenetrationPlayer": ["Metadata/Items/Gems/SupportGemLightningPenetration", "Lightning Penetration"],
-        "SupportPoisonSpores": ["Metadata/Items/Gem/SupportGemPoisonSpores", "Poison Spores"]
-      }
-    },
+    "review": { "by": "Codex", "note": "复核 18 对 ID 与精确英文、简繁术语及 11 条指令短说明。已修订穿甲弩箭、持续吟唱和吸纳。巨灵按怪物技能表交叉核对，侍从按命令序号和技能身份核对，未实测游戏内派发。仅作非官方显示补译。" },
     "commands": {
       "AscendancyCommandFireDjinnFireRunes": ["djinn_fire_rune", "命令鲁詹布下符文，踩上符文时会爆发出火焰龙卷风。"],
       "AscendancyCommandFireDjinnMassFusillade": ["djinn_mass_fusillade", "命令鲁詹召出两拨燃烧的余烬，然后向前方齐射。"],
@@ -5961,12 +5946,12 @@
       "https://poe2db.tw/tw/The_Hallowed_Monarch · https://poe2db.tw/tw/Riptide · https://poe2db.tw/tw/Pale_Sovereigns_Demand",
       "facts/1.0.0.2.5-1 · AscendancyDuelist1ThreeWeaponSetsNode_、AscendancyWitch1Notable9、passive_keystone_conduit。",
       "https://poe2db.tw/tw/Molten_Tenet · https://poe2db.tw/tw/The_Flame_of_Hope · https://poe2db.tw/cn/Conduit_of_the_Stormy_Seas",
-      "PoBR 0.5.5.10 冻结繁中基底词典 · FourHelmetDex11、FourBodyDex15、FourHelmetDex11VerisiumUnique1。RuneConvertChaos 的符文名参照两服原文。"
+      "RuneConvertChaos 的符文名参照两服原文。"
     ],
     "origin": "agent",
     "basis": "official-terms",
     "author": "Codex",
-    "note": "国服职业与升华按当季公告核对。圣洁君临、激流猎手和苍白王谕按两服交易基底与物品资料交叉核对。旧版装甲便帽、装甲背心按旧版 ID 复核。DNT Poison Coating 保留开发标记并附暂译。亲和词条保留国服未翻译的英文短语，并附中文暂译。",
+    "note": "国服职业与升华按当季公告核对。圣洁君临、激流猎手和苍白王谕按两服交易基底与物品资料交叉核对。DNT Poison Coating 保留开发标记并附暂译。亲和词条保留国服未翻译的英文短语，并附中文暂译。",
     "status": "reviewed",
     "review": {
       "by": "Codex",
@@ -6031,10 +6016,6 @@
         "激流猎手",
         "碎浪"
       ],
-      "Runemastered Armoured Cap": [
-        null,
-        "符煉裝甲便帽"
-      ],
       "Conduit": [
         null,
         "能量連結"
@@ -6050,14 +6031,6 @@
       "The Flame of Hope": [
         "希望之火",
         "希望之火"
-      ],
-      "Armoured Cap": [
-        null,
-        "裝甲便帽"
-      ],
-      "Armoured Vest": [
-        null,
-        "裝甲背心"
       ],
       "Forged by the Betrayal of Aldur": [
         "由「奥杜尔之背叛」锻造",
