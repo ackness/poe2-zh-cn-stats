@@ -33,6 +33,8 @@ mise run locale:publish -- --facts facts/0.5.5.10-1 --yes
 缺少说明的召唤物指令可在 `commands` 里用宝石变体 ID 关联被命令技能的 ID 和简中补译。
 英文与繁中取自该技能的 `ActiveSkills.ShortDescription`。关联仅适用原补丁及原 facts 摘要，
 更新前须逐条复核。没有可信原文的说明留空。采纳记录见 `supplemented_gem_text`。
+旧构筑的退役效果可在 `legacy` 里关联历史基底。仅当冻结词典的字节摘要与历史版本一致、
+目标 facts 摘要及版本匹配时才写入 `PoBR.LegacyGem.Name`。旧译不参与当前宝石选择与导入。
 
 ## 本地预演
 

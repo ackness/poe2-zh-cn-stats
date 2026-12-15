@@ -172,14 +172,26 @@ export function validateSupplements(doc) {
   if (Object.hasOwn(doc, 'gem_text')) {
     const batch = doc.gem_text;
     keys(batch, ['game_patch', 'facts_sha256', 'sources', 'origin', 'basis', 'author', 'note', 'status', 'review', 'rows'],
-      ['commands'], 'gem_text');
+      ['commands', 'legacy'], 'gem_text');
     attribution(batch, 'gem_text', BASES);
     require(nonempty(batch.game_patch) && HEX64.test(batch.facts_sha256)
       && Array.isArray(batch.sources) && batch.sources.length && batch.sources.every(nonempty),
     'gem_text: expected patch, facts SHA-256 and sources');
     const validId = id => /^[A-Za-z0-9_]+$/u.test(id) && !Object.hasOwn(Object.prototype, id);
+    const gemId = id => typeof id === 'string' && /^Metadata\/Items\/Gems?\/[A-Za-z0-9_]+$/u.test(id);
     const validText = text => nonempty(text) && text === text.trim() && /\p{Script=Han}/u.test(text)
       && !/[\r\n{}<>#\[\]\\]/u.test(text);
+    if (Object.hasOwn(batch, 'legacy')) {
+      keys(batch.legacy, ['base_names_sha256', 'effects'], [], 'gem_text.legacy');
+      const { base_names_sha256: pins, effects } = batch.legacy;
+      keys(pins, ['zh-CN', 'zh-TW'], [], 'gem_text.legacy.base_names_sha256');
+      require(Object.values(pins).every(pin => HEX64.test(pin)) && object(effects),
+        'gem_text.legacy: expected frozen dictionaries and effect links');
+      for (const [effect, pair] of Object.entries(effects)) {
+        require(validId(effect) && Array.isArray(pair) && pair.length === 2 && gemId(pair[0]) && nonempty(pair[1]),
+          `gem_text.legacy: invalid link for ${effect}`);
+      }
+    }
     if (Object.hasOwn(batch, 'commands')) {
       require(object(batch.commands), 'gem_text.commands: expected a variant to skill mapping');
       for (const [variant, pair] of Object.entries(batch.commands)) {
@@ -192,9 +204,7 @@ export function validateSupplements(doc) {
     for (const [scope, rows] of Object.entries(batch.rows)) {
       require(object(rows) && Object.keys(rows).length, 'gem_text: expected rows keyed by stable ID');
       for (const [id, row] of Object.entries(rows)) {
-        const valid = scope === 'BaseItemTypes.Name'
-          ? /^Metadata\/Items\/Gems?\/[A-Za-z0-9_]+$/u.test(id)
-          : validId(id);
+        const valid = scope === 'BaseItemTypes.Name' ? gemId(id) : validId(id);
         require(valid && Array.isArray(row) && row.length === 3 && nonempty(row[0])
           && row.slice(1).every(text => validText(text) && text !== row[0]),
         `gem_text: invalid display text for ${scope} ${id}`);
