@@ -5,8 +5,8 @@
 RePoE 发布 `facts/<patch>-<n>` 后，从有最新 `main` 历史和 tag 的检出运行预演。传补丁号时会选择该补丁最新的正式 facts Release。也可用 `--facts` 指定一个正式 tag。
 
 ```sh
-mise run locale:publish -- --patch 0.5.5.10
-mise run locale:publish -- --facts facts/0.5.5.10-1
+mise run locale:publish -- --patch 1.0.0.4.3
+mise run locale:publish -- --facts facts/1.0.0.4.3-2
 ```
 
 命令核对 Release 附件与 `SHA256SUMS`，以同补丁优先、补丁从新到旧的顺序读取 `china-text/*` 和可用的历史 `inputs/*`。同补丁内先读 `china-text/*`，同类按序号从大到小。国服文本按稳定 ID 和逐字节相同的英文采用。国服资料缺席时由现有基础字典、补译和回退规则处理，查询失败会终止构建。PoBR 的 `pobr-pack` 从 [基础配置](config/locale-base.json) 固定的提交构建，只生成英文目标投影。基础词典成员、catalog 和兼容种子也在该配置集中维护。
@@ -14,7 +14,7 @@ mise run locale:publish -- --facts facts/0.5.5.10-1
 每次预演会在 `.cache/release/locale-publish/` 下建新目录，保存语言 ZIP、`receipt.json`、`SHA256SUMS`、`publish-plan.json` 和 `run-metrics.json`。审核计划里的目标、输入 tag、摘要和补译取舍，确认同一提交的 `verify` 已通过，再由维护者发布。
 
 ```sh
-mise run locale:publish -- --facts facts/0.5.5.10-1 --yes
+mise run locale:publish -- --facts facts/1.0.0.4.3-2 --yes
 ```
 
 正式发布需要已认证的 `gh`、可在远端 `main` 核实的干净提交、Rustup/Cargo，以及已合并到 PoBR `master` 并写入 `target_compiler.revision` 的 `pobr-pack` 提交。这个 pin 只在升级编译器时调整。GitHub Actions 的 **Publish PoBR locale** 可填 patch 或 facts tag，启用 `publish` 才会发布。受权的上游也可发送 `repoe-facts-published`，`client_payload.facts` 填正式 facts tag。工作流在 `main` 上运行，先通过 `mise run locale:dispatch-guard` 从 RePoE 核对已发布状态与最新序号，跳过已被更新序号或更新补丁取代的旧事件，再构建并发布 `locale/<patch>-<m>`。仅在正式发布成功后，工作流才会运行 `mise run locale:dispatch` 二次核对 Release 与 `SHA256SUMS`，并使用可选仓库密钥 `POBR_DISPATCH_TOKEN`（最小权限：`ackness/pobr` 的 `contents: write`）向 `ackness/pobr` 发送 `pobr-locale-published`；未配置该密钥或处于 dry-run 时跳过派发且不使已发布的语言包失败。

@@ -13,7 +13,7 @@ recorded separately for maintainers to review.
 **Language scope:** English (`en`), Simplified Chinese (`zh-CN`) and Traditional Chinese (`zh-TW`) only.
 Simplified Chinese is the focus and needs its own handling: its official text belongs to Tencent's China
 realm, so zh-CN data is built from Tencent's trade catalog, the China client's official text (pinned RePoE
-input Releases), pinned client language tables and reviewed manual translations, with realm recorded separately from language. English and Traditional Chinese come
+`china-text/*` and historical `inputs/*` Releases), pinned client language tables and reviewed manual translations, with realm recorded separately from language. English and Traditional Chinese come
 from the international client and GGG's trade catalog. Simplified Chinese text in the international
 client does not prove that China-realm values are the same.
 
@@ -45,7 +45,7 @@ open cross-repository gaps are in [PoBR's data status](https://github.com/acknes
 | Trade modifiers | GGG and Tencent trade catalogs, fractured-modifier reuse, PoE2DB gap filling; `dictionary.json`, `pairs.json` under `data/snapshots/<id>/generated/` | Keyed by the full trade ID **plus the English branch** |
 | Numbered templates | Conservative conversion of the trade dictionary plus `curation/curated.json`; `templates.json` | Automatic conversion only for zero or one numeric slot; multi-slot templates are reviewed by hand |
 | Native descriptions and names | Pinned RePoE client facts, CSD descriptions and explicit language tables | Keeps stat IDs, table identities, conditions and branches; queried by exact context |
-| PoBR language package | Names, display texts (including gem descriptions and monster names), stat lines with the China client's official text applied over the pinned historical zh-CN dictionary, and zh-CN and zh-TW display-text tables | Published as `locale/<patch>-<n>`; PoBR pins its assets by SHA-256. Since `locale/0.5.5.5-4` no separate support-gem display is published (-2 and -3 keep theirs) |
+| PoBR language package | Names, display texts (including gem descriptions and monster names), stat lines with the China client's official text applied over the pinned historical zh-CN dictionary, and zh-CN and zh-TW display-text tables | Published as `locale/<patch>-<n>`; PoBR pins its assets by SHA-256 (only historical `locale/0.5.5.5-2` and `-3` shipped a separate support-gem display) |
 | Manual translations | Worklists and review records under `curation/` | Drafts never reach reviewed output; a source change requires review again; official text always wins over a supplement, and shipped supplement rows carry `origin` (`agent` or `human`) |
 
 Trade IDs, game stat IDs and display text serve different purposes and do not substitute for each other.
@@ -82,7 +82,7 @@ What to edit, by purpose:
 | Explicitly override an existing trade translation | [`curation/overrides.json`](curation/overrides.json), with reason and source |
 | Non-trade templates, multi-slot templates, rare-name words | [`curation/curated.json`](curation/curated.json) |
 | Native name or description supplements | [`curation/native-translations.json`](curation/native-translations.json), reviewed through the [workbench flow](docs/translation-workbench.md) (Chinese) |
-| Mod-line templates outside the trade catalog, minion/spectre names, corrections of shipped `stat_lines.json` rows | [`curation/display-supplements.json`](curation/display-supplements.json); every record carries `origin` (`agent` or `human`), which reaches PoBR ([display supplements](docs/translation-workbench.md#显示补译与来源标记), Chinese) |
+| Mod-line templates outside the trade catalog, minion/spectre names, `stat_lines.json` corrections, plus reviewed `base_names`, `gem_text` (including `commands`) and `display_labels` (including `specific_skills`) batches | [`curation/display-supplements.json`](curation/display-supplements.json); every record carries `origin` (`agent` or `human`), which reaches PoBR. On same-patch rebuilds, `gem_text.commands` and `display_labels` fail the build if their pinned `facts_sha256` disagrees with the current `facts` package until reviewed and updated ([display supplements](docs/translation-workbench.md#显示补译与来源标记), [RELEASING.md](RELEASING.md), Chinese) |
 | Additional pages to fetch | [`curation/trade-sources.json`](curation/trade-sources.json) |
 
 ## Layout
@@ -90,7 +90,7 @@ What to edit, by purpose:
 ```text
 curation/                       hand-maintained inputs (trade, templates, overrides, native/display supplements, sources)
 config/locale-base.json        fixed dependencies for locale publication
-data/                           locally generated trade snapshots and current pointer
+data/                           locally generated trade snapshots and current pointer (created by refresh, ignored by Git)
 reports/                        committed workbench queues, generated (not an input)
 src/cli.mjs                     command entry for the trade dictionary and native text
 src/trade/                      trade dictionary: fetch, pairing, generation, checks
@@ -107,8 +107,11 @@ sources/                        locale provenance ledger
 
 `mise run locale:publish -- --patch <patch>` discovers the facts and China-text Releases, builds the target
 projection with the pinned `pobr-pack` and stages the locale ZIP and its receipt. Maintainers can publish the
-verified package from `main`. Historical inputs and recipes remain available through
-`mise run release:historical-replay`. See [RELEASING.md](RELEASING.md).
+verified package from `main`, or let [`.github/workflows/publish-locale.yml`](.github/workflows/publish-locale.yml)
+run on RePoE's `repoe-facts-published` dispatch (guarding against stale facts or older patches via
+`mise run locale:dispatch-guard`), publish `locale/<patch>-<m>`, and dispatch `pobr-locale-published` to
+`ackness/pobr` via `mise run locale:dispatch` when `POBR_DISPATCH_TOKEN` is configured. Historical inputs and
+recipes remain available through `mise run release:historical-replay`. See [RELEASING.md](RELEASING.md).
 
 ## Sources and rights
 

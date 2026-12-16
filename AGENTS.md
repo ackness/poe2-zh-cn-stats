@@ -19,6 +19,7 @@ Never move or delete `locale/*` or `handoff/*` tags or replace archived assets. 
 ## Validation by change type
 
 - Code, `curation/`, or `config/locale-base.json`: `mise run check` (plus a targeted `mise run locale:publish` dry run for `src/release/`, `src/pobr/`, or `config/locale-base.json`).
+- Same-patch RePoE rebuilds (`facts/<patch>-<n+1>`): `locale:publish` fails loudly if reviewed `gem_text.commands` or `display_labels` batches in `curation/display-supplements.json` still pin an older `facts_sha256`; re-verify and update those pins before publishing.
 - Docs only: `mise exec -- node --test test/docs.test.mjs`.
 
 ## Pull requests
