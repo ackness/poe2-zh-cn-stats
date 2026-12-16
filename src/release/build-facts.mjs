@@ -183,11 +183,16 @@ function readNoLocaleTarget(spec, target, facts) {
     [ITEM_CLASS_SCOPE, classes],
   ]);
   const templates = statTemplates(docs.stat_descriptions);
+  const global = docs.stat_descriptions.scopes.stat_descriptions;
+  const level = global?.descriptors?.['unique_jewel_specific_skill_level_+_level'];
+  const usesSkillNames = level?.branches?.some(branch =>
+    branch.template === '+{0} to Level of all {1} Skills' && branch.lookups?.[1] === 'specific_skill');
   return {
     manifestPin: pinOf(manifestRaw),
     overlays,
     targets,
     templates,
+    levelSkills: usesSkillNames ? global.lookup_values?.specific_skill : undefined,
     crossCheck: {
       facts_manifest_sha256: factsManifestSha,
       descriptions_manifest_sha256: descManifestSha,
@@ -330,7 +335,7 @@ export function projectChinaDisplay(target, targetData, china, catalogLoaded, { 
 
 // Older China catalogs used placeholder ascendancies on the same IDs.
 // Recheck the live English and preserve any usable same-identity translation.
-function addDisplayLabels(sidecar, batch, targets, patch, factsSha) {
+function addDisplayLabels(sidecar, batch, targets, patch, factsSha, levelSkills) {
   if (batch?.status !== 'reviewed' || batch.game_patch !== patch || batch.facts_sha256 !== factsSha) return {};
   const adopted = {};
   const cn = sidecar.locale === 'zh-CN';
@@ -345,13 +350,24 @@ function addDisplayLabels(sidecar, batch, targets, patch, factsSha) {
       (adopted[scope] ??= []).push(id);
     }
   }
-  for (const [english, pair] of Object.entries(batch.literals)) {
-    const text = pair[cn ? 0 : 1];
-    if (!text || Object.hasOwn(sidecar.entries, english)) continue;
+  const add = (english, text) => {
+    if (!text || Object.hasOwn(sidecar.entries, english)) return;
     sidecar.entries[english] = text;
     sidecar.origins ??= { entries: {}, scopes: {} };
     sidecar.origins.entries[english] = batch.origin;
     (adopted.entries ??= []).push(english);
+  };
+  for (const [english, pair] of Object.entries(batch.literals)) add(english, pair[cn ? 0 : 1]);
+  // UniqueJewelSpecificSkillLevelBonus1/2 roll 1–3 and 1–2. Resolve names
+  // in the gem scope so unrelated skills with the same English stay separate.
+  for (const [key, id] of Object.entries(batch.specific_skills ?? {})) {
+    const name = levelSkills?.[key];
+    if (!name || targets.get(BASE_NAME_SCOPE)?.get(id) !== name) continue;
+    const pair = sidecar.scopes[BASE_NAME_SCOPE]?.[id] ?? sidecar.scopes['PoBR.BaseItemTypes.Name']?.[id];
+    if (pair?.[0] !== name || !pair[1]?.trim() || pair[1] === name) continue;
+    for (const roll of ['1', '2', '3', '(1-2)', '(1-3)']) {
+      add(`+${roll} to Level of all ${name} Skills`, `所有${pair[1]}技能${cn ? '等级' : '等級'} +${roll}`);
+    }
   }
   return Object.keys(adopted).length ? { supplemented_display_labels: adopted } : {};
 }
@@ -588,8 +604,10 @@ export async function buildFactsLocale(request, out, { repo = ROOT } = {}) {
   );
   const cnGemText = addGemText(cnProjected.sidecar, curationDoc.gem_text, twTargets, patch, facts);
   const twGemText = addGemText(twProjected.sidecar, curationDoc.gem_text, twTargets, patch, facts);
-  const cnLabels = addDisplayLabels(cnProjected.sidecar, curationDoc.display_labels, twTargets, patch, request.facts.sha256);
-  const twLabels = addDisplayLabels(twProjected.sidecar, curationDoc.display_labels, twTargets, patch, request.facts.sha256);
+  const labelsFor = sidecar => addDisplayLabels(sidecar, curationDoc.display_labels, twTargets,
+    patch, request.facts.sha256, targetData.levelSkills);
+  const cnLabels = labelsFor(cnProjected.sidecar);
+  const twLabels = labelsFor(twProjected.sidecar);
   const zhCnDisplayRaw = Buffer.from(JSON.stringify(cnProjected.sidecar) + '\n');
   const zhTwDisplayRaw = Buffer.from(JSON.stringify(twProjected.sidecar) + '\n');
 

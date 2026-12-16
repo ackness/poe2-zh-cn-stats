@@ -39,6 +39,12 @@ mise run locale:publish -- --facts facts/0.5.5.10-1 --yes
 现有的冲突标记。请在 `supplemented_display_labels` 核对采纳清单。数值词条仍用 `entries`
 的 `stat-line` 记录，必须匹配英文模板和关联的属性 ID 集合。
 
+`display_labels.specific_skills` 记录指定技能等级珠宝的查表编号和宝石基底 ID。
+构建时检查当前补丁、facts 摘要、等级模板和 `specific_skill` 查表方式，要求宝石英文名和查表结果一致。
+两个语言版本分别使用自己的基底译名。只有基础词缀 `UniqueJewelSpecificSkillLevelBonus1/2`
+允许的等级及范围才生成完整显示文本，已有文本和冲突标记优先。此表不改变导入名称或装备数值。
+补丁更新时还要核对原始等级区间和命令关联，再更新这批补译的来源。
+
 ## 本地预演
 
 正式 facts 尚未发布时，可用本地 facts ZIP 和已有的 `pobr-pack` checkout 预演。默认仍从 RePoE 查询国服包。

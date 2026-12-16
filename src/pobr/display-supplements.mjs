@@ -173,7 +173,7 @@ export function validateSupplements(doc) {
   if (Object.hasOwn(doc, 'display_labels')) {
     const batch = doc.display_labels;
     keys(batch, ['game_patch', 'facts_sha256', 'sources', 'origin', 'basis', 'author', 'note', 'status', 'review', 'rows', 'literals'],
-      [], 'display_labels');
+      ['specific_skills'], 'display_labels');
     attribution(batch, 'display_labels', BASES);
     require(nonempty(batch.game_patch) && HEX64.test(batch.facts_sha256)
       && Array.isArray(batch.sources) && batch.sources.length && batch.sources.every(nonempty),
@@ -189,6 +189,14 @@ export function validateSupplements(doc) {
       }
     }
     require(object(batch.literals), 'display_labels: expected literal pairs');
+    if (Object.hasOwn(batch, 'specific_skills')) {
+      require(object(batch.specific_skills), 'display_labels.specific_skills: expected lookup keys');
+      for (const [key, id] of Object.entries(batch.specific_skills)) {
+        require(/^[1-9]\d*$/u.test(key) && typeof id === 'string'
+          && /^Metadata\/Items\/Gems?\/SkillGem[A-Za-z0-9_]+$/u.test(id),
+        `display_labels.specific_skills: invalid skill gem for ${key}`);
+      }
+    }
     for (const [en, pair] of Object.entries(batch.literals)) {
       require(safe(en) && !Object.hasOwn(Object.prototype, en) && Array.isArray(pair) && pair.length === 2
         && pair.some(translated) && pair.every(s => s === null || translated(s)),

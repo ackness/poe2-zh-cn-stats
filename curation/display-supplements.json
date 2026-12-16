@@ -6613,21 +6613,24 @@
     }
   ],
   "gem_text": {
-    "game_patch": "1.0.0.2.5",
-    "facts_sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951",
+    "game_patch": "1.0.0.4.3",
+    "facts_sha256": "3e9138969be68dac0e44396930bb72da69812d1917359ceab0de794a01d78c33",
     "sources": [
       "facts/1.0.0.2.5-1 · BaseItemTypes.Name、ActiveSkills.DisplayedName、ActiveSkills.ShortDescription、ActiveSkills.Description 和 GemEffects.SupportText 的英文及繁中原文",
-      "locale/1.0.0.2.5-2 · 同名宝石、招架、月华碎影和穿刺等简中术语"
+      "locale/1.0.0.2.5-2 · 同名宝石、招架、月华碎影和穿刺等简中术语",
+      "facts/1.0.0.4.3-1 · 按 ActiveSkills.Id 核实新繁中说明、英文原文及 11 条指令短说明。黑暗斗篷使用 cloak_of_darkness 的繁中技能名。",
+      "https://poe2db.tw/cn/Skewer · https://poe2db.tw/cn/Gladiators_Prowess · https://poe2db.tw/cn/Conduit_of_the_Stormy_Seas · https://poe2db.tw/cn/Arctic_Tomb · 国服技能和机制术语。",
+      "国服交易 2026-12-15 的技能及词条名，来源和摘要见本文件 base_names。"
     ],
     "origin": "agent",
     "basis": "official-terms",
     "author": "Codex",
     "note": "仅供显示。按原文补译缺失的名称和说明，参考繁中客户端中标记损坏的说明。保留开发占位、未启用及原文未完的提示。",
     "status": "reviewed",
-    "review": { "by": "Codex", "note": "复核 18 对 ID 与精确英文、简繁术语及 11 条指令短说明。已修订穿甲弩箭、持续吟唱和吸纳。巨灵按怪物技能表交叉核对，侍从按命令序号和技能身份核对，未实测游戏内派发。仅作非官方显示补译。" },
+    "review": { "by": "Codex", "note": "静态核对 1.0.0.4.3 的 26 条主动说明、4 条辅助说明、5 个宝石名及 11 条命令技能短说明。穿膛对应新版小写 ID skewer。旧版无效或损坏的说明保留补译，新版已提供可用繁中时优先使用客户端文本。" },
     "commands": {
-      "AscendancyCommandFireDjinnFireRunes": ["djinn_fire_rune", "命令鲁詹布下符文，踩上符文时会爆发出火焰龙卷风。"],
-      "AscendancyCommandFireDjinnMassFusillade": ["djinn_mass_fusillade", "命令鲁詹召出两拨燃烧的余烬，然后向前方齐射。"],
+      "AscendancyCommandFireDjinnFireRunes": ["djinn_fire_rune", "命令鲁詹布下符文。敌人踩上符文时，符文会爆发出火焰龙卷风。"],
+      "AscendancyCommandFireDjinnMassFusillade": ["djinn_mass_fusillade", "命令鲁詹召出两轮燃烧的余烬，然后向前方齐射。"],
       "AscendancyCommandFireDjinnMeteor": ["djinn_meteor", "命令鲁詹传送到目标位置，掀起熔岩浪潮。"],
       "AscendancyCommandSandDjinnExplosiveTeleport": ["djinn_explosive_teleport", "命令凯拉里在目标位置制造一个会爆炸的分身。"],
       "AscendancyCommandSandDjinnHandSlam": ["djinn_hand_slam", "持续吟唱并命令凯拉里创造悬浮的刀刃，结束吟唱时，刀刃会猛砸地面。"],
@@ -6641,7 +6644,8 @@
     "rows": {
       "BaseItemTypes.Name": {
         "Metadata/Items/Gem/SkillGemParryQuarterstaff": ["Parry", "招架", "招架"],
-        "Metadata/Items/Gems/SkillGemTriggeredBoneShrapnelOnPin": ["Bone Shrapnel", "钙质碎片", "骨片"],
+        "Metadata/Items/Gems/SkillGemCloakOfDarkness": ["Cloak of Darkness", "黑暗斗篷", "影蔽防護"],
+        "Metadata/Items/Gems/SkillGemTriggeredBoneShrapnelOnPin": ["Bone Shrapnel", "钙质碎片", "骨片爆炸"],
         "Metadata/Items/Gems/SkillGemTriggeredMoonbeamFromPowerCharge": ["Moonbeams", "月华碎影", "映月光束"],
         "Metadata/Items/Gems/SkillGemTriggeredToxicPustuleOnPoison": ["Toxic Pustules", "剧毒脓包", "劇毒膿包"]
       },
@@ -6652,22 +6656,38 @@
         "KnightsAnthemSupport": ["[DNT] Description", "游戏数据仅有占位文字，暂无技能说明。", "遊戲資料僅有佔位文字，暫無技能說明。"]
       },
       "ActiveSkills.Description": {
+        "arctic_tomb": ["While active, periodically grants stages of an icy barrier that gives you more [Armour|Armour] per stage. Being [Hit] by an Enemy while you have this buff consumes all stages to [Trigger] Arctic Force, releasing a burst of [Cold] [Spell] damage around you.", "开启期间，定期获得冰霜屏障层数，每层使你的护甲总增。拥有此增益时，若被敌人击中，则消耗所有层数，触发极寒之力，对周围造成一次冰霜法术范围伤害。", "啟用期間，會定期獲得冰霜屏障層數，每層可提供更多護甲。當你擁有此增益時受到敵人擊中，會消耗所有層數以觸發極寒憾破，並在周圍釋放一股冰冷法術傷害爆發。"],
         "armour_piercing_rounds_ammo": ["[Ammunition|Load your Crossbow] with a clip of bolts that can be fired rapidly and [ArmourBreak|Break enemy Armour]. Using this Skill again [Reload|Reloads] the clip.", "为战弩装填一匣贯甲弹药。可快速连射，破坏敌人的护甲。再次使用此技能可重新装填箭匣。", "為十字弓裝填一匣穿甲弩箭。可快速連射，破壞敵人的護甲。再次使用此技能可重新裝填彈匣。"],
+        "charge_detonator": ["Raise Izaro's Prototype [Totem], which holds your [Hazard|Hazards] in stasis, preventing them from being triggered by enemies. It periodically releases a Pulse, triggering and [Rearm|Rearming] the [Hazard|Hazards].", "召出伊泽洛的原型图腾，使你的危害陷入停滞，敌人无法触发它们。图腾会定期释放脉冲，触发这些危害并将其重新武装。", "召喚伊澤洛的原型圖騰，將你的危險維持在停滯狀態，防止它們被敵人觸發。該圖騰會定期釋放脈衝，觸發並再次武裝這些危險。"],
+        "conduit_of_the_brinerot": ["Charge your weapon and hurl it at the target location, creating an electrified Conduit. [Strike|Striking] the Conduit [Trigger|Triggers] Living Conduits to emerge and fire lightning bolts at enemies. [Projectile|Projectiles] that pass through the Conduit cause it to [Trigger] deadly Brinerot Arcs. Reusing this Skill recalls your weapon.", "为武器充能并将其掷向目标位置，生成一个带电导体。打击导体时会触发活体导体，使其现身并向敌人发射闪电矢。投射物穿过导体时，会使导体触发致命的布琳洛特电弧。再次使用此技能可收回武器。", "為你的武器充能並擲向目標地點，創造一個通電導引。打擊該導引會觸發活體導引現身並朝敵人發射閃電箭。穿過該導引的投射物會使其觸發致命的布琳洛特電弧。再次使用此技能可召回你的武器。"],
+        "empowered_medallion": ["Draw out latent power from your amulet for a short time, granting you a [Buff] that increases the bonuses gained from your equipped Amulet. Channelling gains stages, making the [Buff] more powerful and refreshing it's duration.", "短暂激发项链的潜力，获得一个增强已装备项链加成的增益。持续吟唱可积累层数，增强该增益并刷新其持续时间。", "短時間內激發你項鍊中的潛在力量，賦予你一個能提高已裝備項鍊加成效果的增益。引導可獲得層數，使該增益更加強大並刷新其持續時間。"],
+        "eternal_mana_tempest": ["Using a Mana [Flask] [Trigger|Triggers] a storm of arcane energies around you that [Empowered|Empowers] your Mana-costing [Spell|Spells]. Maintaining the storm constantly drains your Mana, and spending more causes it to drain faster. The power of the storm grows every time you use a Mana [Flask], until you run out of Mana and can no longer maintain the storm.", "使用魔力药剂时，在身边触发一场奥术能量风暴，强化你消耗魔力的法术。维持风暴会持续消耗魔力。你花费的魔力越多，风暴消耗魔力的速度就越快。每次使用魔力药剂都会增强风暴，直到魔力耗尽、风暴消散。", "使用魔力藥劑時會觸發一陣跟隨你的秘法能量風暴，並賦能你消耗魔力的法術。維持風暴會持續消耗你的魔力，而花費的魔力越多，消耗速度就越快。每次使用魔力藥劑都會增強風暴，直到魔力耗盡、風暴消散。"],
         "galvanic_rounds_ammo": ["[Ammunition|Load your Crossbow] with a clip of charged bolts which emit [Chain|Chaining] [Lightning] beams when they [Hit] enemies. Using this Skill again [Reload|Reloads] the clip.", "为战弩装填一匣带电弩箭。弩箭击中敌人时会释放可连锁的闪电光束。再次使用此技能可重新装填箭匣。", "為十字弓裝填一匣帶電弩箭。弩箭擊中敵人時會釋放可連鎖的閃電光束。再次使用此技能可重新裝填彈匣。"],
+        "gladiators_prowess": ["Whirl around you, [Strike|Striking] with both of your [Sword|Swords]. [Hit|Hitting] a [ParriedDebuff|Parried] target [Consume|Consumes] the [Debuff] to cause an explosion of gore that inflicts [Bleeding], and [Hit|Hitting] an enemy that is [PrimedStun|Primed for Stun] will [HeavyStun|Heavy Stun] them. Holding down the Skill places you in a [ReadyStance|Ready Stance]. This Skill can place you in both [ReadyStance|Blood and Sand Stances]. Gain [ReadyStance|Blood Stance] if you caused a blood explosion and [ReadyStance|Sand Stance] if you [HeavyStun|Heavy Stunned] an enemy with this Skill. Consumes a [Charges|Frenzy Charge] if possible to cause Blood explosions on [Hit], send out Sand Disks on use, and automatically enter [ReadyStance|Blood and Sand Stance].", "旋身挥动双剑，打击周围的敌人。击中被招架的目标时，消耗该减益，引发可施加流血的血腥爆炸。击中处于可晕眩状态的敌人时，使其陷入重度晕眩。按住技能可进入就绪姿态。此技能可以让你同时进入血之姿态和沙之姿态。引发血腥爆炸时进入血之姿态，以此技能使敌人陷入重度晕眩时进入沙之姿态。若能消耗一个狂怒球，则消耗它，使本次技能在击中时引发血腥爆炸，使用时发射沙盘，并自动进入血之姿态和沙之姿态。", "在周身旋轉，同時以你的兩把劍進行打擊。擊中一名受招架的目標會消耗該減益以引發一陣會施加流血的血肉爆炸，而擊中一名處於可暈眩狀態的敵人會對其造成沉重暈眩。按住技能會使你進入準備姿態。此技能可使你同時進入血腥與沙戮姿態。若你以此技能引發了血肉爆炸則獲得血腥姿態，若以此技能使敵人陷入沉重暈眩則獲得沙戮姿態。若可行，使用時會消耗一顆狂怒球，使擊中時引發血肉爆炸、在使用時射出沙盤，並自動進入血腥與沙戮姿態。"],
         "graven_stakes_ammo": ["[Ammunition|Load your Crossbow] with stakes that [Pierce|Pierce] [MonsterRarity|Normal] and [MonsterRarity|Magic] enemies, inflicting [Impale] on [Hit] based on the [Power] of the target. The stake embeds in the final target or the ground and [DetonationTime|Detonates] after a short delay, dealing more damage for each [Impale] on the target it is embedded in. [Ammunition] for this Skill cannot be [Reload|Reloaded] manually.", "为战弩装填桩矢。桩矢可穿透普通和魔法敌人，击中时根据目标的威力值施加穿刺。桩矢会嵌入最后击中的目标或地面，短暂延迟后引爆。被嵌入的目标身上每有一层穿刺，桩矢造成的伤害就越高。此技能的弹药无法手动重新装填。", "為十字弓裝填樁矢。樁矢可穿透一般和魔法敵人，擊中時根據目標的強度造成穿刺。樁矢會嵌入最後擊中的目標或地面，短暫延遲後引爆。被嵌入的目標身上每有一層穿刺，樁矢造成的傷害就越高。此技能的彈藥無法手動重新裝填。"],
         "ice_shards_ammo": ["[Ammunition|Load your Crossbow] with a clip of icy bolts that rapidly fire at the ground, leaving a shard of ice at the impact location that arms after a duration. After arming, the ice shards explode when enemies step on them, dealing more damage the longer they have been armed, up to a maximum. Using this Skill again [Reload|Reloads] the clip.", "为战弩装填一匣冰霜弩箭。快速向地面射击，在落点留下冰屑。冰屑经过一段时间后就绪，敌人踩上时会爆炸。就绪后经过的时间越长，爆炸伤害越高，直至达到上限。再次使用此技能可重新装填箭匣。", "為十字弓裝填一匣冰霜弩箭。快速向地面射擊，在落點留下寒冰碎片。碎片經過一段時間後武裝，敵人踩上時會爆炸。武裝後經過的時間越長，爆炸傷害越高，直到達到上限。再次使用此技能可重新裝填彈匣。"],
+        "null_trap_throw": ["Throws a [Trap] that rips a hole in space when [Trigger|Triggered], dealing chaos damage and [Trigger|Triggering] Grasp of Darkness on each target [Hit].", "投掷一个陷阱。触发时，陷阱会撕裂空间，造成混沌伤害，并对每个击中的目标触发黑暗之握。", "投擲一個陷阱。觸發時，陷阱會在空間中撕開一道裂隙，造成混沌傷害並對每個擊中的目標觸發黑暗抓握。"],
         "parry_quarterstaff": ["[DNT] Ready your [Quarterstaff] to parry the next [Hit] you would take, [Block|Blocking] the [Hit] and retaliating with a quick sweep that leaves enemies off balance, causing them to take massively increased [Attack] damage for a short duration. Parrying causes you to accumulate [HeavyStunPlayer|Heavy Stun] buildup. You cannot [Evasion|Evade] a [Hit] you could parry, but [Evasion] instead grants an equal chance to avoid this [HeavyStunPlayer|Heavy Stun] buildup.", "开发占位。架起节杖，招架下一次即将受到的击中。格挡此次击中并以快速横扫反击，使敌人失去平衡，短时间内受到的攻击伤害大幅提高。招架会使你产生重度晕眩积蓄。你无法闪避可招架的击中，但有等同于原闪避率的几率避免此次重度晕眩积蓄。", "開發佔位。架起細杖，招架下一次即將受到的擊中。格擋此次擊中並以快速橫掃反擊，使敵人失去平衡，短時間內受到的攻擊傷害大幅提高。招架會使你累積沉重暈眩。可招架的擊中無法閃避，你的閃避率改為提供等量機率來避免此次沉重暈眩累積。"],
+        "ravenous_swarm": ["While active and enemies are present, swarms of insects emerge from your body to pursue nearby enemies. The swarms are untargetable [Minion|Minions] that [Attack] enemies [Poison|poisoning] them and [ArmourBreak|Breaking] their [Armour].", "技能开启期间，若有敌人在场，虫群会从你体内涌出，追击附近的敌人。虫群是无法被选为目标的召唤生物，会攻击敌人，使其中毒并粉碎其护甲。", "啟動期間且存在敵人時，會從你的體內湧出蟲群追擊附近敵人。蟲群為無法做為目標的召喚物，會攻擊敵人，使其中毒並破壞其護甲。"],
         "serpent_bearer": ["While active, store Venom while you Sprint. When your sprint ends, this skill is [Trigger|Triggered] to unleash the stored Venom to damage and apply [NecroticPoison|Necrotic Poison] to enemies around you.", "启用时，在奔跑期间储存毒液。奔跑结束时触发此技能，释放储存的毒液，对周围敌人造成伤害并施加腐化中毒。", "啟用時，在衝刺期間儲存毒液。衝刺結束時觸發此技能，釋放儲存的毒液，對周圍敵人造成傷害並施加壞死劇毒。"],
         "shockburst_shards_ammo": ["[Ammunition|Load your Crossbow] with charged bolts that fragment in flight, releasing damaging pulses upon [Hit|Hitting] an enemy affected by a [LightningAilment|Lightning Ailment]. These fragments can [Merging|Merge].", "为战弩装填带电弩箭。弩箭在飞行途中分裂成碎片。碎片击中受闪电异常状态影响的敌人时会释放伤害脉冲。这些碎片可以融合。", "為十字弓裝填帶電弩箭。弩箭在飛行途中分裂成碎片。碎片擊中受閃電異常狀態影響的敵人時會釋放傷害脈衝。這些碎片可以融合。"],
-        "triggered_empowered_moonbeam_from_power_charge": ["Spend a [Charges|Power Charge] to call down power Moonbeams that strike a number of enemies around you.", "消耗一个暴击球，召下多道月华碎影，打击周围的多个敌人。", "消耗一顆暴擊球，召下多道映月光束，打擊周圍的多個敵人。"],
+        "skewer": ["Dash to your target and gut them to [InflictWeakness|Inflict a Weakness], with [HeavyStun|Heavy Stunned] targets having more of their Life affected. Enemies which have had a [RevealWeakness|Weakness] applied this way are immune to additional [InflictWeakness|Inflicted Weaknesses] until they are [HeavyStun|Heavy Stunned]. Apply an additional [RevealWeakness|Weakness] if used while [DualWield|dual-wielding]. ", "冲向目标，刺穿其腹部并施加弱点。若目标处于重度晕眩状态，弱点会影响更大比例的生命。以此方式被施加弱点的敌人会免疫额外施加的弱点，直至其陷入重度晕眩。双持武器时使用此技能，会额外施加一个弱点。", "衝刺至目標身邊並將其開膛破肚以施加弱點，處於重度暈眩狀態的目標會有更多生命受到影響。以此方式被施加弱點的敵人，在受到重度暈眩前對額外施加的弱點免疫。若在雙持武器時使用，則額外施加一層弱點。"],
+        "stone_ward": ["While active, stores a portion of [Physical] Damage you prevent from [Hit|Hits] you take. Using this skill creates an armour of stone, granting [Guard] based on the amount of damage prevention stored.", "开启期间，储存你受到击中时避免的部分物理伤害。使用此技能会生成一层岩石护甲，根据已储存的伤害防止量获得防卫。", "技能開啟期間，儲存你從承受的擊中中所防止的一部分物理傷害。使用此技能會創造一層堅石護甲，根據儲存的傷害防止量給予守護。"],
+        "triggered_blood_nova_from_life_flask": ["Send a nova of Blood in all directions,  dealing [Physical] [Attack] damage that is not based on your [MartialWeapon|Weapon] and leaves a pool of [BloodGround|Blood Ground].", "向四周释放鲜血新星，造成不基于武器的物理攻击伤害，并留下一片鲜血地面。", "向四周發射一圈鮮血新星，造成不基於你武器的物理攻擊傷害，並留下一灘鮮血地面。"],
+        "triggered_bone_shrapnel_on_pin": ["Deal [Physical] [Spell] Area Damage when you [Pinned|Pin] an enemy.", "你定身敌人时，造成物理法术范围伤害。", "當你使敵人陷入釘身狀態時，造成物理法術範圍傷害。"],
+        "triggered_crater_from_endurance_charge": ["Spends an [Charges|Endurance Charge] to create multiple Fissures when you [Slam].", "使用猛击时，消耗一个耐力球，生成多道裂缝。", "當你使用重擊時，消耗一顆耐力球以製造數道裂縫。"],
+        "triggered_elemental_discharge_on_consume_ignite": ["[Trigger|Triggered] when supported skill [Consume|Consumes] [Ignite], to deal [Fire] Damage.", "被辅助技能消耗点燃时触发，造成火焰伤害。", "當受輔助技能消耗點燃時觸發，造成火焰傷害。"],
+        "triggered_empowered_moonbeam_from_power_charge": ["Spend a [Charges|Power Charge] to call down power Moonbeams that strike a number of enemies around you.", "消耗一个暴击球，召下强力的月华碎影，打击周围数名敌人。", "消耗一顆暴擊球，召下多道映月光束，打擊周圍的多個敵人。"],
         "triggered_flesh_chunks_on_kill": ["Carve off Volatile chunks of flesh that fall to the ground and [DetonationTime|Detonate] after a short delay, dealing [Attack] damage in an area.", "切下不稳定的血肉块。血肉块落地片刻后引爆，造成范围攻击伤害。", "切下不穩定的血肉塊。血肉塊落地片刻後引爆，造成範圍攻擊傷害。"],
+        "triggered_hatching_elementals_on_slam": ["Creates Skittering Stone [Minion|Minions] when [Slam|Slamming].", "使用猛击时生成飞掠石召唤生物。", "使用重擊時創造飛掠之石召喚物。"],
+        "triggered_ice_fragments_attack_on_hit": ["[Trigger] [Fragment|Ice Fragments] when you hit a [Freeze|Frozen] target. [Fragment|Ice Fragments] are Projectiles which explode to deal [Attack] [Cold] Damage in an area after a short delay.", "击中被冻结的目标时触发冰霜碎片。冰霜碎片是投射物，会在短暂延迟后爆炸，造成范围冰霜攻击伤害。", "當你擊中一名冰凍目標時觸發冰霜碎片。冰霜碎片為投射物，在短暫延遲後引爆，於範圍內造成攻擊冰冷傷害。"],
         "triggered_impaling_blade_on_stun": [" Send forward a Large Blade when you [HeavyStun|Heavy Stun] an enemy to deal large damage and [Impale].", "使敌人陷入重度晕眩时，向前发射一把巨刃，造成大量伤害并施加穿刺。", "使敵人陷入沉重暈眩時，向前發射一把巨刃，造成大量傷害並施加穿刺。"]
       }
     }
   },
   "display_labels": {
-    "game_patch": "1.0.0.2.5",
-    "facts_sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951",
+    "game_patch": "1.0.0.4.3",
+    "facts_sha256": "3e9138969be68dac0e44396930bb72da69812d1917359ceab0de794a01d78c33",
     "sources": [
       "https://poe2.qq.com/webplat/info/news_version3/61550/61917/61920/m22869/202612/994237.shtml · 国服赛季公告，职业与升华、传奇物品和机制名称。",
       "https://poe.game.qq.com/api/trade2/data/items (2026-12-15, SHA-256 b9714167f1db17fa4cadb79c28ab64280455e9924b45d163113114d6290ce5fe)",
@@ -6680,7 +6700,9 @@
       "RuneConvertChaos 的符文名参照两服原文。",
       "https://poe2db.tw/tw/Greentusk · https://poe2db.tw/cn/Mj%C3%B6lner · https://poe2db.tw/tw/Mj%C3%B6lner",
       "同版交易 skill.triggered_blood_nova_from_life_flask、enchant.stat_2954116742（53150、5660、58183），繁中对应同 ID 天赋和技能。亲和按两服同 ID 核对英文，暂译仅供显示。",
-      "按完整词条的英文分行核对夜卫、低血和深渊珠宝的独立诊断文本。"
+      "按完整词条的英文分行核对夜卫、低血和深渊珠宝的独立诊断文本。",
+      "facts/1.0.0.4.3-1 · Affinities 的 97 个 Id 与国服及国际服 2026-12-15 交易词条按相同 stat 标识核对。国服保留英文亲和名，中文均为非官方释义。",
+      "facts/1.0.0.4.3-1 · specific_skill 的 245 至 301 号与 BaseItemTypes.Name 按完整英文配对。UniqueJewelSpecificSkillLevelBonus1 和 2 分别提供 1 至 3 级和 1 至 2 级。"
     ],
     "origin": "agent",
     "basis": "official-terms",
@@ -6689,7 +6711,7 @@
     "status": "reviewed",
     "review": {
       "by": "Codex",
-      "note": "按名称、角色 ID、公告和交易条目核对，仅在对应 facts 包采用。亲和名称是临时中文解释。"
+      "note": "核对 1.0.0.4.3 的 5 个职业与升华标识及英文、57 个技能查表编号和对应宝石。亲和释义沿用既有译法，同一名称各档保持一致。"
     },
     "rows": {
       "Characters.Name": {
@@ -6949,12 +6971,327 @@
       "Desecration makes this item unstable": [
         "渎灵会使物品不稳定。",
         "褻瀆會使此物品不穩定。"
+      ],
+      "Grants Lesser Molten Affinity": [
+        "获得低阶熔火亲和",
+        "獲得低階熔火親和"
+      ],
+      "Grants Lesser Fulmination Affinity": [
+        "获得低阶雷霆亲和",
+        "獲得低階雷霆親和"
+      ],
+      "Grants Lesser Vitae Affinity": [
+        "获得低阶生命亲和",
+        "獲得低階生命親和"
+      ],
+      "Grants Lesser Resilience Affinity": [
+        "获得低阶韧性亲和",
+        "獲得低階韌性親和"
+      ],
+      "Grants Lesser Elusion Affinity": [
+        "获得低阶躲避亲和",
+        "獲得低階躲避親和"
+      ],
+      "Grants Lesser Aegis Affinity": [
+        "获得低阶守护亲和",
+        "獲得低階守護親和"
+      ],
+      "Grants Lesser Influence Affinity": [
+        "获得低阶影响亲和",
+        "獲得低階影響親和"
+      ],
+      "Grants Lesser Assault Affinity": [
+        "获得低阶突袭亲和",
+        "獲得低階突襲親和"
+      ],
+      "Grants Lesser Arcana Affinity": [
+        "获得低阶奥秘亲和",
+        "獲得低階奧秘親和"
+      ],
+      "Grants Moderate Molten Affinity": [
+        "获得中阶熔火亲和",
+        "獲得中階熔火親和"
+      ],
+      "Grants Moderate Infernal Affinity": [
+        "获得中阶炼狱亲和",
+        "獲得中階煉獄親和"
+      ],
+      "Grants Moderate Arctic Affinity": [
+        "获得中阶极寒亲和",
+        "獲得中階極寒親和"
+      ],
+      "Grants Moderate Gelid Affinity": [
+        "获得中阶冰寒亲和",
+        "獲得中階冰寒親和"
+      ],
+      "Grants Moderate Fulmination Affinity": [
+        "获得中阶雷霆亲和",
+        "獲得中階雷霆親和"
+      ],
+      "Grants Moderate Charged Affinity": [
+        "获得中阶蓄电亲和",
+        "獲得中階蓄電親和"
+      ],
+      "Grants Moderate Entropy Affinity": [
+        "获得中阶熵增亲和",
+        "獲得中階熵增親和"
+      ],
+      "Grants Moderate Viscera Affinity": [
+        "获得中阶脏腑亲和",
+        "獲得中階臟腑親和"
+      ],
+      "Grants Moderate Lancing Affinity": [
+        "获得中阶穿刺亲和",
+        "獲得中階穿刺親和"
+      ],
+      "Grants Moderate Subdual Affinity": [
+        "获得中阶压制亲和",
+        "獲得中階壓制親和"
+      ],
+      "Grants Moderate Crushing Affinity": [
+        "获得中阶碾压亲和",
+        "獲得中階輾壓親和"
+      ],
+      "Grants Moderate Osteomancy Affinity": [
+        "获得中阶骨术亲和",
+        "獲得中階骨術親和"
+      ],
+      "Grants Moderate Root Affinity": [
+        "获得中阶根基亲和",
+        "獲得中階根基親和"
+      ],
+      "Grants Moderate Leadership Affinity": [
+        "获得中阶统御亲和",
+        "獲得中階統御親和"
+      ],
+      "Grants Moderate Horde Affinity": [
+        "获得中阶群袭亲和",
+        "獲得中階群襲親和"
+      ],
+      "Grants Moderate Bond Affinity": [
+        "获得中阶羁绊亲和",
+        "獲得中階羈絆親和"
+      ],
+      "Grants Moderate Adjuration Affinity": [
+        "获得中阶召请亲和",
+        "獲得中階召請親和"
+      ],
+      "Grants Moderate Vitae Affinity": [
+        "获得中阶生命亲和",
+        "獲得中階生命親和"
+      ],
+      "Grants Moderate Thirst Affinity": [
+        "获得中阶干渴亲和",
+        "獲得中階乾渴親和"
+      ],
+      "Grants Moderate Hunger Affinity": [
+        "获得中阶饥饿亲和",
+        "獲得中階飢餓親和"
+      ],
+      "Grants Moderate Sanguimancy Affinity": [
+        "获得中阶血术亲和",
+        "獲得中階血術親和"
+      ],
+      "Grants Moderate Anima Affinity": [
+        "获得中阶灵魂亲和",
+        "獲得中階靈魂親和"
+      ],
+      "Grants Moderate Welling Affinity": [
+        "获得中阶涌动亲和",
+        "獲得中階湧動親和"
+      ],
+      "Grants Moderate Resilience Affinity": [
+        "获得中阶韧性亲和",
+        "獲得中階韌性親和"
+      ],
+      "Grants Moderate Aegis Affinity": [
+        "获得中阶守护亲和",
+        "獲得中階守護親和"
+      ],
+      "Grants Moderate Marksman Affinity": [
+        "获得中阶神射亲和",
+        "獲得中階神射親和"
+      ],
+      "Grants Moderate Reaper Affinity": [
+        "获得中阶收割亲和",
+        "獲得中階收割親和"
+      ],
+      "Grants Moderate Agility Affinity": [
+        "获得中阶敏捷亲和",
+        "獲得中階敏捷親和"
+      ],
+      "Grants Moderate Tumble Affinity": [
+        "获得中阶翻滚亲和",
+        "獲得中階翻滾親和"
+      ],
+      "Grants Moderate Alacrity Affinity": [
+        "获得中阶迅捷亲和",
+        "獲得中階迅捷親和"
+      ],
+      "Grants Moderate Vigour Affinity": [
+        "获得中阶活力亲和",
+        "獲得中階活力親和"
+      ],
+      "Grants Moderate Morale Affinity": [
+        "获得中阶士气亲和",
+        "獲得中階士氣親和"
+      ],
+      "Grants Moderate Bastion Affinity": [
+        "获得中阶堡垒亲和",
+        "獲得中階堡壘親和"
+      ],
+      "Grants Moderate Flow Affinity": [
+        "获得中阶流转亲和",
+        "獲得中階流轉親和"
+      ],
+      "Grants Moderate Boast Affinity": [
+        "获得中阶夸耀亲和",
+        "獲得中階誇耀親和"
+      ],
+      "Grants Moderate Monument Affinity": [
+        "获得中阶丰碑亲和",
+        "獲得中階豐碑親和"
+      ],
+      "Grants Moderate Siege Affinity": [
+        "获得中阶攻城亲和",
+        "獲得中階攻城親和"
+      ],
+      "Grants Moderate Slinger Affinity": [
+        "获得中阶投射亲和",
+        "獲得中階投射親和"
+      ],
+      "Grants Moderate Idolatry Affinity": [
+        "获得中阶崇拜亲和",
+        "獲得中階崇拜親和"
+      ],
+      "Grants Moderate Principle Affinity": [
+        "获得中阶法则亲和",
+        "獲得中階法則親和"
+      ],
+      "Grants Moderate Insulation Affinity": [
+        "获得中阶绝缘亲和",
+        "獲得中階絕緣親和"
+      ],
+      "Grants Moderate Order Affinity": [
+        "获得中阶秩序亲和",
+        "獲得中階秩序親和"
+      ],
+      "Grants Moderate Virulence Affinity": [
+        "获得中阶毒性亲和",
+        "獲得中階毒性親和"
+      ],
+      "Grants Moderate Ruination Affinity": [
+        "获得中阶毁灭亲和",
+        "獲得中階毀滅親和"
+      ],
+      "Grants Greater Molten Affinity": [
+        "获得高阶熔火亲和",
+        "獲得高階熔火親和"
+      ],
+      "Grants Greater Fulmination Affinity": [
+        "获得高阶雷霆亲和",
+        "獲得高階雷霆親和"
+      ],
+      "Grants Greater Impact Affinity": [
+        "获得高阶冲击亲和",
+        "獲得高階衝擊親和"
+      ],
+      "Grants Greater Leadership Affinity": [
+        "获得高阶统御亲和",
+        "獲得高階統御親和"
+      ],
+      "Grants Greater Vitae Affinity": [
+        "获得高阶生命亲和",
+        "獲得高階生命親和"
+      ],
+      "Grants Greater Elusion Affinity": [
+        "获得高阶躲避亲和",
+        "獲得高階躲避親和"
+      ],
+      "Grants Greater Menace Affinity": [
+        "获得高阶威胁亲和",
+        "獲得高階威脅親和"
+      ],
+      "Grants Greater Agility Affinity": [
+        "获得高阶敏捷亲和",
+        "獲得高階敏捷親和"
+      ],
+      "Grants Greater Influence Affinity": [
+        "获得高阶影响亲和",
+        "獲得高階影響親和"
+      ],
+      "Grants Greater Wasting Affinity": [
+        "获得高阶衰败亲和",
+        "獲得高階衰敗親和"
+      ],
+      "Grants Greater Bewitchment Affinity": [
+        "获得高阶惑咒亲和",
+        "獲得高階惑咒親和"
       ]
+    },
+    "specific_skills": {
+      "245": "Metadata/Items/Gems/SkillGemSoulExtraction",
+      "246": "Metadata/Items/Gems/SkillGemViperStrike",
+      "247": "Metadata/Items/Gems/SkillGemEarthrend",
+      "248": "Metadata/Items/Gems/SkillGemBladePlunge",
+      "249": "Metadata/Items/Gem/SkillGemArcaneParry",
+      "250": "Metadata/Items/Gems/SkillGemBloodiedBlade",
+      "251": "Metadata/Items/Gems/SkillGemSandScour",
+      "252": "Metadata/Items/Gem/SkillGemCyclone",
+      "253": "Metadata/Items/Gems/SkillGemEngage",
+      "254": "Metadata/Items/Gems/SkillGemRendingDash",
+      "255": "Metadata/Items/Gems/SkillGemPerforate",
+      "256": "Metadata/Items/Gems/SkillGemChargedSlash",
+      "257": "Metadata/Items/Gems/SkillGemHaemorrhage",
+      "258": "Metadata/Items/Gems/SkillGemEchoingStrikes",
+      "259": "Metadata/Items/Gems/SkillGemWorldcutter",
+      "260": "Metadata/Items/Gems/SkillGemSlicingWinds",
+      "261": "Metadata/Items/Gems/SkillGemEviscerate",
+      "262": "Metadata/Items/Gems/SkillGemRainOfSteel",
+      "263": "Metadata/Items/Gems/SkillGemIntimidate",
+      "264": "Metadata/Items/Gems/SkillGemSeethingMetal",
+      "265": "Metadata/Items/Gems/SkillGemBladeConduit",
+      "266": "Metadata/Items/Gems/SkillGemShroud",
+      "267": "Metadata/Items/Gems/SkillGemPoisonTrap",
+      "268": "Metadata/Items/Gems/SkillGemFireTrap",
+      "269": "Metadata/Items/Gems/SkillGemConcussiveTrap",
+      "270": "Metadata/Items/Gems/SkillGemFreezingTrap",
+      "271": "Metadata/Items/Gems/SkillGemElectrocutionTrap",
+      "272": "Metadata/Items/Gems/SkillGemBloodRage",
+      "273": "Metadata/Items/Gems/SkillGemDetonate",
+      "274": "Metadata/Items/Gems/SkillGemEtherealKnives",
+      "275": "Metadata/Items/Gems/SkillGemPestilentVolley",
+      "276": "Metadata/Items/Gems/SkillGemBladeOfNight",
+      "277": "Metadata/Items/Gem/SkillGemShadowAssault",
+      "278": "Metadata/Items/Gems/SkillGemShadowExtraction",
+      "279": "Metadata/Items/Gems/SkillGemWhirlingBlades",
+      "280": "Metadata/Items/Gems/SkillGemNullTrap",
+      "281": "Metadata/Items/Gems/SkillGemClusterTrap",
+      "282": "Metadata/Items/Gems/SkillGemWhispersOfTheDamned",
+      "283": "Metadata/Items/Gems/SkillGemContingencyPlan",
+      "284": "Metadata/Items/Gems/SkillGemBladeVortex",
+      "285": "Metadata/Items/Gems/SkillGemVipersBite",
+      "286": "Metadata/Items/Gems/SkillGemCobraLash",
+      "287": "Metadata/Items/Gem/SkillGemScrapCollector",
+      "288": "Metadata/Items/Gems/SkillGemGrimBargain",
+      "289": "Metadata/Items/Gems/SkillGemCloakOfDarkness",
+      "290": "Metadata/Items/Gems/SkillGemEclipse",
+      "291": "Metadata/Items/Gems/SkillGemJaggedEdge",
+      "292": "Metadata/Items/Gems/SkillGemNightmare",
+      "293": "Metadata/Items/Gems/SkillGemDuplicity",
+      "294": "Metadata/Items/Gems/SkillGemGladiatorsProwess",
+      "295": "Metadata/Items/Gems/SkillGemSkewer",
+      "296": "Metadata/Items/Gems/SkillGemShockAndAwe",
+      "297": "Metadata/Items/Gems/SkillGemSandblast",
+      "298": "Metadata/Items/Gems/SkillGemSpiritsOfSolerai",
+      "299": "Metadata/Items/Gems/SkillGemRhoaMount",
+      "300": "Metadata/Items/Gem/SkillGemMoltenForge",
+      "301": "Metadata/Items/Gems/SkillGemWeaverTrap"
     }
   },
   "base_names": {
-    "game_patch": "1.0.0.2.5",
-    "facts_sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951",
+    "game_patch": "1.0.0.4.3",
+    "facts_sha256": "3e9138969be68dac0e44396930bb72da69812d1917359ceab0de794a01d78c33",
     "sources": [
       "https://poe.game.qq.com/api/trade2/data/items (2026-12-13, SHA-256 bb0bd02a04aa20d85b581772faa327789bbea95be2a71d4b6867b3373a3eac7d)",
       "https://www.pathofexile.com/api/trade2/data/items (2026-12-13, SHA-256 29d8a21bf7f69a8a6f8717be00ed152182ffd0d8a1d85ea6e1a3e82c08562fc8)",
@@ -6966,7 +7303,20 @@
       "https://www.pathofexile.com/api/trade2/data/items (2026-12-15, SHA-256 466cdc1dd6612d0ceeb540aa50398651d0d86c47a9bd26509a27e76aa42cc02e)",
       "https://poe.game.qq.com/api/trade2/data/stats (2026-12-15, SHA-256 b4bd9cacd651a89ccbfd19a9281c784da187c77af68af6dbb6ff66faac41423c)",
       "https://www.pathofexile.com/api/trade2/data/stats (2026-12-15, SHA-256 0394ce36d7ee9e52d6e910ee59a59afd09df5bd55f4bcb341457914e445bc702)",
-      "https://poe2db.tw/cn/ · 按 Type 物品 ID 和 BaseType 名称核对国服公开目录中的同名基底及缺项。塞丝克的汤匙之遗产按符文链接、满血恍惚与伏击暴击词条核对。"
+      "https://poe2db.tw/cn/ · 按 Type 物品 ID 和 BaseType 名称核对国服公开目录中的同名基底及缺项。塞丝克的汤匙之遗产按符文链接、满血恍惚与伏击暴击词条核对。",
+      "facts/1.0.0.4.3-1 · 所有既有基底 ID 和英文逐一核对。新增技能、辅助和符文装备基底按同一 ID 及英文核对。",
+      "国服 /stats 的 skill.arcane_parry、skill.parts_scavenger、skill.jagged_edge、skill.spirits_of_solerai 及同源触发技能名。国服 /items 的蝮蛇打击、暗影萃取和黑暗之蚀。",
+      "https://poe2db.tw/cn/Accelerated_Growth · https://poe2db.tw/cn/Arcane_Parry · https://poe2db.tw/cn/Arctic_Tomb · https://poe2db.tw/cn/Blade_Plunge",
+      "https://poe2db.tw/cn/Blade_Vortex · https://poe2db.tw/cn/Blade_of_Night · https://poe2db.tw/cn/Blood_Nova · https://poe2db.tw/cn/Blood_Rage",
+      "https://poe2db.tw/cn/Buried_Blade · https://poe2db.tw/cn/Cobra_Lash · https://poe2db.tw/cn/Contingency_Plan · https://poe2db.tw/cn/Crater",
+      "https://poe2db.tw/cn/Decay · https://poe2db.tw/cn/Detonate · https://poe2db.tw/cn/Duplicity · https://poe2db.tw/cn/Eclipse",
+      "https://poe2db.tw/cn/Elemental_Discharge · https://poe2db.tw/cn/Ethereal_Knives · https://poe2db.tw/cn/Flesh_Chunks · https://poe2db.tw/cn/Haemorrhage",
+      "https://poe2db.tw/cn/Ice_Fragments · https://poe2db.tw/cn/Impaling_Blade · https://poe2db.tw/cn/Izaros_Prototype · https://poe2db.tw/cn/Jagged_Edge",
+      "https://poe2db.tw/cn/Lightless_Stalker · https://poe2db.tw/cn/Mana_Battery · https://poe2db.tw/cn/Molten_Forge · https://poe2db.tw/cn/Pestilent_Volley",
+      "https://poe2db.tw/cn/Rain_of_Steel · https://poe2db.tw/cn/Runeforged_Overclad_Armour · https://poe2db.tw/cn/Runeforged_Reckoner_Jacket · https://poe2db.tw/cn/Sandblast",
+      "https://poe2db.tw/cn/Scrap_Collector · https://poe2db.tw/cn/Shadow_Assault · https://poe2db.tw/cn/Shadow_Extraction · https://poe2db.tw/cn/Skewer",
+      "https://poe2db.tw/cn/Skittering_Stone · https://poe2db.tw/cn/Slicing_Winds · https://poe2db.tw/cn/Spirits_of_Solerai · https://poe2db.tw/cn/Stone_Ward",
+      "https://poe2db.tw/cn/Viper_Strike · https://poe2db.tw/cn/Whispers_of_the_Damned"
     ],
     "origin": "agent",
     "basis": "official-terms",
@@ -6974,12 +7324,14 @@
     "note": "国服交易目录里的新宝石、改名宝石和剑类基底。两服目录没有共同 ID，按名称、相邻条目、技能含义和游戏表核对。召唤侍从和电光之刃 II 来自国服助手，分别核对技能图标和辅助数值。 新增的装备和镶嵌物按交易同类子段、物品 ID 或双语物品资料核实。五个授予技能名按 /stats 的相同 skill.* ID 对齐。",
     "status": "reviewed",
     "review": {
-      "by": "Hypatia (Codex), Codex (2026-12-15)",
-      "note": "已独立核对 1.0.0.2.5 的基底 ID、英文名和交易目录。定身对应 Pin，未收录 Pinned。同名的元素穿透、撕裂冲刺和蒙坦特剑保留各自的 ID。另按国服技能特征复核卡古兰战旗与雷霆震慑，分别对应符文印记与充能电矢这两个附属效果。 Codex 复核 61 个基底与 5 个授予技能。保留四个吸血长剑和两个硬币的独立 ID。"
+      "by": "Hypatia (Codex), Codex (2026-12-15), Codex (2026-12-16)",
+      "note": "已独立核对 1.0.0.2.5 的基底 ID、英文名和交易目录。定身对应 Pin，未收录 Pinned。同名的元素穿透、撕裂冲刺和蒙坦特剑保留各自的 ID。另按国服技能特征复核卡古兰战旗与雷霆震慑，分别对应符文印记与充能电矢这两个附属效果。 Codex 复核 61 个基底与 5 个授予技能。保留四个吸血长剑和两个硬币的独立 ID。 1.0.0.4.3 根据国服技能名称和原表标识补齐指定技能等级词条所用的宝石名及本次更新的基底。"
     },
     "rows": {
       "Metadata/Items/Amulets/FourAmuletUnique2": ["Scarlet Pendant", "猩红坠饰"],
+      "Metadata/Items/Armours/BodyArmours/FourBodyDexInt11Verisium": ["Runeforged Reckoner Jacket", "符文清算外衣"],
       "Metadata/Items/Armours/BodyArmours/FourBodyDexInt11VerisiumUnique1": ["Runemastered Torment Jacket", "符文师匠磨难外衣"],
+      "Metadata/Items/Armours/BodyArmours/FourBodyStrDex13Verisium": ["Runeforged Overclad Armour", "符文厚重护甲"],
       "Metadata/Items/Armours/BodyArmours/FourBodyStrDexUnique1": ["Maji Platemail", "众神板甲"],
       "Metadata/Items/Armours/Boots/FourBootsDexUnique1": ["Featherweight Boots", "轻羽长靴"],
       "Metadata/Items/Armours/Gloves/FourGlovesDexInt4VerisiumUnique1": ["Runemastered Buckled Wraps", "符文师匠扣带裹手"],
@@ -6987,12 +7339,18 @@
       "Metadata/Items/AssassinCoins/AssassinCoin2": ["Prospero's Coin", "普洛斯彼罗的硬币"],
       "Metadata/Items/Belts/FourBeltUnique1": ["Loaded Belt", "满载腰带"],
       "Metadata/Items/Flasks/FourFlaskManaUnique1": ["Anemic Flask", "贫血药剂"],
+      "Metadata/Items/Gem/SkillGemArcaneParry": ["Arcane Parry", "奥术招架"],
       "Metadata/Items/Gem/SkillGemBlazingVortex": ["Blazing Vortex", "炽焰漩涡"],
       "Metadata/Items/Gem/SkillGemCyclone": ["Cyclone", "旋风斩"],
       "Metadata/Items/Gem/SkillGemGalvanicShards": ["Shockburst Shards", "震爆弹片"],
       "Metadata/Items/Gem/SkillGemHolyflameLink": ["Holyflame Link", "圣焰羁绊"],
+      "Metadata/Items/Gem/SkillGemLightlessStalker": ["Lightless Stalker", "暗光潜行者"],
       "Metadata/Items/Gem/SkillGemMirageArcher": ["Projected Mirage", "蜃影射手"],
+      "Metadata/Items/Gem/SkillGemMoltenForge": ["Molten Forge", "熔火锻炉"],
+      "Metadata/Items/Gem/SkillGemScrapCollector": ["Scrap Collector", "废料回收"],
+      "Metadata/Items/Gem/SkillGemShadowAssault": ["Shadow Assault", "暗影突袭"],
       "Metadata/Items/Gem/SkillGemShockburstRounds": ["Galvanic Rounds", "电能弹药"],
+      "Metadata/Items/Gem/SkillGemStoneWard": ["Stone Ward", "磐石守卫"],
       "Metadata/Items/Gem/SupportGemAmbrosia": ["Ambrosia I", "仙馔 I"],
       "Metadata/Items/Gem/SupportGemAmmoConservationThree": ["Measured Ammo Conservation", "从容节省弹药"],
       "Metadata/Items/Gem/SupportGemBiddingThree": ["Master's Will", "主宰之令"],
@@ -7013,41 +7371,75 @@
       "Metadata/Items/Gem/SupportGemSwiftAfflictionThree": ["Acute Affliction", "剧烈腐化"],
       "Metadata/Items/Gem/SupportGemUpheaval": ["Upheaval", "剧变"],
       "Metadata/Items/Gem/SupportGemUpheavalTwo": ["Seismic Upheaval", "震地剧变"],
+      "Metadata/Items/Gems/SkillGemArcticTombPlayer": ["Arctic Tomb", "极寒墓葬"],
       "Metadata/Items/Gems/SkillGemAscendancySquireCompanion": ["Summon Squire", "召唤侍从"],
       "Metadata/Items/Gems/SkillGemBladeConduit": ["Blade Conduit", "轰雷之剑"],
+      "Metadata/Items/Gems/SkillGemBladeOfNight": ["Blade of Night", "暗夜之刃"],
+      "Metadata/Items/Gems/SkillGemBladePlunge": ["Blade Plunge", "刃爆"],
+      "Metadata/Items/Gems/SkillGemBladeVortex": ["Blade Vortex", "飞刃风暴"],
+      "Metadata/Items/Gems/SkillGemBloodRage": ["Blood Rage", "狂野怒火"],
       "Metadata/Items/Gems/SkillGemBloodiedBlade": ["Bloodied Blade", "浸血之刃"],
       "Metadata/Items/Gems/SkillGemBrinerotConduit": ["Conduit of the Stormy Seas", "怒海导体"],
       "Metadata/Items/Gems/SkillGemCastOnDodge": ["Cast on Dodge", "翻滚时施放"],
       "Metadata/Items/Gems/SkillGemChargedSlash": ["Charged Slash", "充能挥砍"],
       "Metadata/Items/Gems/SkillGemCloakOfDarkness": ["Cloak of Darkness", "黑暗斗篷"],
       "Metadata/Items/Gems/SkillGemClusterTrap": ["Cluster Trap", "集束陷阱"],
+      "Metadata/Items/Gems/SkillGemCobraLash": ["Cobra Lash", "毒蛇鞭击"],
       "Metadata/Items/Gems/SkillGemConcussiveTrap": ["Concussive Trap", "震荡陷阱"],
+      "Metadata/Items/Gems/SkillGemContingencyPlan": ["Contingency Plan", "应急方案"],
       "Metadata/Items/Gems/SkillGemCulturalBannerKalguur": ["Kalguuran Standard", "卡古兰战旗"],
+      "Metadata/Items/Gems/SkillGemDetonate": ["Detonate", "引爆"],
+      "Metadata/Items/Gems/SkillGemDuplicity": ["Duplicity", "双面诡诈"],
       "Metadata/Items/Gems/SkillGemEarthrend": ["Earthrend", "裂地斩"],
       "Metadata/Items/Gems/SkillGemEchoingStrikes": ["Echoing Strikes", "回音击"],
+      "Metadata/Items/Gems/SkillGemEclipse": ["Eclipse", "黑暗之蚀"],
       "Metadata/Items/Gems/SkillGemElectrocutionTrap": ["Electrocution Trap", "电殛陷阱"],
+      "Metadata/Items/Gems/SkillGemEmpoweredMedallion": ["Empower Medallion", "强能徽章"],
       "Metadata/Items/Gems/SkillGemEnduringLegacyReservation": ["Enduring Legacy", "不灭传承"],
       "Metadata/Items/Gems/SkillGemEngage": ["Engage", "迅猛突刺"],
+      "Metadata/Items/Gems/SkillGemEternalManaTempest": ["Mana Battery", "魔力蓄能"],
+      "Metadata/Items/Gems/SkillGemEtherealKnives": ["Ethereal Knives", "虚空匕首"],
       "Metadata/Items/Gems/SkillGemEviscerate": ["Eviscerate", "剔骨"],
       "Metadata/Items/Gems/SkillGemFireTrap": ["Fire Trap", "火焰陷阱"],
       "Metadata/Items/Gems/SkillGemFreezingTrap": ["Freezing Trap", "冻结陷阱"],
       "Metadata/Items/Gems/SkillGemGladiatorsProwess": ["Gladiator's Prowess", "角斗士的勇武"],
       "Metadata/Items/Gems/SkillGemGrimBargain": ["Grim Bargain", "黑暗交易"],
+      "Metadata/Items/Gems/SkillGemHaemorrhage": ["Haemorrhage", "血流不止"],
       "Metadata/Items/Gems/SkillGemIntimidate": ["Intimidate", "威吓"],
+      "Metadata/Items/Gems/SkillGemIzarosPrototype": ["Izaro's Prototype", "伊泽洛的原型"],
+      "Metadata/Items/Gems/SkillGemJaggedEdge": ["Jagged Edge", "锯齿锋刃"],
       "Metadata/Items/Gems/SkillGemMountainsWake": ["Mountain's Wake", "山岳之醒"],
       "Metadata/Items/Gems/SkillGemNightmare": ["Nightmare", "梦魇"],
       "Metadata/Items/Gems/SkillGemNullTrap": ["Null Trap", "虚空陷阱"],
       "Metadata/Items/Gems/SkillGemPerforate": ["Perforate", "连环突刺"],
+      "Metadata/Items/Gems/SkillGemPestilentVolley": ["Pestilent Volley", "瘟疫齐射"],
       "Metadata/Items/Gems/SkillGemPoisonTrap": ["Poison Trap", "剧毒陷阱"],
+      "Metadata/Items/Gems/SkillGemRainOfSteel": ["Rain of Steel", "钢铁之雨"],
       "Metadata/Items/Gems/SkillGemRendingDash": ["Rending Dash", "撕裂冲刺"],
       "Metadata/Items/Gems/SkillGemSandScour": ["Sand Scour", "沙暴斩"],
+      "Metadata/Items/Gems/SkillGemSandblast": ["Sandblast", "流沙冲击"],
       "Metadata/Items/Gems/SkillGemSeethingMetal": ["Seething Metal", "沸腾金属"],
+      "Metadata/Items/Gems/SkillGemShadowExtraction": ["Shadow Extraction", "暗影萃取"],
       "Metadata/Items/Gems/SkillGemShockAndAwe": ["Shock and Awe", "雷霆震慑"],
+      "Metadata/Items/Gems/SkillGemSkewer": ["Skewer", "穿膛"],
+      "Metadata/Items/Gems/SkillGemSlicingWinds": ["Slicing Winds", "凌迟之风"],
       "Metadata/Items/Gems/SkillGemSoulExtraction": ["Soul Extraction", "灵魂萃取"],
+      "Metadata/Items/Gems/SkillGemSpiritsOfSolerai": ["Spirits of Solerai", "索瑞之灵"],
       "Metadata/Items/Gems/SkillGemTasaliosCharge": ["Tasalio's Charge", "塔萨里奥之冲刺"],
+      "Metadata/Items/Gems/SkillGemTriggeredAcceleratedGrowthOnDrench": ["Accelerated Growth", "迅猛绽放"],
+      "Metadata/Items/Gems/SkillGemTriggeredBloodNovaFromLifeFlask": ["Blood Nova", "鲜血新星"],
+      "Metadata/Items/Gems/SkillGemTriggeredBuriedBladeFromFrenzyCharge": ["Buried Blade", "埋藏之刃"],
+      "Metadata/Items/Gems/SkillGemTriggeredCraterFromEnduranceCharge": ["Crater", "陨坑"],
+      "Metadata/Items/Gems/SkillGemTriggeredElementalDischargeOnConsumeIgnite": ["Elemental Discharge", "元素解放"],
+      "Metadata/Items/Gems/SkillGemTriggeredFleshChunksOnKill": ["Flesh Chunks", "血肉块"],
+      "Metadata/Items/Gems/SkillGemTriggeredIceFragmentsOnHit": ["Ice Fragments", "冰霜碎片"],
+      "Metadata/Items/Gems/SkillGemTriggeredImpalingBladeOnStun": ["Impaling Blade", "穿刺之刃"],
+      "Metadata/Items/Gems/SkillGemTriggeredSkitteringStoneOnSlam": ["Skittering Stone", "飞掠石"],
+      "Metadata/Items/Gems/SkillGemViperStrike": ["Viper Strike", "蝮蛇打击"],
       "Metadata/Items/Gems/SkillGemVipersBite": ["Viper's Bite", "毒蛇之咬"],
       "Metadata/Items/Gems/SkillGemWeaverTrap": ["Weaver's Trap", "织网者陷阱"],
       "Metadata/Items/Gems/SkillGemWhirlingBlades": ["Whirling Blades", "回旋之刃"],
+      "Metadata/Items/Gems/SkillGemWhispersOfTheDamned": ["Whispers of the Damned", "亡者低语"],
       "Metadata/Items/Gems/SkillGemWorldcutter": ["Worldcutter", "裂界斩"],
       "Metadata/Items/Gems/SupportGemAcceleration": ["Projectile Acceleration", "投射物加速"],
       "Metadata/Items/Gems/SupportGemAccelerationThree": ["Ballistics", "弹道学"],
@@ -7068,6 +7460,7 @@
       "Metadata/Items/Gems/SupportGemCoursingCurrent": ["Shock Conduction I", "感电传导 I"],
       "Metadata/Items/Gems/SupportGemCrescendoThree": ["Ancestral Crescendo", "先祖强音"],
       "Metadata/Items/Gems/SupportGemDarkTorture": ["Dark Torture", "黑暗折磨"],
+      "Metadata/Items/Gems/SupportGemDecay": ["Decay", "朽坏"],
       "Metadata/Items/Gems/SupportGemDeceleration": ["Heavy Projectiles I", "沉重投射物 I"],
       "Metadata/Items/Gems/SupportGemDecelerationTwo": ["Heavy Projectiles II", "沉重投射物 II"],
       "Metadata/Items/Gems/SupportGemDefensiveStance": ["Defensive Stance", "防御姿态"],
