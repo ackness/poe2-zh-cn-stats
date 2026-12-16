@@ -251,9 +251,14 @@ test('specific skill levels require the reviewed lookup, gem identity and level 
     assert.equal(sidecar.entries['+1 to Level of all Unreviewed Skills'], undefined);
     assert.equal(sidecar.entries['+4 to Level of all Example Skills'], undefined);
   }
-  for (const result of [await build('unrelated', {}, 'other'), await build('stale', { facts_sha256: '0'.repeat(64) })]) {
-    assert.equal(readMember(archiveOf(result), 'zh-CN/display_texts').entries['+1 to Level of all Example Skills'], undefined);
-  }
+  const unrelated = await build('unrelated', {}, 'other');
+  assert.equal(readMember(archiveOf(unrelated), 'zh-CN/display_texts').entries['+1 to Level of all Example Skills'], undefined);
+  const staleSha = '0'.repeat(64);
+  await assert.rejects(
+    build('stale', { facts_sha256: staleSha }),
+    new RegExp(`display_labels: pinned facts_sha256 ${staleSha} \\(patch ${TARGET.game_patch}\\).*${request.facts.sha256}`, 'u'),
+  );
+  assert.equal(fs.existsSync(out('stale')), false);
   await assert.rejects(build('invalid-lookup', { specific_skills: { 0: gem } }), /specific_skills/u);
 });
 
@@ -282,8 +287,19 @@ test('class and standalone labels require the reviewed capture and never replace
   assert.equal(cn.entries['Grants Skill'], '获得技能');
   assert.equal(cn.entries['Old item'], undefined);
   assert.equal(tw.origins.entries['Old item'], 'agent');
-  const changed = await build('changed', { facts_sha256: '0'.repeat(64) });
-  assert.equal(cnEvidence(changed).supplemented_display_labels, undefined);
+  const staleSha = '0'.repeat(64);
+  await assert.rejects(
+    build('changed', { facts_sha256: staleSha }),
+    new RegExp(`display_labels: pinned facts_sha256 ${staleSha} \\(patch ${TARGET.game_patch}\\).*${request.facts.sha256}`, 'u'),
+  );
+  assert.equal(fs.existsSync(out('changed')), false);
+  for (const [name, edits] of [
+    ['older-patch', { game_patch: '9.9', facts_sha256: staleSha }],
+    ['future-patch', { game_patch: '10.0', facts_sha256: staleSha }],
+    ['draft-stale', { status: 'draft', review: null, facts_sha256: staleSha }],
+  ]) {
+    assert.equal(cnEvidence(await build(name, edits)).supplemented_display_labels, undefined);
+  }
   await assert.rejects(build('invalid', { literals: { Item: ['{0}', null] } }), /invalid literal/u);
 });
 
@@ -325,9 +341,49 @@ test('only reviewed, exact English gem supplements reach display-only scopes, wi
     assert.equal(cnEvidence(await build(name, edits)).supplemented_gem_text, undefined);
   }
   await assert.rejects(build('malformed', { rows: { [ACTIVE]: { Bolt: ['Bolt', '[缺失', '閃電'] } } }), /invalid display text/u);
-  const updated = await build('new-capture', { facts_sha256: '0'.repeat(64) });
-  assert.equal(cnEvidence(updated).supplemented_gem_text['Command.ShortDescription'], undefined);
+  const staleSha = '0'.repeat(64);
+  await assert.rejects(
+    build('new-capture', { facts_sha256: staleSha }),
+    new RegExp(`gem_text\\.commands: pinned facts_sha256 ${staleSha} \\(patch ${TARGET.game_patch}\\).*${request.facts.sha256}`, 'u'),
+  );
+  assert.equal(fs.existsSync(out('new-capture')), false);
+  const olderPatch = await build('older-patch', { game_patch: '9.9', facts_sha256: staleSha });
+  assert.equal(cnEvidence(olderPatch).supplemented_gem_text['Command.ShortDescription'], undefined);
+  assert.deepEqual(cnEvidence(olderPatch).supplemented_gem_text[SUPPORT], ['Broken']);
   await assert.rejects(build('bad-link', { commands: { BoltVariant: ['Absent', '无效'] } }), /missing ShortDescription/u);
+});
+
+test('stale capture-pinned batches report every mismatched batch and write no output', async t => {
+  const { request, out, write } = fixture(t, {
+    Characters: { Hero: ['Duelist', '決鬥者'] }, Ascendancy: {}, PassiveSkills: {}, BaseItemTypes: {},
+  });
+  const staleA = '1'.repeat(64), staleB = '2'.repeat(64);
+  const baseBatch = {
+    game_patch: TARGET.game_patch, sources: ['synthetic'], origin: 'agent', author: 'test',
+    basis: 'official-terms', note: 'fixture', status: 'reviewed', review: { by: 'test', note: 'fixture' },
+  };
+  const bothStale = {
+    ...curation,
+    gem_text: {
+      ...baseBatch, facts_sha256: staleA,
+      commands: { BoltVariant: ['Bolt', '命令落雷'] },
+      rows: { [ACTIVE]: { Bolt: ['Bolt', '闪电补译', '閃電補譯'] } },
+    },
+    display_labels: {
+      ...baseBatch, facts_sha256: staleB,
+      rows: { 'Characters.Name': { Hero: ['Duelist', '决斗者'] } },
+      literals: { 'Grants Skill': ['获得技能', '獲得技能'] },
+    },
+  };
+  await assert.rejects(
+    buildFactsLocale({ ...request, curation: write('both-stale.json', json(bothStale)) }, out('both-stale')),
+    error => {
+      assert.match(error.message, new RegExp(`gem_text\\.commands: pinned facts_sha256 ${staleA} \\(patch ${TARGET.game_patch}\\).*${request.facts.sha256}`, 'u'));
+      assert.match(error.message, new RegExp(`display_labels: pinned facts_sha256 ${staleB} \\(patch ${TARGET.game_patch}\\).*${request.facts.sha256}`, 'u'));
+      return true;
+    },
+  );
+  assert.equal(fs.existsSync(out('both-stale')), false);
 });
 
 test('a current untranslated catalog row leaves room for a reviewed name', () => {

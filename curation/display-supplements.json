@@ -6614,11 +6614,12 @@
   ],
   "gem_text": {
     "game_patch": "1.0.0.4.3",
-    "facts_sha256": "3e9138969be68dac0e44396930bb72da69812d1917359ceab0de794a01d78c33",
+    "facts_sha256": "437a9f17ae2e16aa90eb8836de227d1b042e3091ff0371705f30d61195b19809",
     "sources": [
       "facts/1.0.0.2.5-1 · BaseItemTypes.Name、ActiveSkills.DisplayedName、ActiveSkills.ShortDescription、ActiveSkills.Description 和 GemEffects.SupportText 的英文及繁中原文",
       "locale/1.0.0.2.5-2 · 同名宝石、招架、月华碎影和穿刺等简中术语",
       "facts/1.0.0.4.3-1 · 按 ActiveSkills.Id 核实新繁中说明、英文原文及 11 条指令短说明。黑暗斗篷使用 cloak_of_darkness 的繁中技能名。",
+      "facts/1.0.0.4.3-2 · 复核 display-tables 与 -1 逐字节一致，35 条 rows 与 11 条 commands 的键和英繁原文全部存在且未变。",
       "https://poe2db.tw/cn/Skewer · https://poe2db.tw/cn/Gladiators_Prowess · https://poe2db.tw/cn/Conduit_of_the_Stormy_Seas · https://poe2db.tw/cn/Arctic_Tomb · 国服技能和机制术语。",
       "国服交易 2026-12-15 的技能及词条名，来源和摘要见本文件 base_names。"
     ],
@@ -6687,7 +6688,7 @@
   },
   "display_labels": {
     "game_patch": "1.0.0.4.3",
-    "facts_sha256": "3e9138969be68dac0e44396930bb72da69812d1917359ceab0de794a01d78c33",
+    "facts_sha256": "437a9f17ae2e16aa90eb8836de227d1b042e3091ff0371705f30d61195b19809",
     "sources": [
       "https://poe2.qq.com/webplat/info/news_version3/61550/61917/61920/m22869/202612/994237.shtml · 国服赛季公告，职业与升华、传奇物品和机制名称。",
       "https://poe.game.qq.com/api/trade2/data/items (2026-12-15, SHA-256 b9714167f1db17fa4cadb79c28ab64280455e9924b45d163113114d6290ce5fe)",
@@ -6702,7 +6703,8 @@
       "同版交易 skill.triggered_blood_nova_from_life_flask、enchant.stat_2954116742（53150、5660、58183），繁中对应同 ID 天赋和技能。亲和按两服同 ID 核对英文，暂译仅供显示。",
       "按完整词条的英文分行核对夜卫、低血和深渊珠宝的独立诊断文本。",
       "facts/1.0.0.4.3-1 · Affinities 的 97 个 Id 与国服及国际服 2026-12-15 交易词条按相同 stat 标识核对。国服保留英文亲和名，中文均为非官方释义。",
-      "facts/1.0.0.4.3-1 · specific_skill 的 245 至 301 号与 BaseItemTypes.Name 按完整英文配对。UniqueJewelSpecificSkillLevelBonus1 和 2 分别提供 1 至 3 级和 1 至 2 级。"
+      "facts/1.0.0.4.3-1 · specific_skill 的 245 至 301 号与 BaseItemTypes.Name 按完整英文配对。UniqueJewelSpecificSkillLevelBonus1 和 2 分别提供 1 至 3 级和 1 至 2 级。",
+      "facts/1.0.0.4.3-2 · 复核 5 条职业与升华、97 个 Affinities、57 个 specific_skills（245–301）及等级区间与 -1 一致且未变。"
     ],
     "origin": "agent",
     "basis": "official-terms",
@@ -7291,7 +7293,7 @@
   },
   "base_names": {
     "game_patch": "1.0.0.4.3",
-    "facts_sha256": "3e9138969be68dac0e44396930bb72da69812d1917359ceab0de794a01d78c33",
+    "facts_sha256": "437a9f17ae2e16aa90eb8836de227d1b042e3091ff0371705f30d61195b19809",
     "sources": [
       "https://poe.game.qq.com/api/trade2/data/items (2026-12-13, SHA-256 bb0bd02a04aa20d85b581772faa327789bbea95be2a71d4b6867b3373a3eac7d)",
       "https://www.pathofexile.com/api/trade2/data/items (2026-12-13, SHA-256 29d8a21bf7f69a8a6f8717be00ed152182ffd0d8a1d85ea6e1a3e82c08562fc8)",
@@ -7305,6 +7307,7 @@
       "https://www.pathofexile.com/api/trade2/data/stats (2026-12-15, SHA-256 0394ce36d7ee9e52d6e910ee59a59afd09df5bd55f4bcb341457914e445bc702)",
       "https://poe2db.tw/cn/ · 按 Type 物品 ID 和 BaseType 名称核对国服公开目录中的同名基底及缺项。塞丝克的汤匙之遗产按符文链接、满血恍惚与伏击暴击词条核对。",
       "facts/1.0.0.4.3-1 · 所有既有基底 ID 和英文逐一核对。新增技能、辅助和符文装备基底按同一 ID 及英文核对。",
+      "facts/1.0.0.4.3-2 · 复核 268 条基底 ID 与英文原文全部存在且与 -1 逐字节一致。",
       "国服 /stats 的 skill.arcane_parry、skill.parts_scavenger、skill.jagged_edge、skill.spirits_of_solerai 及同源触发技能名。国服 /items 的蝮蛇打击、暗影萃取和黑暗之蚀。",
       "https://poe2db.tw/cn/Accelerated_Growth · https://poe2db.tw/cn/Arcane_Parry · https://poe2db.tw/cn/Arctic_Tomb · https://poe2db.tw/cn/Blade_Plunge",
       "https://poe2db.tw/cn/Blade_Vortex · https://poe2db.tw/cn/Blade_of_Night · https://poe2db.tw/cn/Blood_Nova · https://poe2db.tw/cn/Blood_Rage",
