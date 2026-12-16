@@ -9,7 +9,7 @@
 每份输出都记录来源、版本身份和校验摘要；缺译和冲突单独记录，供维护者核对。
 
 **语言范围**：只有英文（`en`）、简体中文（`zh-CN`）和繁体中文（`zh-TW`）。简中是重点，也需要单独处理：
-它的官方文本属于腾讯国服，所以简中数据由腾讯交易目录、国服客户端官方文本（固定的 RePoE 输入 Release）、固定的客户端语言表和审核过的人工补译组成，区服与
+它的官方文本属于腾讯国服，所以简中数据由腾讯交易目录、国服客户端官方文本（固定的 RePoE `china-text/*` 与历史 `inputs/*` Release）、固定的客户端语言表和审核过的人工补译组成，区服与
 语言分开记录。英文和繁中来自国际服客户端与 GGG 交易目录。国际服客户端里的简中文本不能证明国服数值相同。
 
 ## 从哪里开始
@@ -38,7 +38,7 @@ RePoE 解码客户端并发布 `facts/<patch>-<n>` 和 `china-text/<patch>-<n>`�
 | 交易词条 | GGG／腾讯交易目录、分裂词缀译文复用、PoE2DB 补缺；`data/snapshots/<id>/generated/` 的 `dictionary.json`、`pairs.json` | 主键为完整交易 ID **加英文分支** |
 | 编号模板 | 交易词典的保守转换及 `curation/curated.json`；`templates.json` | 自动转换只接受零／单数值槽，多参数由人工审核 |
 | 原生描述与名称 | 固定的 RePoE 客户端事实、CSD 描述和显式语言表 | 保留 stat ID、表身份、条件和分支，按精确上下文查询 |
-| PoBR 语言包 | 名称、显示文本（含宝石说明和召唤生物／灵体名）、在固定的历史简中词典上叠加国服客户端官方文本的词条行，以及简中和繁中显示文本表 | 以 `locale/<patch>-<n>` Release 发布，PoBR 固定其附件的 SHA-256；自 `locale/0.5.5.5-4` 起不再单独发布辅助宝石说明（-2、-3 保留） |
+| PoBR 语言包 | 名称、显示文本（含宝石说明和召唤生物／灵体名）、在固定的历史简中词典上叠加国服客户端官方文本的词条行，以及简中和繁中显示文本表 | 以 `locale/<patch>-<n>` Release 发布，PoBR 固定其附件的 SHA-256（仅历史 `locale/0.5.5.5-2`、`-3` 另带独立辅助宝石说明） |
 | 人工补译 | `curation/` 下的工作表及审核记录 | 草稿不进入已审核输出，来源变化后需要复核；官方文本始终优先于补译，出货的补译行带 `origin`（`agent` 或 `human`） |
 
 交易 ID、游戏 stat ID 和显示文本各有用途，不能互相代替。交易覆盖率也不代表完整汉化或计算机制覆盖率。
@@ -73,7 +73,7 @@ mise run report                # 查看覆盖报告
 | 明确覆盖既有交易译文 | [`curation/overrides.json`](curation/overrides.json)，附理由与来源 |
 | 非交易模板、多参数模板、稀有名组成词 | [`curation/curated.json`](curation/curated.json) |
 | 原生名称／描述补译 | [`curation/native-translations.json`](curation/native-translations.json)，按[工作台流程](docs/translation-workbench.md)审核 |
-| 交易目录以外的词条模板、召唤生物／灵体名称、已发布 `stat_lines.json` 行的修正 | [`curation/display-supplements.json`](curation/display-supplements.json)；每条都写 `origin`（`agent` 或 `human`），一直带到 PoBR（[显示补译与来源标记](docs/translation-workbench.md#显示补译与来源标记)） |
+| 交易目录以外的词条模板、召唤生物／灵体名称、已发布 `stat_lines.json` 行的修正，以及已复核的 `base_names`、`gem_text`（含 `commands`）与 `display_labels`（含 `specific_skills`）批次 | [`curation/display-supplements.json`](curation/display-supplements.json)；每条都写 `origin`（`agent` 或 `human`），一直带到 PoBR。同补丁重建时，若 `gem_text.commands` 或 `display_labels` 固定的 `facts_sha256` 与当前 `facts` 包不一致会直接终止构建，须逐条复核并更新（[显示补译与来源标记](docs/translation-workbench.md#显示补译与来源标记)、[RELEASING.md](RELEASING.md)） |
 | 补充采集页面 | [`curation/trade-sources.json`](curation/trade-sources.json) |
 
 ## 目录
@@ -81,7 +81,7 @@ mise run report                # 查看覆盖报告
 ```text
 curation/                              人工维护的输入（交易补译、模板、修正、原生补译、显示补译、采集页面）
 config/locale-base.json                语言包发布的固定依赖
-data/                                  本地生成的交易词典快照和当前指针
+data/                                  本地生成的交易词典快照和当前指针（由 refresh 生成，Git 忽略）
 reports/                               已提交的可读待办快照，由 workbench 命令生成，不是输入
 src/cli.mjs                            交易词典与原生文本命令入口
 src/trade/                             交易词典：采集、配对、生成与验证
@@ -96,7 +96,7 @@ sources/                               语言来源台账
 
 ## 语言包发布
 
-`mise run locale:publish -- --patch <patch>` 自动发现 facts 和国服文本 Release，用固定的 `pobr-pack` 生成目标投影，并暂存语言 ZIP 和回执。维护者可以从 `main` 发布核对通过的语言包。历史输入和配方可用 `mise run release:historical-replay` 重放。见 [RELEASING.md](RELEASING.md)。
+`mise run locale:publish -- --patch <patch>` 自动发现 facts 和国服文本 Release，用固定的 `pobr-pack` 生成目标投影，并暂存语言 ZIP 和回执。维护者可以从 `main` 发布核对通过的语言包；也可由 [`.github/workflows/publish-locale.yml`](.github/workflows/publish-locale.yml) 接收 RePoE 的 `repoe-facts-published` 派发（经 `mise run locale:dispatch-guard` 跳过已过时的 facts 或旧补丁），构建发布 `locale/<patch>-<m>`，并在配置 `POBR_DISPATCH_TOKEN` 时经 `mise run locale:dispatch` 向 `ackness/pobr` 派发 `pobr-locale-published`。历史输入和配方可用 `mise run release:historical-replay` 重放。见 [RELEASING.md](RELEASING.md)。
 
 ## 来源与权利
 
