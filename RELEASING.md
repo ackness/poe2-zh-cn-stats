@@ -32,9 +32,10 @@ mise run locale:publish -- --facts facts/0.5.5.10-1 --yes
 已复核的补译只写入独立的 `PoBR.*` 显示表。客户端已有译文优先，导入匹配不读取这些补译。
 缺少说明的召唤物指令可在 `commands` 里用宝石变体 ID 关联被命令技能的 ID 和简中补译。
 英文与繁中取自该技能的 `ActiveSkills.ShortDescription`。关联仅适用原补丁及原 facts 摘要，
-更新前须逐条复核。没有可信原文的说明留空。采纳记录见 `supplemented_gem_text`。
+同补丁下 `facts_sha256` 与当前 facts 不一致时会直接终止构建，更新前须逐条复核。没有可信原文的说明留空。采纳记录见 `supplemented_gem_text`。
 
-职业、升华与独立短语可在 `display_labels` 记录核对来源。该批次只对指定 facts 摘要和补丁生效。
+职业、升华与独立短语可在 `display_labels` 记录核对来源。该批次只对指定 facts 摘要和补丁生效，
+同补丁下 `facts_sha256` 与当前 facts 不一致时会直接终止构建，避免静默跳过整批补译。
 职业与升华的简中译名还须匹配本版 ID 和完整英文。独立短语仅补充词典未收录的键，并保留
 现有的冲突标记。请在 `supplemented_display_labels` 核对采纳清单。数值词条仍用 `entries`
 的 `stat-line` 记录，必须匹配英文模板和关联的属性 ID 集合。

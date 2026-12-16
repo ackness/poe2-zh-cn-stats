@@ -13,6 +13,7 @@ import {
   SCHEMA as SUPPLEMENTS_SCHEMA,
   monsterTargets,
   statTemplates,
+  validateSupplements,
 } from '../pobr/display-supplements.mjs';
 import { projectDisplayTexts, readCatalog } from '../pobr/display-texts.mjs';
 import {
@@ -333,10 +334,34 @@ export function projectChinaDisplay(target, targetData, china, catalogLoaded, { 
   return { projected, paired, hasItemClasses, supplemented };
 }
 
+// Capture-pinned batches (display_labels, gem_text.commands) must fail loudly when the same
+// patch is rebuilt against a different facts capture instead of silently dropping the whole batch.
+function capturePinMismatch(name, batch, patch, factsSha) {
+  if (!batch || batch.status !== 'reviewed') return null;
+  require(PATCH.test(batch.game_patch), `${name}: invalid game_patch`);
+  if (batch.game_patch !== patch || batch.facts_sha256 === factsSha) return null;
+  return `${name}: pinned facts_sha256 ${batch.facts_sha256} (patch ${batch.game_patch}) does not match current facts ${factsSha}`;
+}
+
+function assertCapturePins(curationDoc, patch, factsSha) {
+  const mismatches = [
+    curationDoc.gem_text?.commands && Object.keys(curationDoc.gem_text.commands).length
+      ? capturePinMismatch('gem_text.commands', curationDoc.gem_text, patch, factsSha)
+      : null,
+    capturePinMismatch('display_labels', curationDoc.display_labels, patch, factsSha),
+  ].filter(Boolean);
+  require(!mismatches.length,
+    `${mismatches.join('; ')}; review and update curation/display-supplements.json for the current facts package`);
+}
+
 // Older China catalogs used placeholder ascendancies on the same IDs.
 // Recheck the live English and preserve any usable same-identity translation.
 function addDisplayLabels(sidecar, batch, targets, patch, factsSha, levelSkills) {
-  if (batch?.status !== 'reviewed' || batch.game_patch !== patch || batch.facts_sha256 !== factsSha) return {};
+  if (!batch || batch.status !== 'reviewed') return {};
+  require(PATCH.test(batch.game_patch), 'display_labels: invalid game_patch');
+  if (batch.game_patch !== patch) return {};
+  const mismatch = capturePinMismatch('display_labels', batch, patch, factsSha);
+  require(!mismatch, `${mismatch}; review and update curation/display-supplements.json for the current facts package`);
   const adopted = {};
   const cn = sidecar.locale === 'zh-CN';
   if (cn) for (const [scope, group] of Object.entries(batch.rows)) {
@@ -393,8 +418,9 @@ function addGemText(sidecar, batch, targets, patch, facts) {
   }
   // Unlike an exact text pair, a cross-table association cannot be carried
   // forward to a different capture without reviewing the links again.
-  const sameCapture = batch.facts_sha256 === facts.source.sha256 && patch === batch.game_patch;
-  if (batch.commands && sameCapture) {
+  if (batch.commands && Object.keys(batch.commands).length && patch === batch.game_patch) {
+    const mismatch = capturePinMismatch('gem_text.commands', batch, patch, facts.source.sha256);
+    require(!mismatch, `${mismatch}; review and update curation/display-supplements.json for the current facts package`);
     const key = 'PoBR.Command.ShortDescription';
     for (const [variant, [id, cn]] of Object.entries(batch.commands).sort(([a], [b]) => compare(a, b))) {
       const source = facts.shortDescriptions?.english.get(id);
@@ -483,6 +509,8 @@ export async function buildFactsLocale(request, out, { repo = ROOT } = {}) {
   }
 
   const curationDoc = strictJson(curationRead.raw);
+  validateSupplements(curationDoc);
+  assertCapturePins(curationDoc, patch, request.facts.sha256);
   const baseLines = strictJson(statLinesBase.raw);
   const metaBase = strictJson(metaBaseRead.raw);
   require(object(metaBase) && !Object.hasOwn(metaBase, 'supplements') && !Object.hasOwn(metaBase, 'official'),
