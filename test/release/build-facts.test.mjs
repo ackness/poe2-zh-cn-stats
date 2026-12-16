@@ -212,6 +212,51 @@ test('China profile gem names reach the display scope without renaming related e
   assert.deepEqual(cnEvidence(built).supplemented_base_names, [banner, shock]);
 });
 
+test('specific skill levels require the reviewed lookup, gem identity and level descriptor', async t => {
+  const gem = 'Metadata/Items/Gems/SkillGemExample';
+  const { request, out, write, targetDir } = fixture(t, {
+    Characters: {}, Ascendancy: {}, PassiveSkills: {},
+    BaseItemTypes: { [gem]: ['Example', '技能範例'] },
+  });
+  const batch = {
+    game_patch: TARGET.game_patch, facts_sha256: request.facts.sha256, sources: ['synthetic'],
+    origin: 'agent', author: 'test', basis: 'official-terms', note: 'fixture', status: 'reviewed',
+    review: { by: 'test', note: 'fixture' },
+  };
+  const build = (name, edits = {}, handler = 'specific_skill') => buildFactsLocale({
+    ...request, target: targetDir(name + '-target', docs => {
+      docs.stat_descriptions.scopes.stat_descriptions = {
+        lookup_values: { specific_skill: { 245: 'Example', 246: 'Different', 247: 'Unreviewed' } },
+        descriptors: {
+          'unique_jewel_specific_skill_level_+_level': {
+            branches: [{ template: '+{0} to Level of all {1} Skills', lookups: [null, handler] }],
+          },
+        },
+      };
+    }),
+    curation: write(name + '.json', json({
+      ...curation, base_names: { ...batch, rows: { [gem]: ['Example', '技能示例'] } },
+      display_labels: { ...batch, rows: {}, literals: {}, specific_skills: { 245: gem, 246: gem }, ...edits },
+    })),
+  }, out(name));
+  const built = await build('eligible');
+  for (const [locale, text] of [['zh-CN', '所有技能示例技能等级 +'], ['zh-TW', '所有技能範例技能等級 +']]) {
+    const sidecar = readMember(archiveOf(built), locale + '/display_texts');
+    for (const roll of ['1', '2', '3', '(1-2)', '(1-3)']) {
+      const line = '+' + roll + ' to Level of all Example Skills';
+      assert.equal(sidecar.entries[line], text + roll);
+      assert.equal(sidecar.origins.entries[line], 'agent');
+    }
+    assert.equal(sidecar.entries['+1 to Level of all Different Skills'], undefined);
+    assert.equal(sidecar.entries['+1 to Level of all Unreviewed Skills'], undefined);
+    assert.equal(sidecar.entries['+4 to Level of all Example Skills'], undefined);
+  }
+  for (const result of [await build('unrelated', {}, 'other'), await build('stale', { facts_sha256: '0'.repeat(64) })]) {
+    assert.equal(readMember(archiveOf(result), 'zh-CN/display_texts').entries['+1 to Level of all Example Skills'], undefined);
+  }
+  await assert.rejects(build('invalid-lookup', { specific_skills: { 0: gem } }), /specific_skills/u);
+});
+
 test('class and standalone labels require the reviewed capture and never replace the other realm', async t => {
   const { request, out, write } = fixture(t, {
     Characters: { Hero: ['Duelist', '決鬥者'] }, Ascendancy: { Duelist1: ['Master at Arms', '萬兵之主'] },
