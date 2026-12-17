@@ -2707,27 +2707,27 @@
       "entry_id": "59eb987c8c62f53457d885da3b547b85352e335c871fd8024a4baa5fd26d4f9a",
       "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Add {0}% of maximum Energy Shield to your Ailment Threshold", "stats": ["add_%_maximum_energy_shield_to_ailment_threshold"]},
       "ids": null,
-      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
-      "text": "将能量护盾上限的 {0}% 加到异常状态阈值",
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "最大能量护盾的 {0}% 加入你的异常状态阈值",
       "origin": "agent",
-      "basis": "official-terms",
-      "author": "Codex",
-      "note": "2026-12-15 交易词条 desecrated.stat_3248607513 核对中英机制与术语，按游戏模板保留数值。",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测角色装备词条逐字对齐（原补译措辞与国服 1.0 原文存在差异）。",
       "status": "reviewed",
-      "review": {"by": "Codex", "note": "按英文、机制、数值和占位符复核。"}
+      "review": {"by": "claude-opus-4-6", "note": "按 1.0.0.5.2 属性 ID、英文模板、占位符与 WeGame 国服实测词条复核。"}
     },
     {
       "entry_id": "719255158c730cec9809fe75da1bbb05d5af2004edbdb1368fbd7eddaaaffdee",
       "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Add {0}% of maximum Energy Shield to your Stun Threshold", "stats": ["add_%_maximum_energy_shield_to_stun_threshold"]},
       "ids": null,
-      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
-      "text": "将能量护盾上限的 {0}% 加到晕眩阈值",
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "最大能量护盾的 {0}% 加入你的晕眩阈值",
       "origin": "agent",
-      "basis": "official-terms",
-      "author": "Codex",
-      "note": "2026-12-15 交易词条 desecrated.stat_3102607795 核对中英机制与术语，按游戏模板保留数值。",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测角色装备词条逐字对齐（原补译措辞与国服 1.0 原文存在差异）。",
       "status": "reviewed",
-      "review": {"by": "Codex", "note": "按英文、机制、数值和占位符复核。"}
+      "review": {"by": "claude-opus-4-6", "note": "按 1.0.0.5.2 属性 ID、英文模板、占位符与 WeGame 国服实测词条复核。"}
     },
     {
       "entry_id": "78f8187bec7fa2583cd935ccd940f0b9a1b11dec67d2e95037712715170772c2",
@@ -3084,14 +3084,14 @@
       "entry_id": "d1ff46d0e6d18704b5e4691cabdd961a4cefc5f87102082cbb40cfb55912dbec",
       "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Enemies in your Presence Gain {0}% of their Physical Damage as Extra Fire Damage", "stats": ["enemies_in_presence_physical_damage_%_to_gain_as_fire"]},
       "ids": null,
-      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
-      "text": "你在场范围内的敌人获得等同于其物理伤害 {0}% 的额外火焰伤害",
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "在场的敌人获得等同于物理伤害 {0}% 的额外火焰伤害",
       "origin": "agent",
-      "basis": "official-terms",
-      "author": "Codex",
-      "note": "2026-12-15 交易词条 explicit.stat_468239242 核对中英机制与术语，按游戏模板保留数值。",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测角色装备词条逐字对齐（原补译措辞与国服 1.0 原文存在差异）。",
       "status": "reviewed",
-      "review": {"by": "Codex", "note": "按英文、机制、数值和占位符复核。"}
+      "review": {"by": "claude-opus-4-6", "note": "按 1.0.0.5.2 属性 ID、英文模板、占位符与 WeGame 国服实测词条复核。"}
     },
     {
       "entry_id": "032012a9193c112232c5c8eb1ec62af74ce820c6bbed205c1d8475af9f3efa6c",
@@ -3435,14 +3435,14 @@
       "entry_id": "8d39b50df43826f74092a2b6da201f8708f01ab1f9475d2152633d8c87efcba5",
       "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Ignites inflicted with this Weapon Spread to other\nEnemies that stay within 2 metres for 0.5 seconds", "stats": ["local_ignite_proliferation_radius"]},
       "ids": null,
-      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
-      "text": "使用此武器施加的点燃会扩散至\n在 2 米范围内停留 0.5 秒的其他敌人身上",
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "使用该战斗武器施加的点燃会扩散至\n在 2 米范围内停留 0.5 秒的其他敌人身上",
       "origin": "agent",
-      "basis": "official-terms",
-      "author": "Codex",
-      "note": "2026-12-15 交易词条 explicit.stat_2619717864 核对中英机制与术语，按游戏模板保留数值。",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测角色装备词条逐字对齐（原补译措辞与国服 1.0 原文存在差异）。",
       "status": "reviewed",
-      "review": {"by": "Codex", "note": "按英文、机制、数值和占位符复核。"}
+      "review": {"by": "claude-opus-4-6", "note": "按 1.0.0.5.2 属性 ID、英文模板、占位符与 WeGame 国服实测词条复核。"}
     },
     {
       "entry_id": "e86ed1687416cdf6236fe113e3864878232f9e9a3e33ac963cc99b3ac136599b",
@@ -3604,14 +3604,14 @@
       "entry_id": "1a4930817521d5c2ba6074e9d00fb6333d617ad4e967608c1d56f4e01b77249f",
       "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Modifiers which make Ignite deal damage faster also affect how quickly it Spreads", "stats": ["ignite_faster_burn_%_applies_to_ignite_proliferation_delay_ms"]},
       "ids": null,
-      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
-      "text": "使点燃伤害生效更快的词缀也会加快点燃扩散",
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "修正点燃并使其造成伤害速度更快的词缀同样影响其扩散速度",
       "origin": "agent",
-      "basis": "official-terms",
-      "author": "Codex",
-      "note": "2026-12-15 交易词条 explicit.stat_2473123772 核对中英机制与术语，按游戏模板保留数值。",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测角色装备词条逐字对齐（原补译措辞与国服 1.0 原文存在差异）。",
       "status": "reviewed",
-      "review": {"by": "Codex", "note": "按英文、机制、数值和占位符复核。"}
+      "review": {"by": "claude-opus-4-6", "note": "按 1.0.0.5.2 属性 ID、英文模板、占位符与 WeGame 国服实测词条复核。"}
     },
     {
       "entry_id": "9624a88a94644c700d888cbdf3451cea18af4108133e52a3c24f412cdeb455f2",
@@ -4202,14 +4202,14 @@
       "entry_id": "26bb246236ea488d32214e05a9674662603b44bd35b1a8890bdc6b6d32ffd787",
       "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Withered you inflict also increases Fire Hit Damage Taken", "stats": ["wither_inflicted_also_does_fire_hits"]},
       "ids": null,
-      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
-      "text": "你施加的死亡凋零还会提高目标受到的火焰击中伤害",
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "你施加的死亡凋零也会提高承受的火焰击中伤害",
       "origin": "agent",
-      "basis": "official-terms",
-      "author": "Codex",
-      "note": "2026-12-15 交易词条 explicit.stat_3194290915 核对中英机制与术语，按游戏模板保留数值。",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测角色装备词条逐字对齐（原补译措辞与国服 1.0 原文存在差异）。",
       "status": "reviewed",
-      "review": {"by": "Codex", "note": "按英文、机制、数值和占位符复核。"}
+      "review": {"by": "claude-opus-4-6", "note": "按 1.0.0.5.2 属性 ID、英文模板、占位符与 WeGame 国服实测词条复核。"}
     },
     {
       "entry_id": "5c955abd5c4c7212f1d50d8197e620fe4fbfd85a3e667ebedd4b536141f8e123",
@@ -4735,14 +4735,14 @@
       "entry_id": "d3eea78161cef065ef2232209e63da887622ec55878a133803dc28e55a3f4c21",
       "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% increased maximum Charges", "stats": ["local_max_charges_+%"]},
       "ids": null,
-      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
-      "text": "充能上限提高 {0}%",
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "能量球上限提高 {0}%",
       "origin": "agent",
-      "basis": "official-terms",
-      "author": "Codex",
-      "note": "local_max_charges_+% 对应药剂、咒符的本地充能容量。公开交易词条误作能量球，保留实际资源含义。",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测角色装备词条逐字对齐（原补译措辞与国服 1.0 原文存在差异）。",
       "status": "reviewed",
-      "review": {"by": "Codex", "note": "按英文、机制、数值和占位符复核。"}
+      "review": {"by": "claude-opus-4-6", "note": "按 1.0.0.5.2 属性 ID、英文模板、占位符与 WeGame 国服实测词条复核。"}
     },
     {
       "entry_id": "68404deda21fd6d631d323fe3f86f9f590055e1c61e685966bd043ccd1720e0f",
@@ -4826,14 +4826,14 @@
       "entry_id": "c9c5185487c8d68ffb8655d8069680aed6c3f0eb8d31c7df31cf6bb3c94a3c28",
       "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% of Fire Damage prevented Recouped as Life", "stats": ["fire_damage_prevented_recouped_as_life_%"]},
       "ids": null,
-      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
-      "text": "被减免的火焰伤害有 {0}% 吸纳为生命",
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "将避免的火焰伤害的 {0}% 吸纳为生命",
       "origin": "agent",
-      "basis": "official-terms",
-      "author": "Codex",
-      "note": "2026-12-15 交易词条 explicit.stat_228082522 核对中英机制与术语，按游戏模板保留数值。",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测角色装备词条逐字对齐（原补译措辞与国服 1.0 原文存在差异）。",
       "status": "reviewed",
-      "review": {"by": "Codex", "note": "按英文、机制、数值和占位符复核。"}
+      "review": {"by": "claude-opus-4-6", "note": "按 1.0.0.5.2 属性 ID、英文模板、占位符与 WeGame 国服实测词条复核。"}
     },
     {
       "entry_id": "ee0a657d5537d459438b5edf130da11d16871797e902b72aff1f9babb8a9c35a",
@@ -4930,14 +4930,14 @@
       "entry_id": "e1917da4e571f3d3f284e384121f089f6a075948d043b39caf2809593ea46d17",
       "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Bow Attacks have {0:+d}% Surpassing chance to fire an additional Projectile", "stats": ["chance_to_fire_1_additional_projectile_%_with_rollover_with_bow_attacks"]},
       "ids": null,
-      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
-      "text": "弓类攻击额外发射一个投射物的溢出几率 {0:+d}%",
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "弓类攻击有 {0:+d}% 的溢出几率发射一个额外投射物",
       "origin": "agent",
-      "basis": "official-terms",
-      "author": "Codex",
-      "note": "2026-12-15 交易词条 desecrated.stat_2463230181 核对中英机制与术语，按游戏模板保留数值。",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测角色装备词条逐字对齐（原补译措辞与国服 1.0 原文存在差异）。",
       "status": "reviewed",
-      "review": {"by": "Codex", "note": "按英文、机制、数值和占位符复核。"}
+      "review": {"by": "claude-opus-4-6", "note": "按 1.0.0.5.2 属性 ID、英文模板、占位符与 WeGame 国服实测词条复核。"}
     },
     {
       "entry_id": "80875f8093e8b999fe260e6af80dad39154c364b8bbeac7afaed6cb79510f1ca",
@@ -5112,14 +5112,14 @@
       "entry_id": "a8bdf9e233101af4d099971854a77c915ed6007cc48a60fb5487da95dad4b600",
       "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Hits with this Weapon Impale Frozen Enemies {0} times", "stats": ["local_hits_with_this_weapon_inflict_X_impales_against_frozen_enemies"]},
       "ids": null,
-      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
-      "text": "用此武器击中被冻结的敌人时，施加 {0} 次穿刺",
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "使用此武器击中时会穿刺冻结的敌人 {0} 次",
       "origin": "agent",
-      "basis": "official-terms",
-      "author": "Codex",
-      "note": "按 1.0.0.2.5 英文词条与同版技能及国服术语补译。",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测角色装备词条逐字对齐（原补译措辞与国服 1.0 原文存在差异）。",
       "status": "reviewed",
-      "review": {"by": "Codex", "note": "按英文、机制、数值和占位符复核。"}
+      "review": {"by": "claude-opus-4-6", "note": "按 1.0.0.5.2 属性 ID、英文模板、占位符与 WeGame 国服实测词条复核。"}
     },
     {
       "entry_id": "29e718c7a457133403ded6a1c2fb90c5c788875c677db717330d9e016bc0530c",
@@ -5463,14 +5463,14 @@
       "entry_id": "ef62715abf6eb1e2ec04a6886f2c26eb4532ecb0705f05ec3f2998b79173b534",
       "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% less Freeze Duration on Enemies", "stats": ["unique_dagger_freeze_duration_+%_final"]},
       "ids": null,
-      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
-      "text": "敌人身上的冻结持续时间总降 {0}%",
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "敌人被冻结的持续时间总降 {0}%",
       "origin": "agent",
-      "basis": "official-terms",
-      "author": "Codex",
-      "note": "按 1.0.0.2.5 英文词条与同版技能及国服术语补译。",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测角色装备词条逐字对齐（原补译措辞与国服 1.0 原文存在差异）。",
       "status": "reviewed",
-      "review": {"by": "Codex", "note": "按英文、机制、数值和占位符复核。"}
+      "review": {"by": "claude-opus-4-6", "note": "按 1.0.0.5.2 属性 ID、英文模板、占位符与 WeGame 国服实测词条复核。"}
     },
     {
       "entry_id": "94c950a05d3066771279585009efc4639da5f9caecda8d32346cbc4e4f91588c",
@@ -5632,14 +5632,14 @@
       "entry_id": "1ce5773538f9e59d13f2b903ad6a6483e7c6f4311b0ae4a29e7043ea54c53b97",
       "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Engage applies Parried on Hit while in Off-hand\n Hits do not remove the Parried Debuff while in your Main Hand\n All Hits count as Consuming the Parried Debuff while in your Main Hand", "stats": ["local_unique_greentusk"]},
       "ids": null,
-      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
-      "text": "装备在副手时，迅猛突刺击中时会施加被招架\n装备在主手时，击中不会移除被招架减益\n装备在主手时，所有击中均视为消耗了被招架减益",
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "副手装备时，迅猛突刺击中时会施加被招架\n主手装备时，击中时不会移除被招架减益\n主手装备时，所有击中均视作消耗了被招架减益",
       "origin": "agent",
-      "basis": "official-terms",
-      "author": "Codex",
-      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测角色装备词条逐字对齐（原补译措辞与国服 1.0 原文存在差异）。",
       "status": "reviewed",
-      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+      "review": {"by": "claude-opus-4-6", "note": "按 1.0.0.5.2 属性 ID、英文模板、占位符与 WeGame 国服实测词条复核。"}
     },
     {
       "entry_id": "47bcfa0a9f83a571e2c4283731a8d820f158b92316aaf3f28ae76d893b8da20a",
@@ -5697,27 +5697,27 @@
       "entry_id": "2cdf3e01f2298c4af8cba89ab574e0679e5ce02b0c77f2c1bf87d5f80c50511c",
       "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Parried lasts for an additional {0:+d} second", "stats": ["additional_parry_duration_seconds"]},
       "ids": null,
-      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
-      "text": "被招架的持续时间 {0:+d} 秒",
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "被招架额外持续 {0:+d} 秒",
       "origin": "agent",
-      "basis": "official-terms",
-      "author": "Codex",
-      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测角色装备词条逐字对齐（原补译措辞与国服 1.0 原文存在差异）。",
       "status": "reviewed",
-      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+      "review": {"by": "claude-opus-4-6", "note": "按 1.0.0.5.2 属性 ID、英文模板、占位符与 WeGame 国服实测词条复核。"}
     },
     {
       "entry_id": "da55f6b2a0a534d56b4624faca777f3160752721b28d1eb6e2ad0a091e13c27f",
       "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Parried lasts for an additional {0:+d} seconds", "stats": ["additional_parry_duration_seconds"]},
       "ids": null,
-      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
-      "text": "被招架的持续时间 {0:+d} 秒",
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "被招架额外持续 {0:+d} 秒",
       "origin": "agent",
-      "basis": "official-terms",
-      "author": "Codex",
-      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测角色装备词条逐字对齐（原补译措辞与国服 1.0 原文存在差异）。",
       "status": "reviewed",
-      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+      "review": {"by": "claude-opus-4-6", "note": "按 1.0.0.5.2 属性 ID、英文模板、占位符与 WeGame 国服实测词条复核。"}
     },
     {
       "entry_id": "5e1138cd88996480d61d853363ab93b67e2b450aef19e086a8fb0005d9299ba6",
@@ -6035,14 +6035,14 @@
       "entry_id": "e2a97bed513509e4328c30cd4646ca57675ef4f76f69132ef1b2fe0b256eca1f",
       "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% reduced maximum Charges", "stats": ["local_max_charges_+%"]},
       "ids": null,
-      "based_on": {"game_patch": "1.0.0.2.5", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.2.5-1", "sha256": "43a036047a9ad59228a4746ccb35417d15f56b443e3c59eb596e6f9674f89951"}, "stat_descriptions_sha256": "b46a6466dfae57fead5e7d19df991b05acc1aaee8444724249ee214bc20d2b4a"},
-      "text": "充能上限降低 {0}%",
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "能量球上限降低 {0}%",
       "origin": "agent",
-      "basis": "official-terms",
-      "author": "Codex",
-      "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测角色装备词条逐字对齐（原补译措辞与国服 1.0 原文存在差异）。",
       "status": "reviewed",
-      "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+      "review": {"by": "claude-opus-4-6", "note": "按 1.0.0.5.2 属性 ID、英文模板、占位符与 WeGame 国服实测词条复核。"}
     },
     {
       "entry_id": "f7187058cce14485511bbde66d3ca5265cd776709bb5f266f72a5d4e5297ead1",
@@ -6238,6 +6238,292 @@
       "note": "按 1.0.0.2.5 英文描述器和国服交易术语补译。",
       "status": "reviewed",
       "review": {"by": "Codex", "note": "按属性 ID、英文原文、数字、换行和占位符复核。"}
+    },
+    {
+      "entry_id": "885f6468858202a96130118d27f7527bef11d7a7b88e5339fe5353bc4e0b58fd",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Ignore Strength Requirements of main hand Weapon", "stats": ["ignore_strength_requirements_of_weapons_equipped_in_main_hand"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "无视主手武器的力量需求",
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测装备词条与 1.0.0.5.2 stat_descriptions 属性 ID 逐字核对补录。",
+      "status": "reviewed",
+      "review": {"by": "claude-opus-4-6", "note": "按属性 ID、英文模板、数字、换行、占位符及国服实测词条复核。"}
+    },
+    {
+      "entry_id": "1cd3618eec497de687efa5e0f96027266149264b16ba5cdd7f65fb3c81adcc69",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Grants Wildwood Empowerment Bonuses based on your Charms", "stats": ["gain_wildwood_empowerment_bonus_per_charm"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "根据你的咒符获得荒林强化加成",
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测装备词条与 1.0.0.5.2 stat_descriptions 属性 ID 逐字核对补录。",
+      "status": "reviewed",
+      "review": {"by": "claude-opus-4-6", "note": "按属性 ID、英文模板、数字、换行、占位符及国服实测词条复核。"}
+    },
+    {
+      "entry_id": "521af2848a565738dc0b7e6efcec468c9b79fcc8b60b4b05459ee32ba8db979c",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Has {0:+d} to Evasion Rating per 2 player levels", "stats": ["local_hand_wraps_evasion_rating_per_2_levels"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "每有 2 级玩家等级，{0:+d} 闪避值",
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测装备词条与 1.0.0.5.2 stat_descriptions 属性 ID 逐字核对补录。",
+      "status": "reviewed",
+      "review": {"by": "claude-opus-4-6", "note": "按属性 ID、英文模板、数字、换行、占位符及国服实测词条复核。"}
+    },
+    {
+      "entry_id": "0a7293b5c4dd8a034c1dbef2fa40fd792f0be7dc2ce2ca2adbd4a3339793d35f",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Has {0:+d} to maximum Energy Shield per 2 player levels", "stats": ["local_hand_wraps_energy_shield_per_2_levels"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "每有 2 级玩家等级，{0:+d} 能量护盾上限",
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测装备词条与 1.0.0.5.2 stat_descriptions 属性 ID 逐字核对补录。",
+      "status": "reviewed",
+      "review": {"by": "claude-opus-4-6", "note": "按属性 ID、英文模板、数字、换行、占位符及国服实测词条复核。"}
+    },
+    {
+      "entry_id": "fa50ff40c85e7496857ce349539c1e2c178ad53b569b5543288b8d12f8d5468b",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Has {0:+d} to maximum Runic Ward per 2 player levels", "stats": ["local_hand_wraps_ward_per_2_levels"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "每有 2 级玩家等级，{0:+d} 符文结界上限",
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测装备词条与 1.0.0.5.2 stat_descriptions 属性 ID 逐字核对补录。",
+      "status": "reviewed",
+      "review": {"by": "claude-opus-4-6", "note": "按属性 ID、英文模板、数字、换行、占位符及国服实测词条复核。"}
+    },
+    {
+      "entry_id": "36007795f8087a1d0b59312cbc774ca72e2f0586a4f2f372fcc46f3f1ca6cb64",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Requires no charge to use", "stats": ["unique_local_flask_uses_no_charges"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "使用时无需能量球",
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测装备词条与 1.0.0.5.2 stat_descriptions 属性 ID 逐字核对补录。",
+      "status": "reviewed",
+      "review": {"by": "claude-opus-4-6", "note": "按属性 ID、英文模板、数字、换行、占位符及国服实测词条复核。"}
+    },
+    {
+      "entry_id": "4632f9786061c8bedb7b89fbf6b47ece0aa7466779ff6e3b2e42d33e8666dabc",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Consumes all charges when used to grant Bloodwell for {0} seconds", "stats": ["unique_local_flask_consumes_all_charges_on_use_to_grant_bloodwell_for_x_seconds"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "使用时消耗全部能量球，获得血井，持续 {0} 秒",
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测装备词条与 1.0.0.5.2 stat_descriptions 属性 ID 逐字核对补录。",
+      "status": "reviewed",
+      "review": {"by": "claude-opus-4-6", "note": "按属性 ID、英文模板、数字、换行、占位符及国服实测词条复核。"}
+    },
+    {
+      "entry_id": "f56ac5441bc39e19462bf75817a266436cb80f571d7b481cfa327c91974c1734",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Gains {0} Charges when you use a skill per 1% of maximum Life in that Skill's Upfront Cost", "stats": ["unique_local_flask_gain_x_charges_for_each_%_of_maximum_life_spent_on_upfront_skill_costs"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "使用技能时，该技能的预支花费每占生命上限 1%，获得 {0} 个能量球",
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测装备词条与 1.0.0.5.2 stat_descriptions 属性 ID 逐字核对补录。",
+      "status": "reviewed",
+      "review": {"by": "claude-opus-4-6", "note": "按属性 ID、英文模板、数字、换行、占位符及国服实测词条复核。"}
+    },
+    {
+      "entry_id": "270f91625f6d839f98b827c4b2a5d7caa346e481d749c604dda1d69f46e13d92",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% increased Sand Disk Travel Distance", "stats": ["sand_disk_movement_speed_+%"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "沙盘移动距离提高 {0}%",
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测装备词条与 1.0.0.5.2 stat_descriptions 属性 ID 逐字核对补录。",
+      "status": "reviewed",
+      "review": {"by": "claude-opus-4-6", "note": "按属性 ID、英文模板、数字、换行、占位符及国服实测词条复核。"}
+    },
+    {
+      "entry_id": "be68062c1214bbc2564dded2bd772ed017838c33e66e0d90a252680c2b8decdd",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Hits with this Weapon always Ignite targets that are on Full Life", "stats": ["local_always_ignite_on_full_life"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "使用该武器击中时必定点燃满血目标",
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测装备词条与 1.0.0.5.2 stat_descriptions 属性 ID 逐字核对补录。",
+      "status": "reviewed",
+      "review": {"by": "claude-opus-4-6", "note": "按属性 ID、英文模板、数字、换行、占位符及国服实测词条复核。"}
+    },
+    {
+      "entry_id": "7c9f1503717ff503bb90187979edc7ef05e60e79cbcf82ba66956f6ac8c90dd5",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Gain {0}% of Damage as Extra Fire Damage per Sacrificial Flame", "stats": ["non_skill_base_all_damage_%_to_gain_as_fire_per_sacrificial_flame"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "每有一层奉献之焰，获得等同于伤害 {0}% 的额外火焰伤害",
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测装备词条与 1.0.0.5.2 stat_descriptions 属性 ID 逐字核对补录。",
+      "status": "reviewed",
+      "review": {"by": "claude-opus-4-6", "note": "按属性 ID、英文模板、数字、换行、占位符及国服实测词条复核。"}
+    },
+    {
+      "entry_id": "0775a0c91b4a4ec0fd4bec7aeff7d9a19bffb5f1cc2582854ad4d37ab3c69758",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Gain 1 Frenzy Charge every {0} second while at maximum Sacrificial Flame", "stats": ["gain_frenzy_charge_every_x_ms_at_maximum_sacrificial_flame"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "奉献之焰达到上限时，每 {0} 秒获得 1 个狂怒球",
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测装备词条与 1.0.0.5.2 stat_descriptions 属性 ID 逐字核对补录。",
+      "status": "reviewed",
+      "review": {"by": "claude-opus-4-6", "note": "按属性 ID、英文模板、数字、换行、占位符及国服实测词条复核。"}
+    },
+    {
+      "entry_id": "f9b13ac5db68544ab4e0318ea8284e6414967ca2876e5b85557b086de70e4fd1",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Gain 1 Frenzy Charge every {0} seconds while at maximum Sacrificial Flame", "stats": ["gain_frenzy_charge_every_x_ms_at_maximum_sacrificial_flame"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "奉献之焰达到上限时，每 {0} 秒获得 1 个狂怒球",
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测装备词条与 1.0.0.5.2 stat_descriptions 属性 ID 逐字核对补录。",
+      "status": "reviewed",
+      "review": {"by": "claude-opus-4-6", "note": "按属性 ID、英文模板、数字、换行、占位符及国服实测词条复核。"}
+    },
+    {
+      "entry_id": "eb24290647dfc99fca0fa1eaf3732b8e292138434104d49173725ff0ef8e991c",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "{0}% of Non-Fire Damage is taken as Fire damage", "stats": ["all_damage_taken_%_as_fire_damage"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "受到的非火焰伤害的 {0}% 视为火焰伤害",
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测装备词条与 1.0.0.5.2 stat_descriptions 属性 ID 逐字核对补录。",
+      "status": "reviewed",
+      "review": {"by": "claude-opus-4-6", "note": "按属性 ID、英文模板、数字、换行、占位符及国服实测词条复核。"}
+    },
+    {
+      "entry_id": "3e210bf715d2ea6cead2a29935abe0bbf0d105722aad31a46140fe05e9aaac75",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Extra blood", "stats": ["blood_price_extra_blood"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "额外鲜血",
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测装备词条与 1.0.0.5.2 stat_descriptions 属性 ID 逐字核对补录。",
+      "status": "reviewed",
+      "review": {"by": "claude-opus-4-6", "note": "按属性 ID、英文模板、数字、换行、占位符及国服实测词条复核。"}
+    },
+    {
+      "entry_id": "e346be95054b953e9e4b7c2fd1937752893230032d188ab6caec2c3350881b57",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Hits with this Weapon have {0} to {1} Added Cold Damage per Player Level", "stats": ["local_maximum_added_cold_damage_per_player_level", "local_minimum_added_cold_damage_per_player_level"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "使用该武器击中时，每有一级玩家等级，附加 {0} - {1} 的冰霜伤害",
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测装备词条与 1.0.0.5.2 stat_descriptions 属性 ID 逐字核对补录。",
+      "status": "reviewed",
+      "review": {"by": "claude-opus-4-6", "note": "按属性 ID、英文模板、数字、换行、占位符及国服实测词条复核。"}
+    },
+    {
+      "entry_id": "ceee1fef0a2599c38495246ea52a030a2d6252ba69a5fbde3687e801a726aadf",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Hits with this Weapon Penetrate {0}% Cold Resistance against Frozen Enemies", "stats": ["local_cold_penetration_%_vs_frozen_enemies"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "使用该武器击中时穿透被冻结敌人 {0}% 的冰霜抗性",
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测装备词条与 1.0.0.5.2 stat_descriptions 属性 ID 逐字核对补录。",
+      "status": "reviewed",
+      "review": {"by": "claude-opus-4-6", "note": "按属性 ID、英文模板、数字、换行、占位符及国服实测词条复核。"}
+    },
+    {
+      "entry_id": "cc6e8a9da492210e9b7faa586818c213717f39ae1b4e9f9bd71572639f76268e",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Life Leech recovers based on your Cold damage as well as Physical damage", "stats": ["life_leech_also_recovers_based_on_cold_damage"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "生命偷取回复量由你的冰霜伤害和物理伤害决定",
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测装备词条与 1.0.0.5.2 stat_descriptions 属性 ID 逐字核对补录。",
+      "status": "reviewed",
+      "review": {"by": "claude-opus-4-6", "note": "按属性 ID、英文模板、数字、换行、占位符及国服实测词条复核。"}
+    },
+    {
+      "entry_id": "9dd1cc0ddd40ef72448daade36432a147df45146cb5ec9002b37dc49eb2aa901",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Trigger Geyser Skill when you use a Flask", "stats": ["trigger_geyser_on_flask_use"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "使用药剂时触发地泉技能",
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测装备词条与 1.0.0.5.2 stat_descriptions 属性 ID 逐字核对补录。",
+      "status": "reviewed",
+      "review": {"by": "claude-opus-4-6", "note": "按属性 ID、英文模板、数字、换行、占位符及国服实测词条复核。"}
+    },
+    {
+      "entry_id": "8e3e6fd7e61411b9868ae5103353798f99841876bf9e2b3617ff047d222f581d",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Warcries inflict Blind", "stats": ["warcries_inflict_blind"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "战吼会施加致盲",
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测装备词条与 1.0.0.5.2 stat_descriptions 属性 ID 逐字核对补录。",
+      "status": "reviewed",
+      "review": {"by": "claude-opus-4-6", "note": "按属性 ID、英文模板、数字、换行、占位符及国服实测词条复核。"}
+    },
+    {
+      "entry_id": "70d0b359fafd677196dfeed191002f345d6985b83b3c0903f198b12d90487f11",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "Trigger Ice Fragments when you Hit a Frozen enemy", "stats": ["display_trigger_ice_fragments_on_hit_vs_frozen_enemy"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "击中被冻结的敌人时，触发冰霜碎片",
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测装备词条与 1.0.0.5.2 stat_descriptions 属性 ID 逐字核对补录。",
+      "status": "reviewed",
+      "review": {"by": "claude-opus-4-6", "note": "按属性 ID、英文模板、数字、换行、占位符及国服实测词条复核。"}
+    },
+    {
+      "entry_id": "5d20a45335a5dd720962321f6e0499049f1cb21c8acd0c4c226e60a83e24dacb",
+      "identity": {"game": "poe2", "realm": "international", "locale": "zh-CN", "kind": "stat-line", "english": "The final bolt of Crossbow Attacks inflicts Bleeding on Hit", "stats": ["crossbow_final_bolt_inflicts_bleed"]},
+      "ids": null,
+      "based_on": {"game_patch": "1.0.0.5.2", "game_package": {"repository": "ackness/repoe", "tag": "facts/1.0.0.5.2-1", "sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6"}, "stat_descriptions_sha256": "360095d7800886961687836a7d6faca47375e41ae599b4e199acebcf9116de39"},
+      "text": "战弩攻击的最后一发弩箭击中时施加流血",
+      "origin": "agent",
+      "basis": "official-same-text",
+      "author": "claude-opus-4-6",
+      "note": "按 WeGame 国服 1.0.0.5.2 实测装备词条与 1.0.0.5.2 stat_descriptions 属性 ID 逐字核对补录。",
+      "status": "reviewed",
+      "review": {"by": "claude-opus-4-6", "note": "按属性 ID、英文模板、数字、换行、占位符及国服实测词条复核。"}
     }
   ],
   "corrections": [
@@ -6609,6 +6895,287 @@
       "review": {
         "by": "Codex",
         "note": "修正后与国服交易条目一致，未改变触发条件。"
+      }
+    },
+    {
+      "correction_id": "non-template-shadow-fix-1-0",
+      "locale": "zh-CN",
+      "member": "stat_lines.json",
+      "rows": [
+        {
+          "from": {
+            "src": "法术伤害总增 {0}%",
+            "en": "Grants {0}% more Spell Damage"
+          },
+          "to": {
+            "src": "法术伤害总增 {0}%",
+            "en": "{0}% more Spell Damage"
+          }
+        },
+        {
+          "from": {
+            "src": "法术伤害总降 {0}%",
+            "en": "Grants {0}% less Spell Damage"
+          },
+          "to": {
+            "src": "法术伤害总降 {0}%",
+            "en": "{0}% less Spell Damage"
+          }
+        },
+        {
+          "from": {
+            "src": "无法被冻结",
+            "en": "Cannot Freeze"
+          },
+          "to": {
+            "src": "无法被冻结",
+            "en": "Cannot be Frozen"
+          }
+        },
+        {
+          "from": {
+            "src": "免疫诅咒",
+            "en": "Curse Immune"
+          },
+          "to": {
+            "src": "免疫诅咒",
+            "en": "Immune to Curses"
+          }
+        },
+        {
+          "from": {
+            "src": "攻击伤害总降 {0}%",
+            "en": "Deals {0}% less Attack damage"
+          },
+          "to": {
+            "src": "攻击伤害总降 {0}%",
+            "en": "{0}% less Attack Damage"
+          }
+        },
+        {
+          "from": {
+            "src": "攻击伤害总增 {0}%",
+            "en": "Deals {0}% more Attack damage"
+          },
+          "to": {
+            "src": "攻击伤害总增 {0}%",
+            "en": "{0}% more Attack Damage"
+          }
+        },
+        {
+          "from": {
+            "src": "伤害总增 {0}%",
+            "en": "Deals {0}% more damage"
+          },
+          "to": {
+            "src": "伤害总增 {0}%",
+            "en": "{0}% more Damage"
+          }
+        },
+        {
+          "from": {
+            "src": "伤害总降 {0}%",
+            "en": "Deals {0}% less damage"
+          },
+          "to": {
+            "src": "伤害总降 {0}%",
+            "en": "{0}% less Damage"
+          }
+        },
+        {
+          "from": {
+            "src": "击中带有弱点暴露的敌人时，吞噬一个灵魂",
+            "en": "Eat a Soul on Hitting an enemy with an Open Weakness"
+          },
+          "to": {
+            "src": "击中带有弱点暴露的敌人时，吞噬一个灵魂",
+            "en": "Eat a Soul when you Hit an enemy with an Open Weakness"
+          }
+        },
+        {
+          "from": {
+            "src": "免疫流血",
+            "en": "Bleeding Cannot be inflicted on you"
+          },
+          "to": {
+            "src": "免疫流血",
+            "en": "You are Immune to Bleeding"
+          }
+        },
+        {
+          "from": {
+            "src": "免疫流血",
+            "en": "Bleeding cannot be inflicted on you"
+          },
+          "to": {
+            "src": "免疫流血",
+            "en": "You are Immune to Bleeding"
+          }
+        },
+        {
+          "from": {
+            "src": "免疫流血",
+            "en": "Immune to Bleeding"
+          },
+          "to": {
+            "src": "免疫流血",
+            "en": "You are Immune to Bleeding"
+          }
+        },
+        {
+          "from": {
+            "src": "技能消耗提高 {0}%",
+            "en": "Skill costs are increased by {0}%"
+          },
+          "to": {
+            "src": "技能消耗提高 {0}%",
+            "en": "{0}% increased Cost of Skills"
+          }
+        },
+        {
+          "from": {
+            "src": "技能消耗降低 {0}%",
+            "en": "Skill costs are decreased by {0}%"
+          },
+          "to": {
+            "src": "技能消耗降低 {0}%",
+            "en": "{0}% reduced Cost of Skills"
+          }
+        },
+        {
+          "from": {
+            "src": "获得相当于伤害 {0}% 的额外火焰伤害",
+            "en": "Gain {0}% damage as Extra Fire Damage"
+          },
+          "to": {
+            "src": "获得相当于伤害 {0}% 的额外火焰伤害",
+            "en": "Gain {0}% of Damage as Extra Fire Damage"
+          }
+        },
+        {
+          "from": {
+            "src": "获得相当于伤害 {0}% 的额外闪电伤害",
+            "en": "Gain {0}% damage as Extra Lightning Damage"
+          },
+          "to": {
+            "src": "获得相当于伤害 {0}% 的额外闪电伤害",
+            "en": "Gain {0}% of Damage as Extra Lightning Damage"
+          }
+        },
+        {
+          "from": {
+            "src": "冻结敌人时使 {0} 米范围内的敌人冰缓",
+            "en": "Freezing an Enemy Chills Enemies in {0} meter radius"
+          },
+          "to": {
+            "src": "冻结敌人时使 {0} 米范围内的敌人冰缓",
+            "en": "Freezing an Enemy Chills Enemies in {0} metre radius"
+          }
+        },
+        {
+          "from": {
+            "src": "击中满血的敌人并造成伤害时必造成晕眩",
+            "en": "Damaging Hits always Stun Enemies that are on Full Life"
+          },
+          "to": {
+            "src": "击中满血的敌人并造成伤害时必造成晕眩",
+            "en": "Your Damaging Hits always Stun Enemies that are on Full Life"
+          }
+        },
+        {
+          "from": {
+            "src": "将物理伤害的 {0}% 转化为一种随机元素",
+            "en": "Converts {0}% of Physical Damage to a random Element"
+          },
+          "to": {
+            "src": "将物理伤害的 {0}% 转化为一种随机元素",
+            "en": "{0}% of Physical Damage Converted to a random Element"
+          }
+        },
+        {
+          "from": {
+            "src": "怪物造成的感电强度提高 {0}%",
+            "en": "Monsters inflict Shock with {0}% increased Magnitude"
+          },
+          "to": {
+            "src": "怪物造成的感电强度提高 {0}%",
+            "en": "{0}% increased Magnitude of Shock inflicted by Monsters"
+          }
+        },
+        {
+          "from": {
+            "src": "怪物造成的感电强度降低 {0}%",
+            "en": "Monsters inflict Shock with {0}% reduced Magnitude"
+          },
+          "to": {
+            "src": "怪物造成的感电强度降低 {0}%",
+            "en": "{0}% reduced Magnitude of Shock inflicted by Monsters"
+          }
+        },
+        {
+          "from": {
+            "src": "烙印的附着范围提高 {0}%",
+            "en": "Brands gain {0}% increased Attachment Range"
+          },
+          "to": {
+            "src": "烙印的附着范围提高 {0}%",
+            "en": "{0}% increased Brand Attachment range"
+          }
+        },
+        {
+          "from": {
+            "src": "烙印的附着范围降低 {0}%",
+            "en": "Brands gain {0}% reduced Attachment Range"
+          },
+          "to": {
+            "src": "烙印的附着范围降低 {0}%",
+            "en": "{0}% reduced Brand Attachment range"
+          }
+        },
+        {
+          "from": {
+            "src": "诅咒区域爆发延迟提高 {0}%",
+            "en": "Curse zone erupts after {0}% increased delay"
+          },
+          "to": {
+            "src": "诅咒区域爆发延迟提高 {0}%",
+            "en": "Curse zones erupt after {0}% increased delay"
+          }
+        },
+        {
+          "from": {
+            "src": "诅咒区域爆发延迟降低 {0}%",
+            "en": "Curse zone erupts after {0}% reduced delay"
+          },
+          "to": {
+            "src": "诅咒区域爆发延迟降低 {0}%",
+            "en": "Curse zones erupt after {0}% reduced delay"
+          }
+        },
+        {
+          "from": {
+            "src": "魔蛊有 {0}% 的几率影响无咒的敌人",
+            "en": "Hex has {0}% chance to affect Hexproof Enemies"
+          },
+          "to": {
+            "src": "魔蛊有 {0}% 的几率影响无咒的敌人",
+            "en": "{0}% chance for Hexes to affect Hexproof Enemies"
+          }
+        }
+      ],
+      "origin": "agent",
+      "basis": "non-template-shadow-fix",
+      "author": "claude-opus-4-6",
+      "note": "清除 0.5.5.5 历史词典与技能/怪物 CSD 中不在 1.0.0.5.2 stat_descriptions.json 的非模板英文行对同中文当前模板的遮蔽（含法术伤害总增/总降、无法被冻结、免疫诅咒、攻击伤害总增/总降、伤害总增/总降、免疫流血及同源遮蔽行）；中文原文逐字节不变，若目标官方行已存在则仅移除遮蔽行。",
+      "evidence": [
+        "facts/1.0.0.5.2-1 (sha256 8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6) overlay/stat_descriptions.json: 全部 26 行 from.en 均不在 1.0.0.5.2 模板集合，全部 to.en 均为有效 1.0.0.5.2 模板。",
+        "inputs/0.5.5.5-1 stat-descriptions/china/: Grants {0}% more/less Spell Damage 源自 skill_stat_descriptions.csd (righteous_fire_spell_damage_+%_final)，Curse Immune 源自 monster_stat_descriptions.csd，Cannot Freeze 的 无法被冻结 源自 skill_stat_descriptions.csd #573 never_freeze 误译（#759 为 无法造成冻结），Deals {0}% more/less (Attack) damage 源自 active_skill_gem_stat_descriptions.csd。",
+        "WeGame PoE2 1.0.0.5.2 309-build 国服角色语料实测验证：法术伤害总增 {0}% (40 构筑)、无法被冻结 (22 构筑)、免疫诅咒 (5 构筑)、免疫流血 (4 构筑)、攻击伤害总降 {0}% (1 构筑)。"
+      ],
+      "status": "reviewed",
+      "review": {
+        "by": "claude-opus-4-6",
+        "note": "逐行核对 26 行 from.en 均不在 1.0.0.5.2 stat_descriptions.json 且 to.en 均存在，所有行保持 src 逐字节不变并通过占位符与行数校验。"
       }
     }
   ],
@@ -7322,7 +7889,8 @@
       "https://poe2db.tw/cn/Rain_of_Steel · https://poe2db.tw/cn/Runeforged_Overclad_Armour · https://poe2db.tw/cn/Runeforged_Reckoner_Jacket · https://poe2db.tw/cn/Sandblast",
       "https://poe2db.tw/cn/Scrap_Collector · https://poe2db.tw/cn/Shadow_Assault · https://poe2db.tw/cn/Shadow_Extraction · https://poe2db.tw/cn/Skewer",
       "https://poe2db.tw/cn/Skittering_Stone · https://poe2db.tw/cn/Slicing_Winds · https://poe2db.tw/cn/Spirits_of_Solerai · https://poe2db.tw/cn/Stone_Ward",
-      "https://poe2db.tw/cn/Viper_Strike · https://poe2db.tw/cn/Whispers_of_the_Damned"
+      "https://poe2db.tw/cn/Viper_Strike · https://poe2db.tw/cn/Whispers_of_the_Damned",
+      "WeGame PoE2 1.0.0.5.2 (2026-12-17, 309-build 国服角色实测) · 按物品等级/属性需求/基底固定词缀（含免疫流血、潜行尾流、额外提取穿刺）、符文词条（解放符文）及技能标签/辅助类别逐一核对 9 项装备/符文基底与 76 项 1.0 技能/辅助宝石。"
     ],
     "origin": "agent",
     "basis": "official-terms",
@@ -7330,44 +7898,70 @@
     "note": "国服交易目录里的新宝石、改名宝石和剑类基底。两服目录没有共同 ID，按名称、相邻条目、技能含义和游戏表核对。召唤侍从和电光之刃 II 来自国服助手，分别核对技能图标和辅助数值。 新增的装备和镶嵌物按交易同类子段、物品 ID 或双语物品资料核实。五个授予技能名按 /stats 的相同 skill.* ID 对齐。",
     "status": "reviewed",
     "review": {
-      "by": "Hypatia (Codex), Codex (2026-12-15), Codex (2026-12-16)",
-      "note": "已独立核对 1.0.0.2.5 的基底 ID、英文名和交易目录。定身对应 Pin，未收录 Pinned。同名的元素穿透、撕裂冲刺和蒙坦特剑保留各自的 ID。另按国服技能特征复核卡古兰战旗与雷霆震慑，分别对应符文印记与充能电矢这两个附属效果。 Codex 复核 61 个基底与 5 个授予技能。保留四个吸血长剑和两个硬币的独立 ID。 1.0.0.4.3 根据国服技能名称和原表标识补齐指定技能等级词条所用的宝石名及本次更新的基底。"
+      "by": "Hypatia (Codex), Codex (2026-12-15), Codex (2026-12-16), claude-opus-4-6 (2026-12-17)",
+      "note": "已独立核对 1.0.0.2.5 的基底 ID、英文名和交易目录。定身对应 Pin，未收录 Pinned。同名的元素穿透、撕裂冲刺和蒙坦特剑保留各自的 ID。另按国服技能特征复核卡古兰战旗与雷霆震慑，分别对应符文印记与充能电矢这两个附属效果。 Codex 复核 61 个基底与 5 个授予技能。保留四个吸血长剑和两个硬币的独立 ID。 1.0.0.4.3 根据国服技能名称和原表标识补齐指定技能等级词条所用的宝石名及本次更新的基底。 2026-12-17 依据 WeGame 1.0.0.5.2 国服实测数据与 facts/1.0.0.5.2-1 BaseItemTypes.Name 逐项复核补入 9 项改名/新增装备与符文基底及 76 项 1.0 技能/辅助宝石，零碰撞。"
     },
     "rows": {
       "Metadata/Items/Amulets/FourAmuletUnique2": ["Scarlet Pendant", "猩红坠饰"],
+      "Metadata/Items/Armours/BodyArmours/FourBodyDex15": ["Adorned Coat", "华丽外套"],
+      "Metadata/Items/Armours/BodyArmours/FourBodyDexInt11": ["Reckoner Jacket", "清算外衣"],
       "Metadata/Items/Armours/BodyArmours/FourBodyDexInt11Verisium": ["Runeforged Reckoner Jacket", "符文清算外衣"],
       "Metadata/Items/Armours/BodyArmours/FourBodyDexInt11VerisiumUnique1": ["Runemastered Torment Jacket", "符文师匠磨难外衣"],
       "Metadata/Items/Armours/BodyArmours/FourBodyStrDex13Verisium": ["Runeforged Overclad Armour", "符文厚重护甲"],
       "Metadata/Items/Armours/BodyArmours/FourBodyStrDexUnique1": ["Maji Platemail", "众神板甲"],
       "Metadata/Items/Armours/Boots/FourBootsDexUnique1": ["Featherweight Boots", "轻羽长靴"],
+      "Metadata/Items/Armours/Focii/FourFocus13": ["Oracular Focus", "神谕法器"],
       "Metadata/Items/Armours/Gloves/FourGlovesDexInt4VerisiumUnique1": ["Runemastered Buckled Wraps", "符文师匠扣带裹手"],
+      "Metadata/Items/Armours/Gloves/FourGlovesStr8": ["Destroyer Mitts", "毁灭护手"],
+      "Metadata/Items/Armours/Helmets/FourHelmetDex11": ["Plumed Cap", "羽饰便帽"],
+      "Metadata/Items/Armours/Helmets/FourHelmetDex11VerisiumUnique1": ["Runemastered Plumed Cap", "符文师匠羽饰便帽"],
       "Metadata/Items/AssassinCoins/AssassinCoin1": ["Prospero's Coin", "普洛斯彼罗的硬币"],
       "Metadata/Items/AssassinCoins/AssassinCoin2": ["Prospero's Coin", "普洛斯彼罗的硬币"],
       "Metadata/Items/Belts/FourBeltUnique1": ["Loaded Belt", "满载腰带"],
       "Metadata/Items/Flasks/FourFlaskManaUnique1": ["Anemic Flask", "贫血药剂"],
       "Metadata/Items/Gem/SkillGemArcaneParry": ["Arcane Parry", "奥术招架"],
+      "Metadata/Items/Gem/SkillGemArcticCyclone": ["Arctic Cyclone", "极寒旋风斩"],
+      "Metadata/Items/Gem/SkillGemAscendancyCadigansMasterwork": ["Cadigan's Masterwork", "卡迪甘的杰作"],
+      "Metadata/Items/Gem/SkillGemAscendancyCommandFireDjinnFlameRunes": ["Ruzhan's Gambit", "鲁詹之布局"],
+      "Metadata/Items/Gem/SkillGemAscendancyCovenantOfBeidat": ["Covenant of Beidat", "贝达特契约"],
+      "Metadata/Items/Gem/SkillGemAscendancyPyromanticPact": ["Pyromantic Pact", "纵火之契"],
+      "Metadata/Items/Gem/SkillGemAscendancyRedbladeForge": ["Forge of the Molten One", "熔岩者的锻炉"],
       "Metadata/Items/Gem/SkillGemBlazingVortex": ["Blazing Vortex", "炽焰漩涡"],
+      "Metadata/Items/Gem/SkillGemBlinkSandPlayer": ["Sand Blink", "沙之闪现"],
       "Metadata/Items/Gem/SkillGemCyclone": ["Cyclone", "旋风斩"],
+      "Metadata/Items/Gem/SkillGemFlameEffigy": ["Burning Effigy", "燃烧雕塑"],
       "Metadata/Items/Gem/SkillGemGalvanicShards": ["Shockburst Shards", "震爆弹片"],
+      "Metadata/Items/Gem/SkillGemGeyser": ["Geyser", "间歇冰泉"],
+      "Metadata/Items/Gem/SkillGemHeraldOfChayula": ["Herald of Chayula", "夏乌拉之捷"],
       "Metadata/Items/Gem/SkillGemHolyflameLink": ["Holyflame Link", "圣焰羁绊"],
+      "Metadata/Items/Gem/SkillGemIdleHands": ["Idle Hands", "闲置之手"],
       "Metadata/Items/Gem/SkillGemLightlessStalker": ["Lightless Stalker", "暗光潜行者"],
       "Metadata/Items/Gem/SkillGemMirageArcher": ["Projected Mirage", "蜃影射手"],
       "Metadata/Items/Gem/SkillGemMoltenForge": ["Molten Forge", "熔火锻炉"],
+      "Metadata/Items/Gem/SkillGemMountedCharge": ["Liberator's Chariot", "解放者战车"],
       "Metadata/Items/Gem/SkillGemScrapCollector": ["Scrap Collector", "废料回收"],
       "Metadata/Items/Gem/SkillGemShadowAssault": ["Shadow Assault", "暗影突袭"],
       "Metadata/Items/Gem/SkillGemShockburstRounds": ["Galvanic Rounds", "电能弹药"],
       "Metadata/Items/Gem/SkillGemStoneWard": ["Stone Ward", "磐石守卫"],
       "Metadata/Items/Gem/SupportGemAmbrosia": ["Ambrosia I", "仙馔 I"],
       "Metadata/Items/Gem/SupportGemAmmoConservationThree": ["Measured Ammo Conservation", "从容节省弹药"],
+      "Metadata/Items/Gem/SupportGemArmourImplosion": ["Armour Implosion", "护甲内爆"],
       "Metadata/Items/Gem/SupportGemBiddingThree": ["Master's Will", "主宰之令"],
+      "Metadata/Items/Gem/SupportGemConceal": ["Conceal", "隐匿"],
+      "Metadata/Items/Gem/SupportGemDeatheater": ["Deatheater", "食死徒"],
       "Metadata/Items/Gem/SupportGemDecayingHex": ["Decaying Hex", "朽坏魔蛊"],
       "Metadata/Items/Gem/SupportGemDurability": ["Durability I", "耐久度 I"],
+      "Metadata/Items/Gem/SupportGemFireInhibitor": ["Fire Inhibitor", "火焰抑制器"],
       "Metadata/Items/Gem/SupportGemFreshClip": ["Fresh Clip", "新装箭匣"],
       "Metadata/Items/Gem/SupportGemFreshClipTwo": ["Rapid Clip", "快速箭匣"],
+      "Metadata/Items/Gem/SupportGemGroundingRod": ["Grounding Rod", "引雷之柱"],
       "Metadata/Items/Gem/SupportGemInhibitor": ["Charge Inhibitor", "能量球抑制器"],
       "Metadata/Items/Gem/SupportGemInterlude": ["Remnant Potency", "残片效能"],
       "Metadata/Items/Gem/SupportGemInterludeTwo": ["Remnant Resonance", "残片共鸣"],
+      "Metadata/Items/Gem/SupportGemLightningInhibitor": ["Lightning Inhibitor", "闪电抑制器"],
       "Metadata/Items/Gem/SupportGemLivingLightning": ["Living Lightning I", "活体闪电 I"],
+      "Metadata/Items/Gem/SupportGemLundarasGale": ["Lundara's Gale", "兰拉之飓风"],
+      "Metadata/Items/Gem/SupportGemMeginordsPride": ["Meginord's Pride", "梅吉诺德的傲慢"],
       "Metadata/Items/Gem/SupportGemProfanity": ["Profanity", "亵渎"],
       "Metadata/Items/Gem/SupportGemProfanityTwo": ["Pervasive Profanity", "弥漫亵渎"],
       "Metadata/Items/Gem/SupportGemRefractionThree": ["Subjugation", "强控"],
@@ -7377,23 +7971,36 @@
       "Metadata/Items/Gem/SupportGemSwiftAfflictionThree": ["Acute Affliction", "剧烈腐化"],
       "Metadata/Items/Gem/SupportGemUpheaval": ["Upheaval", "剧变"],
       "Metadata/Items/Gem/SupportGemUpheavalTwo": ["Seismic Upheaval", "震地剧变"],
+      "Metadata/Items/Gem/SupportGemWastingHex": ["Wasting Hex", "衰败魔蛊"],
       "Metadata/Items/Gems/SkillGemArcticTombPlayer": ["Arctic Tomb", "极寒墓葬"],
+      "Metadata/Items/Gems/SkillGemAscendancyBloodOfTheArena": ["Blood of the Arena", "斗场之血"],
+      "Metadata/Items/Gems/SkillGemAscendancyBloodstalker": ["Bloodstalker", "猎血潜行"],
+      "Metadata/Items/Gems/SkillGemAscendancyDartTraps": ["Dart Traps", "飞镖陷阱"],
+      "Metadata/Items/Gems/SkillGemAscendancyIntoTheShadows": ["Into The Shadows", "遁入暗影"],
+      "Metadata/Items/Gems/SkillGemAscendancySandOfTheSlums": ["Sand of the Dunes", "大漠之沙"],
       "Metadata/Items/Gems/SkillGemAscendancySquireCompanion": ["Summon Squire", "召唤侍从"],
+      "Metadata/Items/Gems/SkillGemAssassinsMark": ["Assassin's Mark", "暗影印记"],
       "Metadata/Items/Gems/SkillGemBladeConduit": ["Blade Conduit", "轰雷之剑"],
       "Metadata/Items/Gems/SkillGemBladeOfNight": ["Blade of Night", "暗夜之刃"],
       "Metadata/Items/Gems/SkillGemBladePlunge": ["Blade Plunge", "刃爆"],
       "Metadata/Items/Gems/SkillGemBladeVortex": ["Blade Vortex", "飞刃风暴"],
+      "Metadata/Items/Gems/SkillGemBlazingGlare": ["Blazing Glare", "炽燃怒视"],
       "Metadata/Items/Gems/SkillGemBloodRage": ["Blood Rage", "狂野怒火"],
       "Metadata/Items/Gems/SkillGemBloodiedBlade": ["Bloodied Blade", "浸血之刃"],
+      "Metadata/Items/Gems/SkillGemBlueflameBracersFrostflame": ["Frostflame", "霜焰"],
       "Metadata/Items/Gems/SkillGemBrinerotConduit": ["Conduit of the Stormy Seas", "怒海导体"],
       "Metadata/Items/Gems/SkillGemCastOnDodge": ["Cast on Dodge", "翻滚时施放"],
       "Metadata/Items/Gems/SkillGemChargedSlash": ["Charged Slash", "充能挥砍"],
+      "Metadata/Items/Gems/SkillGemChayulaClone": ["Keeper of the Flame", "守焰者"],
+      "Metadata/Items/Gems/SkillGemChayulasGrasp": ["Chayula's Grasp", "夏乌拉之握"],
       "Metadata/Items/Gems/SkillGemCloakOfDarkness": ["Cloak of Darkness", "黑暗斗篷"],
       "Metadata/Items/Gems/SkillGemClusterTrap": ["Cluster Trap", "集束陷阱"],
       "Metadata/Items/Gems/SkillGemCobraLash": ["Cobra Lash", "毒蛇鞭击"],
       "Metadata/Items/Gems/SkillGemConcussiveTrap": ["Concussive Trap", "震荡陷阱"],
       "Metadata/Items/Gems/SkillGemContingencyPlan": ["Contingency Plan", "应急方案"],
+      "Metadata/Items/Gems/SkillGemCulturalBannerEzomyte": ["Ezomyte Standard", "艾兹麦战旗"],
       "Metadata/Items/Gems/SkillGemCulturalBannerKalguur": ["Kalguuran Standard", "卡古兰战旗"],
+      "Metadata/Items/Gems/SkillGemCulturalBannerMaraketh": ["Maraketh Standard", "马拉克斯战旗"],
       "Metadata/Items/Gems/SkillGemDetonate": ["Detonate", "引爆"],
       "Metadata/Items/Gems/SkillGemDuplicity": ["Duplicity", "双面诡诈"],
       "Metadata/Items/Gems/SkillGemEarthrend": ["Earthrend", "裂地斩"],
@@ -7404,22 +8011,29 @@
       "Metadata/Items/Gems/SkillGemEnduringLegacyReservation": ["Enduring Legacy", "不灭传承"],
       "Metadata/Items/Gems/SkillGemEngage": ["Engage", "迅猛突刺"],
       "Metadata/Items/Gems/SkillGemEternalManaTempest": ["Mana Battery", "魔力蓄能"],
+      "Metadata/Items/Gems/SkillGemEternalScreams": ["Eternal Screams", "无尽尖啸"],
       "Metadata/Items/Gems/SkillGemEtherealKnives": ["Ethereal Knives", "虚空匕首"],
       "Metadata/Items/Gems/SkillGemEviscerate": ["Eviscerate", "剔骨"],
+      "Metadata/Items/Gems/SkillGemFangsOfAgnar": ["Fangs of Agnar", "阿格纳之牙"],
       "Metadata/Items/Gems/SkillGemFireTrap": ["Fire Trap", "火焰陷阱"],
+      "Metadata/Items/Gems/SkillGemFlamewalker": ["Flamewalker", "火焰行者"],
       "Metadata/Items/Gems/SkillGemFreezingTrap": ["Freezing Trap", "冻结陷阱"],
       "Metadata/Items/Gems/SkillGemGladiatorsProwess": ["Gladiator's Prowess", "角斗士的勇武"],
       "Metadata/Items/Gems/SkillGemGrimBargain": ["Grim Bargain", "黑暗交易"],
       "Metadata/Items/Gems/SkillGemHaemorrhage": ["Haemorrhage", "血流不止"],
+      "Metadata/Items/Gems/SkillGemHonourboundBlade": ["Honourbound Blade", "荣誉之刃"],
+      "Metadata/Items/Gems/SkillGemInfernalStep": ["Infernal Step", "地狱阔步"],
       "Metadata/Items/Gems/SkillGemIntimidate": ["Intimidate", "威吓"],
       "Metadata/Items/Gems/SkillGemIzarosPrototype": ["Izaro's Prototype", "伊泽洛的原型"],
       "Metadata/Items/Gems/SkillGemJaggedEdge": ["Jagged Edge", "锯齿锋刃"],
+      "Metadata/Items/Gems/SkillGemLeechBearer": ["Blood Reservoir", "鲜血容器"],
       "Metadata/Items/Gems/SkillGemMountainsWake": ["Mountain's Wake", "山岳之醒"],
       "Metadata/Items/Gems/SkillGemNightmare": ["Nightmare", "梦魇"],
       "Metadata/Items/Gems/SkillGemNullTrap": ["Null Trap", "虚空陷阱"],
       "Metadata/Items/Gems/SkillGemPerforate": ["Perforate", "连环突刺"],
       "Metadata/Items/Gems/SkillGemPestilentVolley": ["Pestilent Volley", "瘟疫齐射"],
       "Metadata/Items/Gems/SkillGemPoisonTrap": ["Poison Trap", "剧毒陷阱"],
+      "Metadata/Items/Gems/SkillGemPowerLeylines": ["Power Leylines", "力量地脉"],
       "Metadata/Items/Gems/SkillGemRainOfSteel": ["Rain of Steel", "钢铁之雨"],
       "Metadata/Items/Gems/SkillGemRendingDash": ["Rending Dash", "撕裂冲刺"],
       "Metadata/Items/Gems/SkillGemSandScour": ["Sand Scour", "沙暴斩"],
@@ -7427,11 +8041,14 @@
       "Metadata/Items/Gems/SkillGemSeethingMetal": ["Seething Metal", "沸腾金属"],
       "Metadata/Items/Gems/SkillGemShadowExtraction": ["Shadow Extraction", "暗影萃取"],
       "Metadata/Items/Gems/SkillGemShockAndAwe": ["Shock and Awe", "雷霆震慑"],
+      "Metadata/Items/Gems/SkillGemSirensScales": ["Siren's Scales", "海妖之鳞"],
       "Metadata/Items/Gems/SkillGemSkewer": ["Skewer", "穿膛"],
       "Metadata/Items/Gems/SkillGemSlicingWinds": ["Slicing Winds", "凌迟之风"],
       "Metadata/Items/Gems/SkillGemSoulExtraction": ["Soul Extraction", "灵魂萃取"],
       "Metadata/Items/Gems/SkillGemSpiritsOfSolerai": ["Spirits of Solerai", "索瑞之灵"],
       "Metadata/Items/Gems/SkillGemTasaliosCharge": ["Tasalio's Charge", "塔萨里奥之冲刺"],
+      "Metadata/Items/Gems/SkillGemTearThroughReality": ["Tear Through Reality", "撕裂现实"],
+      "Metadata/Items/Gems/SkillGemTransience": ["Transience", "刹那"],
       "Metadata/Items/Gems/SkillGemTriggeredAcceleratedGrowthOnDrench": ["Accelerated Growth", "迅猛绽放"],
       "Metadata/Items/Gems/SkillGemTriggeredBloodNovaFromLifeFlask": ["Blood Nova", "鲜血新星"],
       "Metadata/Items/Gems/SkillGemTriggeredBuriedBladeFromFrenzyCharge": ["Buried Blade", "埋藏之刃"],
@@ -7441,9 +8058,12 @@
       "Metadata/Items/Gems/SkillGemTriggeredIceFragmentsOnHit": ["Ice Fragments", "冰霜碎片"],
       "Metadata/Items/Gems/SkillGemTriggeredImpalingBladeOnStun": ["Impaling Blade", "穿刺之刃"],
       "Metadata/Items/Gems/SkillGemTriggeredSkitteringStoneOnSlam": ["Skittering Stone", "飞掠石"],
+      "Metadata/Items/Gems/SkillGemTriggeredToxicPustuleOnPoison": ["Toxic Pustules", "剧毒芽孢"],
       "Metadata/Items/Gems/SkillGemViperStrike": ["Viper Strike", "蝮蛇打击"],
       "Metadata/Items/Gems/SkillGemVipersBite": ["Viper's Bite", "毒蛇之咬"],
+      "Metadata/Items/Gems/SkillGemWeaponmasterTriggeredBladePillar": ["Blades of the Blackguard", "乌旗守卫之刃"],
       "Metadata/Items/Gems/SkillGemWeaverTrap": ["Weaver's Trap", "织网者陷阱"],
+      "Metadata/Items/Gems/SkillGemWerewolfPack": ["Werewolf Pack", "狼人兽群"],
       "Metadata/Items/Gems/SkillGemWhirlingBlades": ["Whirling Blades", "回旋之刃"],
       "Metadata/Items/Gems/SkillGemWhispersOfTheDamned": ["Whispers of the Damned", "亡者低语"],
       "Metadata/Items/Gems/SkillGemWorldcutter": ["Worldcutter", "裂界斩"],
@@ -7456,13 +8076,18 @@
       "Metadata/Items/Gems/SupportGemAmplification": ["Amplification", "增幅"],
       "Metadata/Items/Gems/SupportGemAncestralAdvantage": ["Ancestral Advantage", "先祖优势"],
       "Metadata/Items/Gems/SupportGemArcaneTempoThree": ["Shifting Rapid Casting", "变幻快速施法"],
+      "Metadata/Items/Gems/SupportGemAtmosphericMana": ["Atmospheric Mana", "大气魔力"],
+      "Metadata/Items/Gems/SupportGemBeguilingShades": ["Beguiling Shades", "惑敌幽影"],
       "Metadata/Items/Gems/SupportGemBladeEruption": ["Blade Eruption", "刀刃爆发"],
       "Metadata/Items/Gems/SupportGemBlind": ["Surprise Attack", "奇袭"],
       "Metadata/Items/Gems/SupportGemBlindTwo": ["Blinding Potency", "致盲效能"],
       "Metadata/Items/Gems/SupportGemBounty": ["Bounty", "丰饶"],
+      "Metadata/Items/Gems/SupportGemBreakingPin": ["Breaking Pin", "破坏定身"],
       "Metadata/Items/Gems/SupportGemBrutalityThree": ["Pure Brutality", "纯粹残暴"],
+      "Metadata/Items/Gems/SupportGemCleavingStance": ["Cleaving Stance", "劈砍姿态"],
       "Metadata/Items/Gems/SupportGemCloudOfVipers": ["Cloud Of Vipers", "毒蛇之云"],
       "Metadata/Items/Gems/SupportGemColdPenetration": ["Elemental Penetration", "元素穿透"],
+      "Metadata/Items/Gems/SupportGemCombustion": ["Combustion", "燃烧"],
       "Metadata/Items/Gems/SupportGemCoursingCurrent": ["Shock Conduction I", "感电传导 I"],
       "Metadata/Items/Gems/SupportGemCrescendoThree": ["Ancestral Crescendo", "先祖强音"],
       "Metadata/Items/Gems/SupportGemDarkTorture": ["Dark Torture", "黑暗折磨"],
@@ -7470,47 +8095,73 @@
       "Metadata/Items/Gems/SupportGemDeceleration": ["Heavy Projectiles I", "沉重投射物 I"],
       "Metadata/Items/Gems/SupportGemDecelerationTwo": ["Heavy Projectiles II", "沉重投射物 II"],
       "Metadata/Items/Gems/SupportGemDefensiveStance": ["Defensive Stance", "防御姿态"],
+      "Metadata/Items/Gems/SupportGemDurabilityTwo": ["Durability II", "耐久度 II"],
       "Metadata/Items/Gems/SupportGemElementalPenetration": ["Elemental Penetration", "元素穿透"],
       "Metadata/Items/Gems/SupportGemEmpoweredSparks": ["Charged Sparks", "充能电球"],
       "Metadata/Items/Gems/SupportGemEmpoweredSparksTwo": ["Polar Sparks", "极地电球"],
+      "Metadata/Items/Gems/SupportGemErodingSands": ["Eroding Sands", "侵蚀之沙"],
+      "Metadata/Items/Gems/SupportGemEscalatingTotems": ["Escalating Totems", "增强图腾"],
       "Metadata/Items/Gems/SupportGemEternalFlameThree": ["Inferno", "炼狱火海"],
+      "Metadata/Items/Gems/SupportGemExcision": ["Excision", "剜除"],
       "Metadata/Items/Gems/SupportGemExploitWeakness": ["Exploit Weakness", "弱点击破"],
       "Metadata/Items/Gems/SupportGemExplosiveGrowthTwo": ["Malignant Growth", "恶性生长"],
       "Metadata/Items/Gems/SupportGemExplosiveRetreat": ["Explosive Retreat", "爆破撤退"],
       "Metadata/Items/Gems/SupportGemFanTheFlames": ["Fan The Flames I", "煽风点火 I"],
       "Metadata/Items/Gems/SupportGemFireAncestralBoost": ["Ancestral Inferno", "先祖炼狱"],
       "Metadata/Items/Gems/SupportGemFirePenetration": ["Elemental Penetration", "元素穿透"],
+      "Metadata/Items/Gems/SupportGemFontofAnger": ["Font of Anger", "愤怒之泉"],
       "Metadata/Items/Gems/SupportGemGalvanisingBlades": ["Galvanising Blades I", "电光之刃 I"],
       "Metadata/Items/Gems/SupportGemGalvanisingBladesTwo": ["Galvanising Blades II", "电光之刃 II"],
+      "Metadata/Items/Gems/SupportGemGloriousCarnage": ["Glorious Carnage", "光耀屠杀"],
+      "Metadata/Items/Gems/SupportGemGrowingStorms": ["Growing Storm", "膨胀风暴"],
+      "Metadata/Items/Gems/SupportGemHyrrisDraw": ["Hyrri's Draw", "西里之引"],
       "Metadata/Items/Gems/SupportGemImmolate": ["Immolate", "焚祭"],
       "Metadata/Items/Gems/SupportGemImpalingBlade": ["Impaling Blade I", "穿刺之刃 I"],
+      "Metadata/Items/Gems/SupportGemImpalingBladeTwo": ["Impaling Blade II", "穿刺之刃 II"],
       "Metadata/Items/Gems/SupportGemInevitableCritical": ["Inexorable Critical", "无情暴击"],
       "Metadata/Items/Gems/SupportGemInevitableCriticalTwo": ["Avowed Inexorable Critical", "誓约无情暴击"],
+      "Metadata/Items/Gems/SupportGemInfernalEmpowerment": ["Infernal Empowerment", "炼狱强化"],
       "Metadata/Items/Gems/SupportGemJaggedGround": ["Jagged Ground", "崎岖之地"],
       "Metadata/Items/Gems/SupportGemJaggedGroundTwo": ["Tectonic Ground", "断层地面"],
       "Metadata/Items/Gems/SupportGemLightningPenetration": ["Elemental Penetration", "元素穿透"],
       "Metadata/Items/Gems/SupportGemLunarBombardment": ["Lunar Bombardment", "月华轰击"],
       "Metadata/Items/Gems/SupportGemMarkOfSiphoning": ["Mark of Siphoning I", "虹吸印记 I"],
       "Metadata/Items/Gems/SupportGemMartialTempoThree": ["Frantic Rapid Attacks", "狂乱速攻"],
+      "Metadata/Items/Gems/SupportGemNgamahusFire": ["Ngamahu's Fire", "努葛玛呼之火"],
       "Metadata/Items/Gems/SupportGemNovaProjectiles": ["Nova Projectiles", "新星投射物"],
       "Metadata/Items/Gems/SupportGemNovaProjectilesTwo": ["Burst Nova", "爆裂新星"],
       "Metadata/Items/Gems/SupportGemOpenWound": ["Open Wound", "开放创口"],
+      "Metadata/Items/Gems/SupportGemOpenWoundTwo": ["Open Wound II", "开放创口 II"],
       "Metadata/Items/Gems/SupportGemOverchannel": ["Overchannel", "超载引导"],
       "Metadata/Items/Gems/SupportGemOvercharge": ["Overamplification", "过度增幅"],
       "Metadata/Items/Gems/SupportGemOverpowerThree": ["Relentless Stun", "无休晕眩"],
+      "Metadata/Items/Gems/SupportGemOverpoweringFury": ["Overpowering Fury", "无上狂怒"],
       "Metadata/Items/Gems/SupportGemPin": ["Pin", "定身"],
       "Metadata/Items/Gems/SupportGemPlannedFuse": ["Planned Fuse", "预设引信"],
       "Metadata/Items/Gems/SupportGemPracticalMagic": ["Practical Magic", "实用魔法"],
       "Metadata/Items/Gems/SupportGemPracticalMagicTwo": ["Practical Magic II", "实用魔法 II"],
+      "Metadata/Items/Gems/SupportGemPrimalArmamentThree": ["Elemental Confluence", "元素汇流"],
+      "Metadata/Items/Gems/SupportGemPuppetMasterTwo": ["Puppet Master II", "傀儡大师 II"],
+      "Metadata/Items/Gems/SupportGemReprieve": ["Reprieve", "援护"],
+      "Metadata/Items/Gems/SupportGemResilientShadesTwo": ["Resilient Shades II", "坚韧幽影 II"],
+      "Metadata/Items/Gems/SupportGemSandstorm": ["Sandstorm", "沙暴"],
       "Metadata/Items/Gems/SupportGemSearingFlameThree": ["Searing Flame III", "焚躯烈焰 III"],
+      "Metadata/Items/Gems/SupportGemSevirasMalice": ["Sevira's Malice", "塞维拉的恶意"],
       "Metadata/Items/Gems/SupportGemSharpenedBlades": ["Sharpened Blades", "锐化之刃"],
+      "Metadata/Items/Gems/SupportGemShatteringParry": ["Shattering Parry", "碎裂招架"],
+      "Metadata/Items/Gems/SupportGemSoleraisSpite": ["Solerai's Spite", "索瑞的怨怒"],
+      "Metadata/Items/Gems/SupportGemSpectralTwinshot": ["Spectral Twinshot", "幻灵双射"],
       "Metadata/Items/Gems/SupportGemSplinter": ["Armour Break", "护甲粉碎"],
       "Metadata/Items/Gems/SupportGemSplinterThree": ["Armour Break III", "护甲粉碎 III"],
       "Metadata/Items/Gems/SupportGemSplinterTwo": ["Armour Break II", "护甲粉碎 II"],
       "Metadata/Items/Gems/SupportGemThrillOfTheKill": ["Thrill of the Kill I", "杀戮快感 I"],
+      "Metadata/Items/Gems/SupportGemUnstableGround": ["Unstable Ground", "摇晃地面"],
+      "Metadata/Items/Gems/SupportGemVampirism": ["Vampirism", "吸血主义"],
+      "Metadata/Items/Gems/SupportGemVolatileShades": ["Volatile Shades", "无常幽影"],
       "Metadata/Items/Gems/SupportGemWindBlades": ["Wind Blades", "疾风刃"],
       "Metadata/Items/Gems/UniqueSkillGemRendingDash": ["Rending Dash", "撕裂冲刺"],
       "Metadata/Items/MaligarosPerfectionArm": ["Maligaro's Perfection", "马雷格罗的完美"],
+      "Metadata/Items/SoulCores/RuneOfTheAncients16": ["Rune of Liberation", "解放符文"],
       "Metadata/Items/SoulCores/RuneOfTheAncients27": ["Ancient Rune of Extraction", "提取之远古符文"],
       "Metadata/Items/SoulCores/RuneOfTheAncients28": ["Ancient Rune of Blades", "利刃之远古符文"],
       "Metadata/Items/SoulCores/RuneOfTheAncients29": ["Ancient Rune of Mechanism", "机关之远古符文"],
@@ -7526,6 +8177,7 @@
       "Metadata/Items/SoulCores/RuneOlrothsLegacyWintersBite": ["Legacy of Winter's Bite", "寒冬噬咬之遗产"],
       "Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger10Endgame": ["Spectral Kris", "灵体短剑"],
       "Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger12Endgame": ["Storm Dagger", "风暴匕首"],
+      "Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger13": ["Cinquedea", "五指短剑"],
       "Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger2Endgame": ["Hexed Blade", "巫蛊之刃"],
       "Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger3Endgame": ["Honed Dagger", "磨砺匕首"],
       "Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDagger5Endgame": ["Crescent Dagger", "新月匕首"],
@@ -7550,6 +8202,7 @@
       "Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword7": ["Slaughter Blade", "杀戮之刃"],
       "Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword7Endgame": ["Machete", "开山砍刀"],
       "Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSword9Endgame": ["Messer", "梅塞尔剑"],
+      "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre12": ["Chronal Sceptre", "时序权杖"],
       "Metadata/Items/Weapons/OneHandWeapons/Wands/FourWand9b": ["Searing Wand", "灼热法杖"],
       "Metadata/Items/Weapons/TwoHandWeapons/Bows/FourBow10Endgame": ["Chieftain Bow", "酋长之弓"],
       "Metadata/Items/Weapons/TwoHandWeapons/Bows/FourBow12Endgame": ["Warbow", "战弓"],

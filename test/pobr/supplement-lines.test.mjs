@@ -188,6 +188,10 @@ test('the file schema and the template form are validated', () => {
   assert.doesNotThrow(() => validateSupplements(typo([{ from: BASE[3], to: { ...BASE[3], src: '献祭 {0}%\n完全献祭' } }])));
   assert.throws(() => validateSupplements(typo([{ from: BASE[3], to: { ...BASE[3], src: '献祭 {0}%\n完全献祭了' } }])), /byte-identical/);
   assert.throws(() => validateSupplements(typo([{ from: BASE[0], to: { ...BASE[0], src: '羁绊： 生命提高 10%' } }])), /byte-identical/);
+  // A non-template shadow fix keeps src byte-identical and only redirects a non-template en to a target template.
+  const shadow = rows => doc([], [correction('s', rows, { basis: 'non-template-shadow-fix' })]);
+  assert.doesNotThrow(() => validateSupplements(shadow([{ from: { src: '免疫诅咒', en: 'Curse Immune' }, to: { src: '免疫诅咒', en: 'Immune to Curses' } }])));
+  assert.throws(() => validateSupplements(shadow([{ from: { src: '免疫诅咒', en: 'Curse Immune' }, to: { src: '对诅咒免疫', en: 'Immune to Curses' } }])), /keeps src byte-identical/);
   assert.throws(() => validateSupplements({ ...doc(), extra: [] }), /fields must be/);
   assert.equal(templateProblem('{0:+d} to Strength', '{0:+d} 力量'), null);
   assert.equal(templateProblem('{0:+d} to Strength', '{0} 力量'), 'placeholder-mismatch');
@@ -318,4 +322,123 @@ test('the committed corrections leave the official China-client Shaman row as it
   const result = supplementLines(base, doc, new Map(), { ...TARGET, game_patch: '0.5.5.5' }, GAME);
   assert.deepEqual(result.lines.filter(row => row.en === official.en), [official]);
   assert.equal(doc.corrections.some(correction => correction.rows.some(row => row.from.en === official.en)), false);
+});
+
+test('non-template-shadow-fix removes non-template shadowing rows over official layers without touching active templates', () => {
+  const spellEn = '{0}% more Spell Damage';
+  const frozenEn = 'Cannot be Frozen';
+  const attackEn = '{0}% less Attack Damage';
+  const activeEn = '{0}% increased maximum Life';
+  const base = [
+    { src: '法术伤害总增 {0}%', en: 'Grants {0}% more Spell Damage' },
+    { src: '无法被冻结', en: 'Cannot Freeze' },
+    { src: '无法造成冻结', en: 'Cannot Freeze' },
+    { src: '无法被冰冻', en: 'Cannot be Frozen' },
+    { src: '攻击伤害总降 {0}%', en: 'Deals {0}% less Attack damage' },
+    { src: '攻击伤害总降 {0}%', en: attackEn },
+    { src: '生命上限提高 {0}%', en: activeEn },
+  ];
+  const templates = new Map([
+    [spellEn, ['wand_mod_all_spell_damage_+%_final']],
+    [frozenEn, ['base_cannot_be_frozen']],
+    [attackEn, ['unique_quill_rain_damage_+%_final']],
+    [activeEn, ['life']],
+  ]);
+  const official = new Set([
+    'Grants {0}% more Spell Damage',
+    'Cannot Freeze',
+    frozenEn,
+    'Deals {0}% less Attack damage',
+    attackEn,
+    activeEn,
+  ]);
+  const shadow = correction('shadow-fix', [
+    // Non-template shadowing an absent live template: replaced with origin: agent; entry is covered-by-correction.
+    { from: { src: '法术伤害总增 {0}%', en: 'Grants {0}% more Spell Damage' }, to: { src: '法术伤害总增 {0}%', en: spellEn } },
+    // Non-template typo shadowing a live template that already has another official wording: adds alias with origin, keeps official rows.
+    { from: { src: '无法被冻结', en: 'Cannot Freeze' }, to: { src: '无法被冻结', en: frozenEn } },
+    // Non-template shadowing an already-present official live pair: prunes only the shadow without marking the official row.
+    { from: { src: '攻击伤害总降 {0}%', en: 'Deals {0}% less Attack damage' }, to: { src: '攻击伤害总降 {0}%', en: attackEn } },
+    // Active template as `from.en` must never be touched.
+    { from: { src: '生命上限提高 {0}%', en: activeEn }, to: { src: '生命上限提高 {0}%', en: spellEn } },
+    // Retired `to.en` not in target templates must never apply.
+    { from: { src: '无法造成冻结', en: 'Cannot Freeze' }, to: { src: '无法造成冻结', en: 'Retired Target' } },
+  ], { basis: 'non-template-shadow-fix' });
+  const spellEntry = entry(spellEn, ['wand_mod_all_spell_damage_+%_final'], '法术伤害总增 {0}%');
+  const result = supplementLines(base, doc([spellEntry], [shadow]), templates, TARGET, GAME, official);
+  assert.deepEqual(result.corrections.map(row => row.decision), [
+    'applied', 'applied', 'applied', 'superseded-by-official', 'retired',
+  ]);
+  assert.deepEqual(result.entries.map(row => [row.lifecycle, row.supplement_differs]), [['covered-by-correction', false]]);
+  assert.deepEqual(result.lines.filter(row => row.src === '法术伤害总增 {0}%'), [
+    { src: '法术伤害总增 {0}%', en: spellEn, origin: 'agent' },
+  ]);
+  assert.deepEqual(result.lines.filter(row => row.src === '无法被冻结'), [
+    { src: '无法被冻结', en: frozenEn, origin: 'agent' },
+  ]);
+  assert.deepEqual(result.lines.filter(row => row.en === frozenEn), [
+    { src: '无法被冰冻', en: frozenEn },
+    { src: '无法被冻结', en: frozenEn, origin: 'agent' },
+  ]);
+  assert.deepEqual(result.lines.filter(row => row.src === '无法造成冻结'), [
+    { src: '无法造成冻结', en: 'Cannot Freeze' },
+  ]);
+  // Official live row stays unmarked (no origin) after pruning its shadow.
+  assert.deepEqual(result.lines.filter(row => row.src === '攻击伤害总降 {0}%'), [
+    { src: '攻击伤害总降 {0}%', en: attackEn },
+  ]);
+  assert.deepEqual(result.counts.with_origin, { agent: 2 });
+  // Re-applying once the official layer supplies `toKey` leaves the official row untouched as already-in-base.
+  const nextOfficialBase = result.lines.map(({ origin, ...row }) => row);
+  const rerun = supplementLines(nextOfficialBase, doc([], [shadow]), templates, TARGET, GAME, new Set([...official, spellEn]));
+  assert.deepEqual(rerun.corrections.slice(0, 3).map(row => row.decision), [
+    'already-in-base', 'already-in-base', 'already-in-base',
+  ]);
+  // Without an official set, an active-template `from.en` yields as superseded; missing pairs without `toKey`
+  // resolve to superseded when `from.en` still has another row, or retired when `from.en` is gone.
+  const noOfficial = supplementLines(
+    [{ src: '其他译文', en: 'Cannot Freeze' }, { src: '生命上限提高 {0}%', en: activeEn }],
+    doc([], [shadow]),
+    templates,
+    TARGET,
+    GAME,
+  );
+  assert.deepEqual(noOfficial.corrections.map(row => row.decision), [
+    'retired', 'superseded', 'retired', 'superseded', 'retired',
+  ]);
+});
+
+test('the committed non-template-shadow-fix clears shadowed stat lines in the historical base', () => {
+  const base = JSON.parse(historicalBlob('inputs/locale-0.5.5.5-3/i18n/zh-CN/stat_lines.json'));
+  const supplements = JSON.parse(fs.readFileSync(new URL('../../curation/display-supplements.json', import.meta.url)));
+  const shadow = supplements.corrections.find(row => row.correction_id === 'non-template-shadow-fix-1-0');
+  assert.ok(shadow && shadow.rows.length > 0);
+  const templates = new Map(shadow.rows.map(row => [row.to.en, ['stat']]));
+  const official = new Set([
+    'Grants {0}% more Spell Damage',
+    'Grants {0}% less Spell Damage',
+    'Cannot Freeze',
+    'Cannot be Frozen',
+    'Curse Immune',
+    'Deals {0}% less Attack damage',
+    '{0}% less Attack Damage',
+    'Bleeding Cannot be inflicted on you',
+    'You are Immune to Bleeding',
+  ]);
+  const result = supplementLines(base, supplements, templates, { ...TARGET, game_patch: '1.0.0.5.2' }, GAME, official);
+  const shadowDecisions = result.corrections.filter(row => row.correction_id === 'non-template-shadow-fix-1-0');
+  assert.equal(shadowDecisions.length, shadow.rows.length);
+  assert.ok(shadowDecisions.every(row => row.decision === 'applied'));
+  for (const [src, expected] of [
+    ['法术伤害总增 {0}%', [{ src: '法术伤害总增 {0}%', en: '{0}% more Spell Damage', origin: 'agent' }]],
+    ['法术伤害总降 {0}%', [{ src: '法术伤害总降 {0}%', en: '{0}% less Spell Damage', origin: 'agent' }]],
+    ['无法被冻结', [{ src: '无法被冻结', en: 'Cannot be Frozen', origin: 'agent' }]],
+    ['无法造成冻结', [{ src: '无法造成冻结', en: 'Cannot Freeze' }]],
+    ['免疫诅咒', [{ src: '免疫诅咒', en: 'Immune to Curses', origin: 'agent' }]],
+    ['攻击伤害总降 {0}%', [{ src: '攻击伤害总降 {0}%', en: '{0}% less Attack Damage' }]],
+    ['免疫流血', [{ src: '免疫流血', en: 'You are Immune to Bleeding' }]],
+    ['击中带有弱点暴露的敌人时，吞噬一个灵魂', [{ src: '击中带有弱点暴露的敌人时，吞噬一个灵魂', en: 'Eat a Soul when you Hit an enemy with an Open Weakness', origin: 'agent' }]],
+  ]) {
+    assert.deepEqual(result.lines.filter(row => row.src === src), expected, src);
+  }
 });
