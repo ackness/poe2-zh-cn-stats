@@ -336,8 +336,11 @@ mise run pobr:supplement-lines -- --request /absolute/request.json --out .cache/
    而底里已有 `to.en` 的行时，也记 `superseded`：底优先，同一英文永远不出现第二行。当前官方层（第 0 步，不含
    历史底）提供 `from.en` 或 `to.en`、且底里还没有 `to` 这一对时，记 `superseded-by-official`：官方文本决定该英文，
    我们的修正留在 curation 里，不出货（例：`bonded-modifiers-and-idols-official-terms` 想把 纽带/魔偶 改成
-   羁绊/雕像，国服原文就是 从符文和魔偶上获得纽带词缀效果）。唯一例外是 basis `official-typo-format-fix`：
-   它只把官方文本里多余的 `\` 改成换行、措辞逐字节不变，国服原文本身也有这个 `\`，所以仍然应用。CSD 里没有的
+   羁绊/雕像，国服原文就是 从符文和魔偶上获得纽带词缀效果）。两类例外仍然应用：一是 `official-typo-format-fix`，
+   它只把官方文本里多余的 `\` 改成换行、措辞逐字节不变，国服原文本身也有这个 `\`；二是 `non-template-shadow-fix`，
+   它保持中文 `src` 逐字节不变，仅将目标 `stat_descriptions.json` 中不存在的旧/非模板英文 `from.en`（例如怪物或技能
+   CSD 遮蔽当前装备词条模板的行）移除并按需定向到目标英文模板 `to.en`（若已有 `to` 这一对则仅移除遮蔽行，不改动
+   已有行；若 `from.en` 属于目标模板则让位，`to.en` 离开目标模板则 `retired`）。CSD 里没有的
    英文（例如 `Bonded: …` 前缀行，是 ClientStrings 的 羁绊 加 CSD 余下部分的组合）不受影响。当前官方层提供该英文、
    且底里已经有 `to` 这一对时（例如 `revised-partial` 的官方行同时含 `from` 和 `to`），记 `already-in-base`：
    什么都不改，官方行永远不会被我们的行替换。

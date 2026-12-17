@@ -21,7 +21,10 @@ export const BASES = ['official-same-id-branch', 'official-same-text', 'official
 // A correction repairs existing text. `official-typo-format-fix` repairs only the layout of official
 // text (a stray backslash where the official text means a line break): its rows must be byte-identical
 // once each backslash is read as a line break, so the official wording itself never changes.
-export const CORRECTION_BASES = ['official-terms', 'official-same-text', 'official-typo-format-fix'];
+// `non-template-shadow-fix` keeps the Chinese `src` byte-identical and only redirects a non-template
+// `from.en` (e.g. a legacy skill/monster CSD row absent from target stat_descriptions) to a current
+// target English template `to.en` so the stale row cannot shadow the live template.
+export const CORRECTION_BASES = ['official-terms', 'official-same-text', 'official-typo-format-fix', 'non-template-shadow-fix'];
 export const NAME_SCOPE = 'MonsterVarieties.Name';
 
 const SLUG = /^[a-z0-9][a-z0-9-]*$/u;
@@ -142,6 +145,10 @@ function validateCorrection(correction, label) {
     if (correction.basis === 'official-typo-format-fix') {
       require(['src', 'en'].every(side => row.from[side].replaceAll('\\', '\n') === row.to[side]),
         `${where}: official-typo-format-fix only turns a backslash into a line break; the wording stays byte-identical`);
+    }
+    if (correction.basis === 'non-template-shadow-fix') {
+      require(row.from.src === row.to.src,
+        `${where}: non-template-shadow-fix keeps src byte-identical and only redirects a non-template en to a target template`);
     }
     if (correction.status === 'reviewed') {
       const problem = templateProblem(row.to.en, row.to.src);

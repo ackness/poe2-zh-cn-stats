@@ -3,7 +3,7 @@
 // 0. official (optional, zh-CN): China-client stat description text from pinned RePoE input packages,
 //    newest first, applied over the base per English (src/pobr/official-lines.mjs); the result is the
 //    base of steps 1 and 2, and a correction whose English that layer supplies is not applied
-//    (superseded-by-official), except a format-only repair of official text;
+//    (superseded-by-official), except format-only and non-template-shadow repairs;
 // 1. corrections: each reviewed row {from, to} replaces the exact base pair `from` with `to`;
 // 2. entries: each reviewed stat-line entry whose English is a current template of the pinned game
 //    package (same stat ids) and that the base has no row for is appended as {src, en, origin}.
@@ -23,9 +23,12 @@ import { HEX64, parseRequiredArgs, pinOf, readPinned as readPinnedFile, sha256 a
 export const REQUEST_SCHEMA = 'pobr-supplement-lines-request/v1';
 export const RECEIPT_SCHEMA = 'pobr-supplement-lines-receipt/v1';
 const IMPLEMENTATION = ['supplement-lines.mjs', 'display-supplements.mjs', 'official-lines.mjs', 'pinned.mjs'];
-// The one correction basis that still applies over official text: it changes only the layout of that
-// text (a stray backslash where a line break belongs), never its wording.
+// The two correction bases that still apply over official text:
+// - `official-typo-format-fix` changes only layout (a stray backslash -> line break), never wording;
+// - `non-template-shadow-fix` keeps `src` byte-identical and removes/redirects a non-template
+//   `from.en` (absent from target `templates`) to a live target template `to.en`.
 const FORMAT_REPAIR = 'official-typo-format-fix';
+const SHADOW_REPAIR = 'non-template-shadow-fix';
 const REPO_ROOT = path.resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const require = (ok, message) => { if (!ok) throw new Error(message); };
 const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
@@ -75,7 +78,17 @@ export function supplementLines(base, supplements, templates, target, game, offi
       const fromKey = pairKey(from), toKey = pairKey(to);
       let decision;
       if (!applies) decision = correction.locale === target.locale ? correction.status : 'other-locale';
-      else if (official && (official.has(from.en) || official.has(to.en)) && !rows.has(toKey)
+      else if (correction.basis === SHADOW_REPAIR) {
+        if (!templates.has(to.en)) decision = 'retired';
+        else if (templates.has(from.en)) decision = official?.has(from.en) ? 'superseded-by-official' : 'superseded';
+        else if (rows.has(fromKey)) {
+          deleteRow(fromKey, from.en);
+          // When the target pair is already present, only prune the shadowing non-template row.
+          if (!rows.has(toKey)) addRow(toKey, { src: to.src, en: to.en, origin: correction.origin });
+          decision = 'applied';
+        } else if (rows.has(toKey)) decision = 'already-in-base';
+        else decision = rowsByEn.has(from.en) ? 'superseded' : 'retired';
+      } else if (official && (official.has(from.en) || official.has(to.en)) && !rows.has(toKey)
         && correction.basis !== FORMAT_REPAIR) {
         // The current official text decides this English; our edit of it is kept in curation, never shipped.
         decision = 'superseded-by-official';

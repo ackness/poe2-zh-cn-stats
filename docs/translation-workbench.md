@@ -224,7 +224,7 @@ confidence: 可选，high | medium | low（译者自评，仅供参考）
 
 `corrections` 的每组：`correction_id`（小写 slug）、`locale`、`member: "stat_lines.json"`、
 `rows: [{from: {src, en}, to: {src, en}}]`（`from` 必须与底中某行完全相同）、`origin`、`basis`
-（`official-terms`、`official-same-text`，或只把官方文本里的字面反斜杠改为换行的 `official-typo-format-fix`：把每个 `\` 读作换行后 `from` 与 `to` 必须逐字节相同，措辞不变）、`author`、`note`、`evidence`（依据列表）、
+（`official-terms`、`official-same-text`、只把官方文本里的字面反斜杠改为换行的 `official-typo-format-fix`：把每个 `\` 读作换行后 `from` 与 `to` 必须逐字节相同，措辞不变；或保持中文 `src` 逐字节不变、仅清除/改写非目标模板遮蔽行的 `non-template-shadow-fix`）、`author`、`note`、`evidence`（依据列表）、
 `status`、`review`。被修正的行在输出里带 `origin`，因为它已不是原来的字节。
 
 形式检查（`reviewed` 的 stat-line 译文与修正后的行）：占位符记号与英文完全相同（`{0}`、`{0:+d}` 同样拼写）、
