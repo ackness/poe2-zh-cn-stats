@@ -1,59 +1,73 @@
-# 简中词典生成（`locale-producer`）
+# Simplified Chinese Dictionary Generation (`locale-producer`)
 
-`src/pobr/locale-producer.mjs` 把一份固定的社区词典和本仓库的模板包投影成 PoBR 的简中词典文件
-（`i18n/zh-CN/` 下的 `base_items`、`classes`、`mods`、`passive_names`、`rare_words`、`skills`、
-`stat_lines`、`words` 和 `_meta.json`）。它只做离线投影：不联网、不修改交易快照或任何已发布目录，
-也不决定来源是否被接受。依赖只有 `src/pobr/legacy-translation-merge.mjs`、`src/strict-json.mjs` 和
-Node 内置模块。
+`src/pobr/locale-producer.mjs` projects a pinned community dictionary and this repository's template
+bundle into PoBR's Simplified Chinese dictionary files (`base_items`, `classes`, `mods`,
+`passive_names`, `rare_words`, `skills`, `stat_lines`, `words`, and `_meta.json` under `i18n/zh-CN/`).
+It is an offline projection only: it makes no network calls, modifies no trade snapshot or published
+directory, and does not certify source acceptance. Dependencies are limited to
+`src/pobr/legacy-translation-merge.mjs`, `src/strict-json.mjs`, and Node built-in modules.
 
-## 示例（0.5.5.5）：固定生成
+## Example (0.5.5.5): pinned generation
 
-以下是 0.5.5.5 的具体做法，其他补丁的清单与计数不同。
+The following shows how `0.5.5.5` was built; manifests and counts differ for other patches.
 
-`release/regenerate/0.5.5.5.json` 的 `zh-cn-dictionary` 任务固定了 0.5.5.5 用的生成清单
-（`9aba3687` 的 `handoff/locale-generation-shaman-mantle-20261103/input-manifest.json`），历史重放用它重新
-生成这 9 个文件并与 `inputs/locale-0.5.5.5/` 逐字节比较。要在本地看到具体输入：
+The `zh-cn-dictionary` job in `release/regenerate/0.5.5.5.json` pins the generation manifest used for
+`0.5.5.5` (`handoff/locale-generation-shaman-mantle-20261103/input-manifest.json` at `9aba3687`).
+Historical replay regenerates those 9 files and compares them byte-for-byte against
+`inputs/locale-0.5.5.5/`. To inspect the exact inputs locally:
 
 ```sh
 mise run release:historical-replay
 ```
 
-命令会打印历史检出位置。其中 `.cache/regenerate/` 保存各配方的再生回执和 ZIP。
+The command prints the historical checkout path; `.cache/regenerate/` stores each recipe's regeneration
+receipt and ZIP.
 
-## 直接运行
+## Direct invocation
 
 ```sh
 mise exec -- node src/pobr/locale-producer.mjs \
-  --manifest <input-manifest.json> --manifest-sha256 <清单的 SHA-256> \
-  --input-dir <输入目录> --out <新的输出目录>
+  --manifest <input-manifest.json> --manifest-sha256 <manifest-sha256> \
+  --input-dir <input-dir> --out <new-output-dir>
 ```
 
-四个参数都必填；输出目录不能已存在，父目录必须存在。
+All four flags are required; the output directory must not exist yet and its parent directory must exist.
 
-清单 `poe2-locale-generation-input/v1` 写 `profile`、`target`、`identity`（社区词典与模板包的仓库和提交）、
-`inputs`，可选 `expected_files`。`inputs` 的键是**输入目录下**的路径，不是相对清单的路径；每项带 `bytes`、
-`sha256` 和 `source`：
+The `poe2-locale-generation-input/v1` manifest records `profile`, `target`, `identity` (repository and
+commit of the community dictionary and template bundle), `inputs`, and optional `expected_files`. Keys
+under `inputs` are paths **relative to `--input-dir`**, not relative to the manifest. Each entry has
+`bytes`, `sha256`, and `source`:
 
-- `source.url`：从该 URL 下载（URL 里含完整提交，不查 HEAD）；
-- `source.repository` + `source.path`，`source.revision` 为 `producer-commit`：取自另行固定的生产提交。
+- `source.url`: fetched from that URL (containing a full commit SHA, never a floating `HEAD`);
+- `source.repository` + `source.path` with `source.revision: "producer-commit"`: read from a separately
+  pinned producer commit.
 
-调用方自行把每个输入放到输入目录并核对字节数和 SHA-256。生产者再核对清单、完整输入清单、每个输入的 pin、
-来源身份、投影和分层，以及 `expected_files`（有的话），全部通过才写输出；写入失败会删掉新建的输出目录。
+The caller places each input in `--input-dir` and verifies byte length and SHA-256. The producer then
+re-verifies the manifest, complete input list, every input pin, source identity, projection/layering,
+and `expected_files` (when present) before writing outputs; on failure, any newly created output
+directory is removed.
 
-两种 `profile`：
+Two `profile` modes are supported:
 
-- `legacy`：只需 `dictionary/<file>`（十个词典文件）和 `templates.json`，按传入的词典和模板身份写新的
-  `_meta.json`。这是对另一份固定来源可复用的生成方式，不代表结果已被任何补丁接受。
-- `retained-selected`：另需四个固定证据输入。它用另行固定的旧元数据核对生成的计数和身份，核对 140 条原生
-  配对增量的输入与中间 pin，再叠加选中的字面译文层并核对最终 pin。原元数据和原有的三个选取块原样保留，
-  不重标为当前生成。示例（0.5.5.5）：0.5.5.5 的清单用这个 profile：27896 条历史配对、140 条原生配对和 6 条选中字面译文
-  （两条原有的，加四条来自 `curation/curated.json` 的 Shaman Mantle 别名），共 28042 条。
+- `legacy`: requires only `dictionary/<file>` (the ten dictionary files) and `templates.json`, writing
+  a new `_meta.json` from the supplied dictionary and template identities. It is reusable for another
+  pinned source, without claiming patch acceptance.
+- `retained-selected`: requires four additional pinned evidence inputs. It verifies generated counts and
+  identities against separately pinned legacy metadata, verifies input and intermediate pins for the 140
+  native-paired additions, then layers selected literal translations and checks final pins. Original
+  metadata and the three original selection blocks are preserved verbatim rather than re-labeled as
+  freshly generated. Example (`0.5.5.5`): 27,896 historical pairs + 140 native pairs + 6 selected
+  literal translations (two existing plus four Shaman Mantle aliases from `curation/curated.json`),
+  totaling 28,042 entries.
 
-输出的 9 个 `i18n/zh-CN/*.json` 和 `generated/translation-audit.json` 的 pin 写在 `receipt.json` 的 `files`；
-回执还记录 schema、`target`、`profile`、清单摘要、输入 pin、来源身份和各层条数，不含主机路径和时间。
+Pins for the 9 output `i18n/zh-CN/*.json` files and `generated/translation-audit.json` are written to
+`files` in `receipt.json`; the receipt also records schema, `target`, `profile`, manifest digest, input
+pins, source identity, and per-layer counts, with no host paths or timestamps.
 
-`projectLegacy`、`layerSelectedPairs`、`produceLocale` 也作为函数导出。按实际 CSD 分支选取新的原生译文
-是另一个入口（`pobr:stat-lines`，见 [PoBR 语言文件生产者](pobr-locale-producers.md#词条译文stat_linesjson)）；
-把旧的选取收据喂回这个固定 profile 只是组合，不是重新选取。繁中文件和 `display_texts.json` 不由这里生成。
+`projectLegacy`, `layerSelectedPairs`, and `produceLocale` are also exported as functions. Selecting new
+native translations from actual CSD branches uses a separate entry point (`pobr:stat-lines`; see
+[PoBR locale producers](pobr-locale-producers.md#stat-line-translations-stat_linesjson)); feeding an
+older selection receipt into this pinned profile only composes it and does not re-select. Traditional
+Chinese files and `display_texts.json` are not generated here.
 
-现行语言包入口与基础文件引用见 [RELEASING.md](../RELEASING.md#新补丁)。
+For current locale publication and base file references, see [RELEASING.md](../RELEASING.md#new-game-patch).

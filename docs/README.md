@@ -1,36 +1,39 @@
-# 文档导航
+# Documentation Index
 
-按你要做的事选择入口。命令以 `mise.toml` 为准，格式与行为以代码和回归测试为准。仓库目录、可编辑与冻结的
-边界、校验方式和 PR 约定见 [AGENTS.md](../AGENTS.md)。
+Choose an entry point by task. `mise.toml` is authoritative for commands; code and regression tests are
+authoritative for formats and behavior. Layout, editable vs. frozen boundaries, validation, and PR
+conventions live in [AGENTS.md](../AGENTS.md).
 
-## 语言包（PoBR 的 `locale/<patch>-<n>` Release）
+## Locale packages (PoBR `locale/<patch>-<n>` Releases)
 
-| 想做什么 | 入口 |
+| Goal | Guide |
 | --- | --- |
-| 发布新补丁的语言包，或用新 Release 替换现有语言包 | [RELEASING.md](../RELEASING.md) |
-| 查历史配置、再生配方和回执的字段 | [语言包配置参考](release-config.md) |
-| 生成 PoBR 的显示文本、繁中名称、词条译文及补译 | [PoBR 语言文件生产者](pobr-locale-producers.md) |
-| 补交易目录以外的词条与怪物名、修正已发布词条行 | [显示补译与来源标记](translation-workbench.md#显示补译与来源标记) |
-| 生成或重放简中词典文件 | [简中词典生成](locale-generation.md) |
-| 查语言来源的接受记录 | [语言来源台账](../sources/README.md) |
+| Publish a new patch locale package, rehearse locally, or replace published files | [RELEASING.md](../RELEASING.md) |
+| Inspect legacy v1/v2 release configs, regeneration recipes, and receipt fields | [Historical release config reference](release-config.md) |
+| Produce PoBR display texts, `zh-TW` name sidecars, stat lines, and supplements | [PoBR locale producers](pobr-locale-producers.md) |
+| Add non-trade stat-line/monster supplements or correct shipped stat lines | [Display supplements and origin markers](translation-workbench.md#display-supplements-and-origin-markers) |
+| Generate or replay the Simplified Chinese base dictionary | [Simplified Chinese dictionary generation](locale-generation.md) |
+| Inspect accepted language source records | [Language source ledger](../sources/README.md) |
 
-## 本地交易词典
+## Local trade dictionary
 
-| 想做什么 | 入口 |
+| Goal | Guide |
 | --- | --- |
-| 采集交易目录、补一条译文、修正模板 | [交易词典维护](trade-dictionary.md) |
-| 在自己的工具里读取交易词条翻译 | [其他仓库如何接入](trade-dictionary.md#其他仓库如何接入) |
+| Refresh trade catalogs, fill missing translations, or refine templates | [Trade dictionary guide](trade-dictionary.md) |
+| Consume trade modifier translations from another repository | [Consuming from other repositories](trade-dictionary.md#consuming-from-other-repositories) |
 
-## 原生客户端文本
+## Native client text
 
-| 想做什么 | 入口 |
+| Goal | Guide |
 | --- | --- |
-| 配对原生名称、技能说明等显示字段 | [原生显示目录](native-catalog.md) |
-| 配对原生 stat 描述 | [原生描述接入口](native-localization.md) |
-| 审核原生文本补译、区服差异 | [原生补译工作台](translation-workbench.md) |
+| Pair native names, skill descriptions, and display fields | [Native display catalog](native-catalog.md) |
+| Pair native stat descriptions (CSD) | [Native client descriptions intake](native-localization.md) |
+| Review native-text supplements and realm differences | [Native translation workbench](translation-workbench.md) |
 
-## 跨仓库
+## Cross-repository
 
-三个仓库（RePoE、PoBR、本仓库）的分工、Release 格式和 PoBR 的采用方式只在
-[PoBR 数据架构](https://github.com/ackness/pobr/blob/master/docs/data-architecture.md)里维护；当前缺口见
-[PoBR 数据现状](https://github.com/ackness/pobr/blob/master/docs/data-status.md)。
+The three-repository split (`ackness/repoe`, `ackness/poe2-zh-cn-stats`, `ackness/pobr`), Release
+formats, local three-repo testing, and PoBR adoption live once in PoBR's
+[cross-repo contributor guide](https://github.com/ackness/pobr/blob/master/docs/cross-repo-guide.md)
+and [data architecture](https://github.com/ackness/pobr/blob/master/docs/data-architecture.md); open
+gaps live in [PoBR data status](https://github.com/ackness/pobr/blob/master/docs/data-status.md).

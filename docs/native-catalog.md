@@ -1,59 +1,65 @@
-# 原生显示目录
+# Native Display Catalog
 
-`src/native-catalog.mjs` 在现有 RePoE 物理表读取器上导出
-`poe2-native-catalog/v1`。输入为 `poe2-native-catalog-request/v1`，
-其 `language`、`localized`、`english` 与下文[原生名称](#原生名称native-names)的请求相同。
-可选 `tables` 明确限定本次已获取的表；省略时必须提供全部九表。
-`english[].tables` 必须恰好拥有所选范围，各表一个 owner。
-这允许真实简中来源先提供 Words / Ascendancy 的小范围候选，不能把其余表算作已覆盖。
+`src/native-catalog.mjs` exports `poe2-native-catalog/v1` on top of RePoE's physical table readers. Its
+input is `poe2-native-catalog-request/v1`, sharing `language`, `localized`, and `english` with
+[native names](#native-names-native-names) below. Optional `tables` restricts the run to the tables
+acquired so far; when omitted, all nine tables are required. `english[].tables` must own the selected
+scope with exactly one owner per table, allowing real Simplified Chinese sources to start with a narrow
+Words/Ascendancy subset without claiming coverage of the remaining tables.
 
 ```sh
 mise exec -- node src/native-catalog.mjs --config /absolute/catalog-request.json --out .cache/catalog/fresh
 mise exec -- node --test test/native/
 ```
 
-`src/` 下的原生目录库模块均受离线单测与校验保护，可按需修改并记录实现摘要（见 [AGENTS.md](../AGENTS.md#layout)）。
+All native catalog modules under `src/` are covered by offline unit tests and verification checks; update
+them as needed and record implementation digests (see [AGENTS.md](../AGENTS.md#layout)).
 
-导出仅写本 checkout 下全新的 `.cache` 目录。`manifest.json` 固定
-`catalog.json` 和 `request.json` 的字节数及 SHA-256；固定 consumer commit 和
-manifest 外部摘要后再读目录，不以自行重算摘要代替来源批准。
+Exports write only to a fresh `.cache` directory inside this checkout. `manifest.json` pins the byte
+length and SHA-256 of `catalog.json` and `request.json`; pin the consumer commit and external manifest
+digest before reading a catalog rather than treating a locally recomputed hash as source approval.
 
-18 个显式显示列是：
+The 18 explicit display columns are:
 
-| 表 | 列 |
+| Table | Columns |
 | --- | --- |
-| BaseItemTypes | Name、Inflection |
-| ActiveSkills | DisplayedName、Description、ShortDescription、WebsiteDescription |
+| BaseItemTypes | Name, Inflection |
+| ActiveSkills | DisplayedName, Description, ShortDescription, WebsiteDescription |
 | Mods | Name |
-| Words | Text2、Inflection |
-| Characters | Name、Description、TraitDescription |
-| Ascendancy | Name、FlavourText |
-| PassiveSkills | Name、FlavourText |
+| Words | Text2, Inflection |
+| Characters | Name, Description, TraitDescription |
+| Ascendancy | Name, FlavourText |
+| PassiveSkills | Name, FlavourText |
 | ItemClasses | Name |
 | AlternateQualityTypes | Description |
 
-脚本不把资源路径、AI 脚本、稳定 ID 或任意字符串列当成译文。
-实际 schema 中某些已翻译列仍标记 `localized: false`；导出保留该原声明，
-语言依据是已固定 manifest 的显式语言和实际 raw resource 路径。
-每表 `bindings.english/localized` 保留独立的来源 manifest、raw resource、
-原件摘要及列的完整 `source_column`、`physical_fields`、schema 元数据。
-两侧须同游戏、补丁、服别和 schema；不同客户端身份需要先有明确对应证据。
+Asset paths, AI scripts, stable IDs, and arbitrary string columns are never treated as translations.
+Some translated columns in the schema still declare `localized: false`; the export preserves that
+original declaration and determines language from the pinned manifest's explicit language and actual raw
+resource path. Per-table `bindings.english/localized` preserve independent source manifests, raw
+resources, original digests, and full `source_column`, `physical_fields`, and schema metadata. Both
+sides must share the same game, patch, realm, and schema; differing client identities require explicit
+correspondence evidence first.
 
-`records` 对每个所选表的源身份和显示字段保留一条完整记录，包括空值、缺行和冲突。
-主键为 `[table, key_field, id, field]`；物理行只作固定包内证据。
-Words 使用该补丁内唯一 HASH32，并验证两侧 Text、Wordlist 一致，不能跨补丁假定 hash 永久不变。
-`context` 保留 Words 的 Text/Wordlist、词缀 Domain/GenerationType、职业 IntegerId/BaseClass、
-升华 ClassNo/Character、天赋 PassiveSkillGraphId 等原始消歧值；外键行号仍需由 PoBR 按其事实包解析。
-这些显示元数据不成为计算规则、可用性或属性数值。
+`records` retains one complete record per source identity and display field across selected tables,
+including nulls, missing rows, and conflicts. The primary key is `[table, key_field, id, field]`;
+physical rows serve only as intra-package evidence. `Words` uses its per-patch unique `HASH32` while
+verifying matching `Text` and `Wordlist` on both sides, without assuming hash permanence across patches.
+`context` preserves raw disambiguation fields (`Words` `Text`/`Wordlist`, mod `Domain`/`GenerationType`,
+character `IntegerId`/`BaseClass`, ascendancy `ClassNo`/`Character`, passive `PassiveSkillGraphId`);
+foreign-key row indices remain for PoBR to resolve against its facts package. Display metadata never
+becomes calculation rules, usability, or stat values.
 
-`templates` 保留编号、原始 format、符号、出现次数、UTF-16 字符范围、方括号原文及其键、
-字面数字和 `#` 槽。允许参数重排；格式、重复次数、符号、引用键或字面数字不一致时保留两侧原文，
-标记 unresolved，查询回退英文。未知格式串只作为词法元数据保存，由共享 renderer 决定是否支持，
-不会被自动换成 `{0:d}`。方括号内容是词法证据，脚本不执行游戏链接或开发注记。
-实际 inflection 为空、仅一侧有值或未翻译时照实保留，不能推断语法形式。
+`templates` retains parameter indices, raw formats, signs, occurrence counts, UTF-16 spans, raw bracket
+markup and keys, literal numbers, and `#` slots. Parameter reordering is allowed; mismatches in format,
+repeat count, sign, referenced key, or literal numbers keep both sides' raw text, mark the record
+`unresolved`, and fall back to English on lookup. Unknown format strings are stored as lexical metadata
+for shared renderers rather than silently rewritten to `{0:d}`. Bracket contents stay lexical evidence;
+scripts do not execute game links or dev notes. Empty, one-sided, or untranslated inflections are stored
+verbatim without inferring grammatical forms.
 
-`createCatalogLookup(catalog, {game_patch, realm, locale})` 校验范围、重复身份、完整物理行覆盖、
-译文状态及模板元数据后返回查询函数：
+`createCatalogLookup(catalog, {game_patch, realm, locale})` validates scope, duplicate identities, full
+physical-row coverage, translation status, and template metadata before returning a lookup function:
 
 ```js
 const lookup = createCatalogLookup(catalog, {
@@ -65,75 +71,95 @@ const result = lookup({
 // result = {status: 'translated' | 'fallback', text, reason, ids}
 ```
 
-实际英文必须仍匹配当前身份。无 ID 时可按精确 table/field/English 查询，
-可增加 `context: {Wordlist: 1}` 等精确源消歧值；所有匹配记录必须均可用且译文唯一。
-有一个未译同名者也不任取另一个译文。`conflicts` 同时记录多译和部分未译的同名组。
-查询不规范化大小写、空格、分支、ID，不替换参数；消费者不得丢弃这些约束再做模糊命中。
+The supplied English must still match the current identity. Without an ID, callers may query by exact
+table/field/English plus optional exact disambiguation `context` (such as `context: {Wordlist: 1}`);
+every matching record must be usable and yield one unique translation. Even a single untranslated
+homonym blocks choosing another translation; `conflicts` records both multi-translation and partially
+untranslated groups. Lookups do not normalize case, whitespace, branches, or IDs and never substitute
+parameters; consumers must not drop these constraints to perform fuzzy matches.
 
-现有 `poe2-native-names/v1` 继续提供原九个名称列和原有排除/冲突契约。
-新目录更保守的模板/语言检查不会重写旧 sidecar；PoBR 单独决定其显示应用和升级。
-目录生成及测试不证明应用加载、完整中文覆盖、国服数值、来源批准或正式采用。
+Existing `poe2-native-names/v1` continues providing the original nine name columns and exclusion/conflict
+contract. Stricter checks in the newer catalog never rewrite old sidecars; PoBR decides display adoption
+and upgrades separately. Generating or testing a catalog does not prove app loading, full Chinese
+coverage, China-realm values, source approval, or production adoption.
 
-## 观察客户端与目标绑定 v2
+## Observed client and target binding (v2)
 
-`poe2-native-catalog-request/v2` 使用相同 `language` / `tables` / `localized` /
-`english` 请求字段，显式读取 source 的 `repoe-localized-tables/v2`。目前该入口要求真实索引
-路径声明为 `Simplified Chinese`，source 中的 `game_patch` 与 `realm` 仍为 `null`，并沿用 v1 的同补丁、同服别约束。
-v2 输入的 `tables.json` 是 SC 全列原行，`default-tables.json` 是同次观察的 default 全列原行。
-两个 payload 及 `target_binding.json`、`transfer-receipt.json`、`target-lock.json`、
-`wire-observations.json` 必须全部由外部固定 manifest 校验；单 payload 最多 128 MiB，总量最多 256 MiB。
-输入 decoder 方法是 `stdlib-memory-schema-decoder/v2`，Mac ingest 方法及 receipt 单独保存，
-不声称复用旧 PyPoE producer 重新解码过源 DAT。实际索引路径原样保留，只按规范路径校验大小写等价，
-拒绝重复的大小写别名（case alias）；也不会将原始 pin 迁移到改写后的路径。
+`poe2-native-catalog-request/v2` uses the same `language` / `tables` / `localized` / `english` fields
+while explicitly reading `repoe-localized-tables/v2`. This path currently requires index paths declaring
+`Simplified Chinese`, keeps `game_patch` and `realm` as `null` in the source, and retains v1's
+same-patch/same-realm constraints. v2 inputs carry full-column Simplified Chinese rows in `tables.json`
+and full-column default rows from the same observation in `default-tables.json`. Both payloads plus
+`target_binding.json`, `transfer-receipt.json`, `target-lock.json`, and `wire-observations.json` must be
+verified against an external pinned manifest (at most 128 MiB per payload, 256 MiB total). The input
+decoder method is `stdlib-memory-schema-decoder/v2`; Mac ingest method and receipts stay separate and
+never claim re-decoding via the legacy PyPoE producer. Original index paths are preserved verbatim,
+checked case-insensitively only for canonical path equivalence, rejecting duplicate case aliases and
+never migrating raw pins onto rewritten paths.
 
-目标英文包仍由请求逐表明确指定并固定。独立的 `target_binding` 使用
-`stable-key-current-english-all-nontext/v1`，声明已知目标 game/patch/realm、逐表 manifest、
-payload、raw resource、schema 和原始列定义摘要。列摘要范围是 `columns[].schema`，
-含未解释的原 schema 属性。词法 `localized` 旗标不决定允许更改的18个显示列。
-其他全部物理字段（包括 Words.Text、Wordlist 及未知字段）都是显式非 text 比较字段。
+Target English packages are still explicitly specified and pinned per table. Standalone `target_binding`
+uses `stable-key-current-english-all-nontext/v1`, declaring the known target `game`/`patch`/`realm` and
+per-table manifest, payload, raw resource, schema, and raw column-definition digests (`columns[].schema`,
+including uninterpreted schema attributes). The lexical `localized` flag does not govern the 18 mutable
+display columns; all other physical fields (including `Words.Text`, `Wordlist`, and unknown fields) are
+explicit non-text comparison fields.
 
-语言读取器会重新核对实际三侧表的物理列、typed values、行范围和所有 target pins，按稳定 key
-重新计算完整接受/拒绝清单，而非只信 receipt 中的布尔值：
+The reader recomputes physical columns, typed values, row bounds, and all target pins across all three
+sides to derive the full accept/reject set independently rather than trusting booleans in a receipt:
 
-- default raw 与目标 raw 精确相同，可建立 resource-bound 对应；仍检查实际全部解码行、唯一 key 和 SC 非 text。
-- 其余情况按 key、目标当前所有所需英文 text 及全部显式非 text/结构值比较，建立 record-bound 对应。
-- 重复 key 不取第一行；缺 key、当前英文变化、非 text 差异或不一致 receipt 均不能提供目标译文。
-  数据中的拒绝组、每侧全部物理 row 引用和 text/context 候选保留；receipt 自身伪造、缺记录或 pins 不一致使生成失败。
+- Identical default raw and target raw bytes establish a `resource-bound` correspondence while still
+  checking all decoded rows, unique keys, and Simplified Chinese non-text columns.
+- Otherwise, matching keys, all required current target English text, and all explicit non-text/structural
+  values establish a `record-bound` correspondence.
+- Duplicate keys never pick the first row; missing keys, changed current English, non-text differences,
+  or inconsistent receipts never produce a target translation. Rejected groups, all physical row
+  references on every side, and text/context candidates are preserved; forged receipts, missing records,
+  or pin mismatches fail generation.
 
-输出 `poe2-native-catalog/v2`（及 manifest/v2）的顶层 `game_patch` / `realm` 是明确的目标运行包身份。
-观察身份在 `observed_client` 和原始来源 provenance 中继续保持 null，完整 target_binding receipt 独立保存。
-外键行数值相等仅是该显示对应规则的物理比较证据，不推断引用对象语义、SC 数值或整个客户端版本。
+Output `poe2-native-catalog/v2` (and `manifest/v2`) puts the explicit target runtime identity in
+top-level `game_patch` / `realm`, while `observed_client` and raw source provenance remain `null` and
+the full `target_binding` receipt stays separate. Matching foreign-key row indices provide physical
+evidence for this display rule only; they do not infer referenced-object semantics, China-realm stats,
+or whole-client version equivalence.
 
-原 `createCatalogLookup(catalog, {game_patch, realm, locale})(query)` API 和返回形状保持不变。
-v2 被拒绝的记录为 unresolved，原因 `target-binding-rejected`，`applicability.reason_codes` 保留源细因；
-完整重复/缺失候选在该记录的 `candidates.default/localized/english` 中。接受的唯一记录不重复保存三份相同英文，
-其 row 引用保留在绑定 receipt；没有 `candidates` 时原单一 text/context 字段仍完整。
-英文查询会把重复目标 key 的每一个当前英文候选作为未决 blocker；不能因为 `row.english === null` 而省略它们。
-scope/literalMap 投影也必须保留这些 null blocker 及去除显示标记后产生的 alias。
+`createCatalogLookup(catalog, {game_patch, realm, locale})(query)` keeps the same API and return shape.
+Rejected v2 records become `unresolved` with reason `target-binding-rejected`, preserving detailed
+`applicability.reason_codes` and full duplicate/missing candidates under `candidates.default/localized/english`.
+Accepted unique records do not duplicate identical English three times (row references live in the
+binding receipt); when `candidates` is absent, original single `text`/`context` fields remain intact.
+English lookups treat every current English candidate of a duplicate target key as an unresolved blocker
+even when `row.english === null`; scope/literalMap projections must preserve these null blockers and
+markup-stripped aliases.
 
-v2 初批固定证据的模块闭包是 `native-catalog.mjs`、`native-names.mjs`、`strict-json.mjs`、
-`native-catalog-binding.mjs`、`native-localization.mjs`（均在 src 下），除 Node 标准库外无其他依赖。
-后两者用于独立绑定校验与已有 canonical JSON 工具，不增加 CSD renderer 或 DAT 解码器。
-重放该批历史 v2 证据时需固定并核验全部五文件，再导入查询 API。当前实现的六模块闭包见下节；旧 v1 三模块证据要用其原固定源码分别重放，
-不能把新源码和旧闭包摘要混用。synthetic fixture 仅证明接口；正式 SC 覆盖依实际九表包另验。
+The initial pinned v2 module closure is five files under `src/`: `native-catalog.mjs`,
+`native-names.mjs`, `strict-json.mjs`, `native-catalog-binding.mjs`, and `native-localization.mjs` (Node
+stdlib only, adding no CSD renderer or DAT decoder). Replaying that historical v2 batch requires pinning
+and verifying all five files before importing the lookup API. The current six-module closure is
+described below; older v1 three-module evidence must be replayed with its own pinned source rather than
+mixing closures. Synthetic fixtures prove interfaces only; formal Simplified Chinese coverage is
+verified against the real nine-table package.
 
-## 当前 SC FK 绑定 v3
+## Current Simplified Chinese FK binding (v3)
 
-当前发布目录使用 `poe2-native-catalog-request/v3`、`poe2-native-catalog/v3` 及
-`poe2-native-catalog-manifest/v3`。源码入口仍是 `native-catalog.mjs`，新增的
-`native-catalog-fk-binding.mjs` 与原五模块共同组成六模块 producer／lookup 闭包；
-历史重放使用原检出。当前 v3 读取器校验数据和 FK 绑定，producer 摘要记录来源。
+Current published catalogs use `poe2-native-catalog-request/v3`, `poe2-native-catalog/v3`, and
+`poe2-native-catalog-manifest/v3`. The entry point remains `native-catalog.mjs`; adding
+`native-catalog-fk-binding.mjs` forms the six-module producer/lookup closure (historical replay uses the
+original checkout). The v3 reader validates both data and FK bindings, and the producer digest records
+provenance.
 
-v3 读取 `repoe-localized-tables/v3`，按显式 `stable-key-pinned-fk-structure/v1` 政策，
-在 source default、source localized、target 三个独立命名空间中验证引用闭包。
-选定关系涉及 `BaseItemTypes`、`Mods`、`Characters`、`AlternateQualityTypes` 及
-`ItemVisualIdentity`／`ModType`／`Stats` 依赖；不是对任意外键的通用语义推断。
-物理列、类型、稳定键、列表顺序／重复、空值、非 text 标量和完整可达约束均须匹配，
-循环引用须完成闭包验证后才可接受；同 key、相同行号或半条匹配不能代替结构绑定。
-政策使用固定社区 reader 的语言回退解释，保留 `official_client_semantics_verified: false`。
+v3 reads `repoe-localized-tables/v3` under `stable-key-pinned-fk-structure/v1`, verifying reference
+closures across three isolated namespaces: source default, source localized, and target. Covered
+relations involve `BaseItemTypes`, `Mods`, `Characters`, `AlternateQualityTypes`, and their
+`ItemVisualIdentity` / `ModType` / `Stats` dependencies—not generic semantic inference over arbitrary
+foreign keys. Physical columns, types, stable keys, list order/duplicates, nulls, non-text scalars, and
+full reachable constraints must match, and cycles must pass closure verification before acceptance; a
+matching key, matching row number, or partial match never substitutes for structural binding. The policy
+uses the pinned community reader's language fallback interpretation and keeps
+`official_client_semantics_verified: false`.
 
-输出增加 `verification.json`，保存重新核对所需的完整三侧输入。
-manifest 的文件 pin 必须与 catalog 的 `fk_verification` 完全一致。查询入口要求其原始 Buffer：
+Output adds `verification.json` storing the full three-sided inputs required for re-verification.
+Manifest file pins must match `fk_verification` in the catalog, and the lookup entry requires its raw
+`Buffer`:
 
 ```js
 const lookup = createCatalogLookup(catalog, {
@@ -142,34 +168,42 @@ const lookup = createCatalogLookup(catalog, {
 });
 ```
 
-加载时先核对原字节长度／SHA，再独立重建 FK binding，并与目录投影比较；
-缺失、错误 sidecar 或伪造 accepted 投影都会被拒绝。被拒绝的记录、英文同名 null blocker、
-完整上下文和查询回退继续保留；绝不能用重新 stringify 后的结果替代原件校验。
+On load, raw byte length and SHA-256 are verified first, then FK bindings are independently rebuilt and
+compared against the catalog projection; missing/wrong sidecars or forged accepted projections are
+rejected. Rejected records, English homonym null blockers, full context, and lookup fallbacks are
+retained; re-stringified JSON must never replace raw-file verification.
 
-当前固定 SC 产物有 58588 字段／18 列，lookup 状态为 25097 translated／33491 fallback；
-这是该固定目录的结果，不是全游戏汉化率。观察客户端 patch／realm 仍为 null，
-目标 `0.5.5.5/international` 绑定不认证整个观察客户端或国服数值。
-内容验证由完整 v3 guard 负责。PoBR 使用的是由该目录投影出的 `display_texts.json`（见
-[PoBR 语言文件生产者](pobr-locale-producers.md#显示文本display_textsjson)）；原大 sidecar 只作构建和离线校验输入，
-不进入玩家运行包。
+In the pinned `0.5.5.5` Simplified Chinese artifact (58,588 fields across 18 columns), lookup yields
+25,097 `translated` and 33,491 `fallback`—a measurement of that pinned catalog, not whole-game
+localization coverage. Observed client patch/realm remain `null`, and binding to `0.5.5.5/international`
+does not certify the observed client or China-realm numeric values. PoBR consumes `display_texts.json`
+projected from this catalog (see
+[PoBR locale producers](pobr-locale-producers.md#display-texts-display_textsjson)); large sidecars stay
+build-time/offline verification inputs and never ship to player bundles.
 
-## 原生名称（native-names）
+## Native names (`native-names`)
 
-`src/native-names.mjs` 离线配对同游戏、补丁、服别与 schema 的英文事实和显式语言事实，输出
-`poe2-native-names/v1`，不修改交易快照或 `CURRENT`：
+`src/native-names.mjs` pairs English facts and explicit language facts offline (same game, patch, realm,
+and schema) to produce `poe2-native-names/v1` without modifying trade snapshots or `CURRENT`:
 
 ```sh
 mise exec -- node src/native-names.mjs --config /absolute/name-request.json --out .cache/names/fresh
 ```
 
-请求 schema 为 `poe2-native-name-request/v1`：`language` 是 `Traditional Chinese` 或
-`Simplified Chinese`；`localized: {manifest, sha256}` 指定 RePoE `repoe-localized-tables/v1`；`english` 是
-`{manifest, sha256, tables}` 数组，支持 `repoe-native-facts/v4` 或 `repoe-native-tables/v1`，每张表只有一个
-owner。九张表为 BaseItemTypes、ActiveSkills、Mods、Words、Characters、Ascendancy、PassiveSkills、ItemClasses、
-AlternateQualityTypes。每个 manifest 和实际读取的 payload 先核对外部摘要，解析后再检查输入未变。
+Request schema is `poe2-native-name-request/v1`: `language` is `Traditional Chinese` or
+`Simplified Chinese`; `localized: {manifest, sha256}` points to RePoE `repoe-localized-tables/v1`;
+`english` is an array of `{manifest, sha256, tables}` supporting `repoe-native-facts/v4` or
+`repoe-native-tables/v1` with exactly one owner per table across `BaseItemTypes`, `ActiveSkills`,
+`Mods`, `Words`, `Characters`, `Ascendancy`, `PassiveSkills`, `ItemClasses`, and
+`AlternateQualityTypes`. Every manifest and payload is checked against its external digest before
+parsing and re-checked afterward to ensure inputs did not change.
 
-`names.json` 按表、字段及原件身份保留英文、译文、两侧物理行和来源 manifest。八张表按精确 `Id` 配对；
-Words 的 `Text` 有重名，按同补丁内唯一的 `HASH32` 加精确 `Text`、`Wordlist` 对应，不把物理行当稳定 ID。
-空值、缺行、未译和同英文多译分别列入 `excluded`／`conflicts`；只有英文文本的消费方不能在冲突中任选译文。
-这个入口不抓取资源、不猜译、不做繁简转换，也不认证数值适用性。繁中名称交给 PoBR 时经过
-`pobr:names`（见 [PoBR 语言文件生产者](pobr-locale-producers.md#繁中名称zh-tw-三个-id-文件)）。
+`names.json` preserves English, translated text, physical rows on both sides, and source manifests per
+table, field, and original identity. Eight tables pair by exact `Id`; because `Words.Text` has
+duplicates, `Words` pairs by per-patch unique `HASH32` plus exact `Text` and `Wordlist` rather than
+treating physical row indices as stable IDs. Nulls, missing rows, untranslated strings, and conflicting
+translations for the same English string are separated into `excluded` / `conflicts`; English-only
+consumers must not pick arbitrarily among conflicts. This command never fetches network data, guesses
+translations, converts between Simplified and Traditional Chinese, or certifies numeric applicability.
+Traditional Chinese names enter PoBR via `pobr:names` (see
+[PoBR locale producers](pobr-locale-producers.md#traditional-chinese-names-three-zh-tw-id-files)).
