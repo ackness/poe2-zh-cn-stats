@@ -17,7 +17,7 @@
 | 你的目的 | 入口 |
 | --- | --- |
 | 发布或更新 PoBR 语言包 | [RELEASING.md](RELEASING.md) |
-| 在自己的工具里使用交易词条翻译 | [交易词典读取示例](docs/trade-dictionary.md#其他仓库如何接入) |
+| 在自己的工具里使用交易词条翻译 | [交易词典读取示例](docs/trade-dictionary.md#consuming-from-other-repositories) |
 | 采集交易目录、补一条译文、修正模板 | [交易词典维护](docs/trade-dictionary.md) |
 | 配对原生名称、技能说明或 stat 描述 | [原生显示目录](docs/native-catalog.md)／[原生描述接入口](docs/native-localization.md) |
 | 审核原生文本补译和区服差异 | [原生补译工作台](docs/translation-workbench.md) |
@@ -27,9 +27,7 @@
 
 ## 与 RePoE、PoBR 的关系
 
-RePoE 解码客户端并发布 `facts/<patch>-<n>` 和 `china-text/<patch>-<n>`。本仓库负责译文、模板与人工补译，发布 `locale/<patch>-<n>`。PoBR 在 `pipeline/data.lock.json` 固定数据 Release，运行时使用编译后的数据。分工和共同约定只在
-[PoBR 数据架构](https://github.com/ackness/pobr/blob/master/docs/data-architecture.md)里维护一份；当前跨仓缺口见
-[数据现状](https://github.com/ackness/pobr/blob/master/docs/data-status.md)。
+RePoE 解码客户端并发布 `facts/<patch>-<n>`、`art/<patch>-<n>` 和 `china-text/<patch>-<n>`。本仓库负责译文、模板与人工补译，发布 `locale/<patch>-<n>`。PoBR 在 `pipeline/data.lock.json` 固定数据 Release，运行时使用编译后的数据。分工、三仓本地联调与共同约定维护在 [PoBR 跨仓贡献指南](https://github.com/ackness/pobr/blob/master/docs/cross-repo-guide.zh-CN.md) 与 [PoBR 数据架构](https://github.com/ackness/pobr/blob/master/docs/data-architecture.md)；当前跨仓缺口见 [数据现状](https://github.com/ackness/pobr/blob/master/docs/data-status.md)。
 
 ## 提供哪些数据
 
@@ -73,7 +71,7 @@ mise run report                # 查看覆盖报告
 | 明确覆盖既有交易译文 | [`curation/overrides.json`](curation/overrides.json)，附理由与来源 |
 | 非交易模板、多参数模板、稀有名组成词 | [`curation/curated.json`](curation/curated.json) |
 | 原生名称／描述补译 | [`curation/native-translations.json`](curation/native-translations.json)，按[工作台流程](docs/translation-workbench.md)审核 |
-| 交易目录以外的词条模板、召唤生物／灵体名称、已发布 `stat_lines.json` 行的修正，以及已复核的 `base_names`、`gem_text`（含 `commands`）与 `display_labels`（含 `specific_skills`）批次 | [`curation/display-supplements.json`](curation/display-supplements.json)；每条都写 `origin`（`agent` 或 `human`），一直带到 PoBR。同补丁重建时，若 `gem_text.commands` 或 `display_labels` 固定的 `facts_sha256` 与当前 `facts` 包不一致会直接终止构建，须逐条复核并更新（[显示补译与来源标记](docs/translation-workbench.md#显示补译与来源标记)、[RELEASING.md](RELEASING.md)） |
+| 交易目录以外的词条模板、召唤生物／灵体名称、已发布 `stat_lines.json` 行的修正，以及已复核的 `base_names`、`gem_text`（含 `commands`）与 `display_labels`（含 `specific_skills`）批次 | [`curation/display-supplements.json`](curation/display-supplements.json)；每条都写 `origin`（`agent` 或 `human`），一直带到 PoBR。同补丁重建时，若 `gem_text.commands` 或 `display_labels` 固定的 `facts_sha256` 与当前 `facts` 包不一致会直接终止构建，须逐条复核并更新（[显示补译与来源标记](docs/translation-workbench.md#display-supplements-and-origin-markers)、[RELEASING.md](RELEASING.md)） |
 | 补充采集页面 | [`curation/trade-sources.json`](curation/trade-sources.json) |
 
 ## 目录
@@ -102,7 +100,7 @@ sources/                               语言来源台账
 
 交易来源为 [GGG](https://www.pathofexile.com/api/trade2/data/stats)、[腾讯](https://poe.game.qq.com/api/trade2/data/stats)
 和配置中的 [PoE2DB](https://poe2db.tw/) 页面。官方交易端点不提供客户端补丁号，所以交易快照的 `game_patch` 为
-`null`。采集范围、访问限制和失败行为见[来源与访问边界](docs/trade-dictionary.md#来源与访问边界)。
+`null`。采集范围、访问限制和失败行为见[来源与访问边界](docs/trade-dictionary.md#sources-and-access-boundaries)。
 
 游戏文本、原始响应及网页内容的权利归各自来源方。仓库公开不为这些内容授予新的许可；本项目与 GGG、腾讯和
 PoE2DB 无隶属关系。
