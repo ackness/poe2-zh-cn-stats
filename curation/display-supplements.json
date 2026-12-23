@@ -7180,14 +7180,15 @@
     }
   ],
   "gem_text": {
-    "game_patch": "1.0.0.5.2",
-    "facts_sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6",
+    "game_patch": "1.0.0.5.3",
+    "facts_sha256": "42cc21da982588c1ffc64cebf0f1ad91831b5c8d0b24b79488142f2997cb63fb",
     "sources": [
       "facts/1.0.0.2.5-1 · BaseItemTypes.Name、ActiveSkills.DisplayedName、ActiveSkills.ShortDescription、ActiveSkills.Description 和 GemEffects.SupportText 的英文及繁中原文",
       "locale/1.0.0.2.5-2 · 同名宝石、招架、月华碎影和穿刺等简中术语",
       "facts/1.0.0.4.3-1 · 按 ActiveSkills.Id 核实新繁中说明、英文原文及 11 条指令短说明。黑暗斗篷使用 cloak_of_darkness 的繁中技能名。",
       "facts/1.0.0.4.3-2 · 复核 display-tables 与 -1 逐字节一致，35 条 rows 与 11 条 commands 的键和英繁原文全部存在且未变。",
       "facts/1.0.0.5.2-1 · 复核 35 条 rows 与 11 条 commands 的键和英繁原文全部存在且与 1.0.0.4.3-2 逐字节一致。",
+      "facts/1.0.0.5.3-1 · 复核 display-tables 与 1.0.0.5.2-1 逐字节一致，35 条 rows 与 11 条 commands 的键和英繁原文全部存在且未变。",
       "https://poe2db.tw/cn/Skewer · https://poe2db.tw/cn/Gladiators_Prowess · https://poe2db.tw/cn/Conduit_of_the_Stormy_Seas · https://poe2db.tw/cn/Arctic_Tomb · 国服技能和机制术语。",
       "国服交易 2026-12-15 的技能及词条名，来源和摘要见本文件 base_names。"
     ],
@@ -7255,8 +7256,8 @@
     }
   },
   "display_labels": {
-    "game_patch": "1.0.0.5.2",
-    "facts_sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6",
+    "game_patch": "1.0.0.5.3",
+    "facts_sha256": "42cc21da982588c1ffc64cebf0f1ad91831b5c8d0b24b79488142f2997cb63fb",
     "sources": [
       "https://poe2.qq.com/webplat/info/news_version3/61550/61917/61920/m22869/202612/994237.shtml · 国服赛季公告，职业与升华、传奇物品和机制名称。",
       "https://poe.game.qq.com/api/trade2/data/items (2026-12-15, SHA-256 b9714167f1db17fa4cadb79c28ab64280455e9924b45d163113114d6290ce5fe)",
@@ -7273,16 +7274,19 @@
       "facts/1.0.0.4.3-1 · Affinities 的 97 个 Id 与国服及国际服 2026-12-15 交易词条按相同 stat 标识核对。国服保留英文亲和名，中文均为非官方释义。",
       "facts/1.0.0.4.3-1 · specific_skill 的 245 至 301 号与 BaseItemTypes.Name 按完整英文配对。UniqueJewelSpecificSkillLevelBonus1 和 2 分别提供 1 至 3 级和 1 至 2 级。",
       "facts/1.0.0.4.3-2 · 复核 5 条职业与升华、97 个 Affinities、57 个 specific_skills（245–301）及等级区间与 -1 一致且未变。",
-      "facts/1.0.0.5.2-1 · 复核 5 条职业与升华、97 个 Affinities ID、57 个 specific_skills（245–301）及 UniqueJewelSpecificSkillLevelBonus1/2 等级区间与 1.0.0.4.3-2 一致且未变。"
+      "facts/1.0.0.5.2-1 · 复核 5 条职业与升华、97 个 Affinities ID、57 个 specific_skills（245–301）及 UniqueJewelSpecificSkillLevelBonus1/2 等级区间与 1.0.0.4.3-2 一致且未变。",
+      "https://poe.game.qq.com/api/trade2/data/items (2026-12-23, SHA-256 ed6624ef89f39cd190464397a92387a839ce7694156ac0477ba2629c68f5ebfd) · 复核苍白王谕（宝钻）等传奇珠宝国服官方名。",
+      "https://poe.game.qq.com/api/trade2/data/stats (2026-12-23, SHA-256 637ca0245c279feb009aee952184ab54a2e3433b3ea193c03e7eab2fa31e3b5e) · 按 explicit.stat_1867001943/3850797892/2541588780 及 |key 与 Affinities 表逐项对齐全部 97 条国服官方简中亲和名称。",
+      "facts/1.0.0.5.3-1 · 复核全部非清单数据文件与 1.0.0.5.2-1 逐字节一致，5 条职业与升华、97 个 Affinities ID、57 个 specific_skills（245–301）及 UniqueJewelSpecificSkillLevelBonus1/2 等级区间未变。"
     ],
     "origin": "agent",
     "basis": "official-terms",
     "author": "Codex",
-    "note": "国服职业与升华按当季公告核对。圣洁君临、激流猎手和苍白王谕按两服交易基底与物品资料交叉核对。DNT Poison Coating 保留开发标记并附暂译。亲和名称、虹吸药剂充能与魔法匕首整名采用解释性补译，原始英文仍保留在物品原文中。",
+    "note": "国服职业与升华按当季公告核对。圣洁君临、激流猎手和苍白王谕按两服交易基底与物品资料交叉核对。DNT Poison Coating 保留开发标记并附暂译。2026-12-23 起全部 97 条简中亲和名称已按国服官方 /api/trade2/data/stats（含获得后空格）逐字对齐，繁中亲和保留既有释义；虹吸药剂充能与魔法匕首整名采用解释性补译。",
     "status": "reviewed",
     "review": {
-      "by": "Codex",
-      "note": "核对 1.0.0.4.3 的 5 个职业与升华标识及英文、57 个技能查表编号和对应宝石。亲和释义沿用既有译法，同一名称各档保持一致。"
+      "by": "Codex, Antigravity (2026-12-23)",
+      "note": "核对 1.0.0.4.3 的 5 个职业与升华标识及英文、57 个技能查表编号和对应宝石。2026-12-23 复核 facts/1.0.0.5.3-1 与 1.0.0.5.2-1 数据逐字节一致，并依据国服 2026-12-23 /api/trade2/data/stats 按 (tier, key) 逐一替换全部 97 条简中亲和译名为国服官方文本（同一亲和名跨低/中/高阶词干一致）。"
     },
     "rows": {
       "Characters.Name": {
@@ -7324,11 +7328,11 @@
         "6 點天賦點數轉為武器套裝天賦點數"
       ],
       "Grants Lesser Impact Affinity": [
-        "获得低阶冲击亲和",
+        "获得 低阶冲击亲和",
         "獲得低階衝擊親和"
       ],
       "Grants Moderate Influence Affinity": [
-        "获得中阶影响亲和",
+        "获得 中阶影响亲和",
         "獲得中階影響親和"
       ],
       "The Hallowed Monarch": [
@@ -7400,111 +7404,111 @@
         "慶祝之新月匕首"
       ],
       "Grants Greater Aegis Affinity": [
-        "获得高阶守护亲和",
+        "获得 高阶护盾亲和",
         "獲得高階守護親和"
       ],
       "Grants Greater Anima Affinity": [
-        "获得高阶灵魂亲和",
+        "获得 高阶灵魄亲和",
         "獲得高階靈魂親和"
       ],
       "Grants Greater Arcana Affinity": [
-        "获得高阶奥秘亲和",
+        "获得 高阶秘法亲和",
         "獲得高階奧秘親和"
       ],
       "Grants Greater Defiance Affinity": [
-        "获得高阶抗争亲和",
+        "获得 高阶抗争亲和",
         "獲得高階抗爭親和"
       ],
       "Grants Greater Glacial Affinity": [
-        "获得高阶冰川亲和",
+        "获得 高阶冰川亲和",
         "獲得高階冰川親和"
       ],
       "Grants Greater Resilience Affinity": [
-        "获得高阶韧性亲和",
+        "获得 高阶坚韧亲和",
         "獲得高階韌性親和"
       ],
       "Grants Lesser Agility Affinity": [
-        "获得低阶敏捷亲和",
+        "获得 低阶灵巧亲和",
         "獲得低階敏捷親和"
       ],
       "Grants Lesser Anima Affinity": [
-        "获得低阶灵魂亲和",
+        "获得 低阶灵魄亲和",
         "獲得低階靈魂親和"
       ],
       "Grants Lesser Bewitchment Affinity": [
-        "获得低阶惑咒亲和",
+        "获得 低阶蛊惑亲和",
         "獲得低階惑咒親和"
       ],
       "Grants Lesser Defiance Affinity": [
-        "获得低阶抗争亲和",
+        "获得 低阶抗争亲和",
         "獲得低階抗爭親和"
       ],
       "Grants Lesser Glacial Affinity": [
-        "获得低阶冰川亲和",
+        "获得 低阶冰川亲和",
         "獲得低階冰川親和"
       ],
       "Grants Lesser Leadership Affinity": [
-        "获得低阶统御亲和",
+        "获得 低阶统御亲和",
         "獲得低階統御親和"
       ],
       "Grants Lesser Menace Affinity": [
-        "获得低阶威胁亲和",
+        "获得 低阶威慑亲和",
         "獲得低階威脅親和"
       ],
       "Grants Lesser Wasting Affinity": [
-        "获得低阶衰败亲和",
+        "获得 低阶耗散亲和",
         "獲得低階衰敗親和"
       ],
       "Grants Moderate Anemia Affinity": [
-        "获得中阶贫血亲和",
+        "获得 中阶贫血亲和",
         "獲得中階貧血親和"
       ],
       "Grants Moderate Bewitchment Affinity": [
-        "获得中阶惑咒亲和",
+        "获得 中阶蛊惑亲和",
         "獲得中階惑咒親和"
       ],
       "Grants Moderate Conduction Affinity": [
-        "获得中阶传导亲和",
+        "获得 中阶传导亲和",
         "獲得中階傳導親和"
       ],
       "Grants Moderate Dispersion Affinity": [
-        "获得中阶扩散亲和",
+        "获得 中阶弥散亲和",
         "獲得中階擴散親和"
       ],
       "Grants Moderate Elusion Affinity": [
-        "获得中阶躲避亲和",
+        "获得 中阶闪避亲和",
         "獲得中階躲避親和"
       ],
       "Grants Moderate Enhancement Affinity": [
-        "获得中阶增强亲和",
+        "获得 中阶强化亲和",
         "獲得中階增強親和"
       ],
       "Grants Moderate Glacial Affinity": [
-        "获得中阶冰川亲和",
+        "获得 中阶冰川亲和",
         "獲得中階冰川親和"
       ],
       "Grants Moderate Initiative Affinity": [
-        "获得中阶先机亲和",
+        "获得 中阶先机亲和",
         "獲得中階先機親和"
       ],
       "Grants Moderate Liturgy Affinity": [
-        "获得中阶祷仪亲和",
+        "获得 中阶圣礼亲和",
         "獲得中階禱儀親和"
       ],
       "Grants Moderate Satiety Affinity": [
-        "获得中阶饱足亲和",
+        "获得 中阶饱足亲和",
         "獲得中階飽足親和"
       ],
       "Grants Moderate Scorching Affinity": [
-        "获得中阶灼热亲和",
+        "获得 中阶酷热亲和",
         "獲得中階灼熱親和"
       ],
       "Grants Moderate Skulking Affinity": [
-        "获得中阶潜行亲和",
+        "获得 中阶匿踪亲和",
         "獲得中階潛行親和"
       ],
       "Grants Moderate Static Affinity": [
-        "获得中阶静电亲和",
+        "获得 中阶静电亲和",
         "獲得中階靜電親和"
       ],
       "Mjölner": [
@@ -7516,19 +7520,19 @@
         "偷取「虹吸藥劑充能」詞綴時，改為獲得一個隨機深淵詞綴，持續 20 秒"
       ],
       "Grants Greater Assault Affinity": [
-        "获得高阶突袭亲和",
+        "获得 高阶强袭亲和",
         "獲得高階突襲親和"
       ],
       "Grants Greater Entropy Affinity": [
-        "获得高阶熵增亲和",
+        "获得 高阶熵增亲和",
         "獲得高階熵增親和"
       ],
       "Grants Lesser Entropy Affinity": [
-        "获得低阶熵增亲和",
+        "获得 低阶熵增亲和",
         "獲得低階熵增親和"
       ],
       "Grants Moderate Berserk Affinity": [
-        "获得中阶盛怒亲和",
+        "获得 中阶盛怒亲和",
         "獲得中階盛怒親和"
       ],
       "If you would lose Energy Shield or Life from taking Damage, Reserve that much Nightguard instead if able": [
@@ -7544,259 +7548,259 @@
         "褻瀆會使此物品不穩定。"
       ],
       "Grants Lesser Molten Affinity": [
-        "获得低阶熔火亲和",
+        "获得 低阶熔火亲和",
         "獲得低階熔火親和"
       ],
       "Grants Lesser Fulmination Affinity": [
-        "获得低阶雷霆亲和",
+        "获得 低阶雷鸣亲和",
         "獲得低階雷霆親和"
       ],
       "Grants Lesser Vitae Affinity": [
-        "获得低阶生命亲和",
+        "获得 低阶生机亲和",
         "獲得低階生命親和"
       ],
       "Grants Lesser Resilience Affinity": [
-        "获得低阶韧性亲和",
+        "获得 低阶坚韧亲和",
         "獲得低階韌性親和"
       ],
       "Grants Lesser Elusion Affinity": [
-        "获得低阶躲避亲和",
+        "获得 低阶闪避亲和",
         "獲得低階躲避親和"
       ],
       "Grants Lesser Aegis Affinity": [
-        "获得低阶守护亲和",
+        "获得 低阶护盾亲和",
         "獲得低階守護親和"
       ],
       "Grants Lesser Influence Affinity": [
-        "获得低阶影响亲和",
+        "获得 低阶影响亲和",
         "獲得低階影響親和"
       ],
       "Grants Lesser Assault Affinity": [
-        "获得低阶突袭亲和",
+        "获得 低阶强袭亲和",
         "獲得低階突襲親和"
       ],
       "Grants Lesser Arcana Affinity": [
-        "获得低阶奥秘亲和",
+        "获得 低阶秘法亲和",
         "獲得低階奧秘親和"
       ],
       "Grants Moderate Molten Affinity": [
-        "获得中阶熔火亲和",
+        "获得 中阶熔火亲和",
         "獲得中階熔火親和"
       ],
       "Grants Moderate Infernal Affinity": [
-        "获得中阶炼狱亲和",
+        "获得 中阶狱炎亲和",
         "獲得中階煉獄親和"
       ],
       "Grants Moderate Arctic Affinity": [
-        "获得中阶极寒亲和",
+        "获得 中阶极地亲和",
         "獲得中階極寒親和"
       ],
       "Grants Moderate Gelid Affinity": [
-        "获得中阶冰寒亲和",
+        "获得 中阶冰寒亲和",
         "獲得中階冰寒親和"
       ],
       "Grants Moderate Fulmination Affinity": [
-        "获得中阶雷霆亲和",
+        "获得 中阶雷鸣亲和",
         "獲得中階雷霆親和"
       ],
       "Grants Moderate Charged Affinity": [
-        "获得中阶蓄电亲和",
+        "获得 中阶充能亲和",
         "獲得中階蓄電親和"
       ],
       "Grants Moderate Entropy Affinity": [
-        "获得中阶熵增亲和",
+        "获得 中阶熵增亲和",
         "獲得中階熵增親和"
       ],
       "Grants Moderate Viscera Affinity": [
-        "获得中阶脏腑亲和",
+        "获得 中阶脏腑亲和",
         "獲得中階臟腑親和"
       ],
       "Grants Moderate Lancing Affinity": [
-        "获得中阶穿刺亲和",
+        "获得 中阶突刺亲和",
         "獲得中階穿刺親和"
       ],
       "Grants Moderate Subdual Affinity": [
-        "获得中阶压制亲和",
+        "获得 中阶压制亲和",
         "獲得中階壓制親和"
       ],
       "Grants Moderate Crushing Affinity": [
-        "获得中阶碾压亲和",
+        "获得 中阶碾压亲和",
         "獲得中階輾壓親和"
       ],
       "Grants Moderate Osteomancy Affinity": [
-        "获得中阶骨术亲和",
+        "获得 中阶白骨法术亲和",
         "獲得中階骨術親和"
       ],
       "Grants Moderate Root Affinity": [
-        "获得中阶根基亲和",
+        "获得 中阶根须亲和",
         "獲得中階根基親和"
       ],
       "Grants Moderate Leadership Affinity": [
-        "获得中阶统御亲和",
+        "获得 中阶统御亲和",
         "獲得中階統御親和"
       ],
       "Grants Moderate Horde Affinity": [
-        "获得中阶群袭亲和",
+        "获得 中阶部族亲和",
         "獲得中階群襲親和"
       ],
       "Grants Moderate Bond Affinity": [
-        "获得中阶羁绊亲和",
+        "获得 中阶羁绊亲和",
         "獲得中階羈絆親和"
       ],
       "Grants Moderate Adjuration Affinity": [
-        "获得中阶召请亲和",
+        "获得 中阶号令亲和",
         "獲得中階召請親和"
       ],
       "Grants Moderate Vitae Affinity": [
-        "获得中阶生命亲和",
+        "获得 中阶生机亲和",
         "獲得中階生命親和"
       ],
       "Grants Moderate Thirst Affinity": [
-        "获得中阶干渴亲和",
+        "获得 中阶渴求亲和",
         "獲得中階乾渴親和"
       ],
       "Grants Moderate Hunger Affinity": [
-        "获得中阶饥饿亲和",
+        "获得 中阶饥饿亲和",
         "獲得中階飢餓親和"
       ],
       "Grants Moderate Sanguimancy Affinity": [
-        "获得中阶血术亲和",
+        "获得 中阶血咒亲和",
         "獲得中階血術親和"
       ],
       "Grants Moderate Anima Affinity": [
-        "获得中阶灵魂亲和",
+        "获得 中阶灵魄亲和",
         "獲得中階靈魂親和"
       ],
       "Grants Moderate Welling Affinity": [
-        "获得中阶涌动亲和",
+        "获得 中阶涌流亲和",
         "獲得中階湧動親和"
       ],
       "Grants Moderate Resilience Affinity": [
-        "获得中阶韧性亲和",
+        "获得 中阶坚韧亲和",
         "獲得中階韌性親和"
       ],
       "Grants Moderate Aegis Affinity": [
-        "获得中阶守护亲和",
+        "获得 中阶护盾亲和",
         "獲得中階守護親和"
       ],
       "Grants Moderate Marksman Affinity": [
-        "获得中阶神射亲和",
+        "获得 中阶神射亲和",
         "獲得中階神射親和"
       ],
       "Grants Moderate Reaper Affinity": [
-        "获得中阶收割亲和",
+        "获得 中阶收割亲和",
         "獲得中階收割親和"
       ],
       "Grants Moderate Agility Affinity": [
-        "获得中阶敏捷亲和",
+        "获得 中阶灵巧亲和",
         "獲得中階敏捷親和"
       ],
       "Grants Moderate Tumble Affinity": [
-        "获得中阶翻滚亲和",
+        "获得 中阶翻滚亲和",
         "獲得中階翻滾親和"
       ],
       "Grants Moderate Alacrity Affinity": [
-        "获得中阶迅捷亲和",
+        "获得 中阶迅捷亲和",
         "獲得中階迅捷親和"
       ],
       "Grants Moderate Vigour Affinity": [
-        "获得中阶活力亲和",
+        "获得 中阶活力亲和",
         "獲得中階活力親和"
       ],
       "Grants Moderate Morale Affinity": [
-        "获得中阶士气亲和",
+        "获得 中阶士气亲和",
         "獲得中階士氣親和"
       ],
       "Grants Moderate Bastion Affinity": [
-        "获得中阶堡垒亲和",
+        "获得 中阶堡垒亲和",
         "獲得中階堡壘親和"
       ],
       "Grants Moderate Flow Affinity": [
-        "获得中阶流转亲和",
+        "获得 中阶流转亲和",
         "獲得中階流轉親和"
       ],
       "Grants Moderate Boast Affinity": [
-        "获得中阶夸耀亲和",
+        "获得 中阶夸耀亲和",
         "獲得中階誇耀親和"
       ],
       "Grants Moderate Monument Affinity": [
-        "获得中阶丰碑亲和",
+        "获得 中阶丰碑亲和",
         "獲得中階豐碑親和"
       ],
       "Grants Moderate Siege Affinity": [
-        "获得中阶攻城亲和",
+        "获得 中阶攻城亲和",
         "獲得中階攻城親和"
       ],
       "Grants Moderate Slinger Affinity": [
-        "获得中阶投射亲和",
+        "获得 中阶投射亲和",
         "獲得中階投射親和"
       ],
       "Grants Moderate Idolatry Affinity": [
-        "获得中阶崇拜亲和",
+        "获得 中阶偶像崇拜亲和",
         "獲得中階崇拜親和"
       ],
       "Grants Moderate Principle Affinity": [
-        "获得中阶法则亲和",
+        "获得 中阶信条亲和",
         "獲得中階法則親和"
       ],
       "Grants Moderate Insulation Affinity": [
-        "获得中阶绝缘亲和",
+        "获得 中阶隔绝亲和",
         "獲得中階絕緣親和"
       ],
       "Grants Moderate Order Affinity": [
-        "获得中阶秩序亲和",
+        "获得 中阶秩序亲和",
         "獲得中階秩序親和"
       ],
       "Grants Moderate Virulence Affinity": [
-        "获得中阶毒性亲和",
+        "获得 中阶毒力亲和",
         "獲得中階毒性親和"
       ],
       "Grants Moderate Ruination Affinity": [
-        "获得中阶毁灭亲和",
+        "获得 中阶毁灭亲和",
         "獲得中階毀滅親和"
       ],
       "Grants Greater Molten Affinity": [
-        "获得高阶熔火亲和",
+        "获得 高阶熔火亲和",
         "獲得高階熔火親和"
       ],
       "Grants Greater Fulmination Affinity": [
-        "获得高阶雷霆亲和",
+        "获得 高阶雷鸣亲和",
         "獲得高階雷霆親和"
       ],
       "Grants Greater Impact Affinity": [
-        "获得高阶冲击亲和",
+        "获得 高阶冲击亲和",
         "獲得高階衝擊親和"
       ],
       "Grants Greater Leadership Affinity": [
-        "获得高阶统御亲和",
+        "获得 高阶统御亲和",
         "獲得高階統御親和"
       ],
       "Grants Greater Vitae Affinity": [
-        "获得高阶生命亲和",
+        "获得 高阶生机亲和",
         "獲得高階生命親和"
       ],
       "Grants Greater Elusion Affinity": [
-        "获得高阶躲避亲和",
+        "获得 高阶闪避亲和",
         "獲得高階躲避親和"
       ],
       "Grants Greater Menace Affinity": [
-        "获得高阶威胁亲和",
+        "获得 高阶威慑亲和",
         "獲得高階威脅親和"
       ],
       "Grants Greater Agility Affinity": [
-        "获得高阶敏捷亲和",
+        "获得 高阶灵巧亲和",
         "獲得高階敏捷親和"
       ],
       "Grants Greater Influence Affinity": [
-        "获得高阶影响亲和",
+        "获得 高阶影响亲和",
         "獲得高階影響親和"
       ],
       "Grants Greater Wasting Affinity": [
-        "获得高阶衰败亲和",
+        "获得 高阶耗散亲和",
         "獲得高階衰敗親和"
       ],
       "Grants Greater Bewitchment Affinity": [
-        "获得高阶惑咒亲和",
+        "获得 高阶蛊惑亲和",
         "獲得高階惑咒親和"
       ]
     },
@@ -7861,8 +7865,8 @@
     }
   },
   "base_names": {
-    "game_patch": "1.0.0.5.2",
-    "facts_sha256": "8c07586e67cfa1e786d3210010646d632f9a74f8f3694e0721d305f251c378c6",
+    "game_patch": "1.0.0.5.3",
+    "facts_sha256": "42cc21da982588c1ffc64cebf0f1ad91831b5c8d0b24b79488142f2997cb63fb",
     "sources": [
       "https://poe.game.qq.com/api/trade2/data/items (2026-12-13, SHA-256 bb0bd02a04aa20d85b581772faa327789bbea95be2a71d4b6867b3373a3eac7d)",
       "https://www.pathofexile.com/api/trade2/data/items (2026-12-13, SHA-256 29d8a21bf7f69a8a6f8717be00ed152182ffd0d8a1d85ea6e1a3e82c08562fc8)",
@@ -7890,7 +7894,8 @@
       "https://poe2db.tw/cn/Scrap_Collector · https://poe2db.tw/cn/Shadow_Assault · https://poe2db.tw/cn/Shadow_Extraction · https://poe2db.tw/cn/Skewer",
       "https://poe2db.tw/cn/Skittering_Stone · https://poe2db.tw/cn/Slicing_Winds · https://poe2db.tw/cn/Spirits_of_Solerai · https://poe2db.tw/cn/Stone_Ward",
       "https://poe2db.tw/cn/Viper_Strike · https://poe2db.tw/cn/Whispers_of_the_Damned",
-      "WeGame PoE2 1.0.0.5.2 (2026-12-17, 309-build 国服角色实测) · 按物品等级/属性需求/基底固定词缀（含免疫流血、潜行尾流、额外提取穿刺）、符文词条（解放符文）及技能标签/辅助类别逐一核对 9 项装备/符文基底与 76 项 1.0 技能/辅助宝石。"
+      "WeGame PoE2 1.0.0.5.2 (2026-12-17, 309-build 国服角色实测) · 按物品等级/属性需求/基底固定词缀（含免疫流血、潜行尾流、额外提取穿刺）、符文词条（解放符文）及技能标签/辅助类别逐一核对 9 项装备/符文基底与 76 项 1.0 技能/辅助宝石。",
+      "facts/1.0.0.5.3-1 · 复核全部 353 条基底 ID 与英文原文与 1.0.0.5.2-1 逐字节一致。"
     ],
     "origin": "agent",
     "basis": "official-terms",
