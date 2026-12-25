@@ -161,6 +161,8 @@ test('official tables: only the localized row whose English is the game English 
   const typo = '[Return|Returning] Projectile|Projectiles] cannot be copied.';
   assert.equal(markupProblem(typo), 'unmatched-bracket');
   assert.equal(markupProblem(typo, { allowMissingOpenBracket: true }), null);
+  assert.equal(markupProblem('[Two Words|Display] Projectile|Projectiles]', { allowMissingOpenBracket: true }), null);
+  assert.equal(markupProblem('[Two Words|Display]', { allowMissingOpenBracket: true }), null);
   assert.equal(markupProblem('[Projectile|Projectiles|投射物]', { allowMissingOpenBracket: true }), 'extra-separator');
   assert.equal(markupProblem('a ]b[', { allowMissingOpenBracket: true }), 'unmatched-bracket');
   const typoPkg = tablePackage({ tables: { ActiveSkills: { blazing_vortex: [typo, '[Return|返回]的[Projectile|投射物]无法被复制。'] } } });

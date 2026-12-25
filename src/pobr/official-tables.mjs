@@ -39,13 +39,41 @@ const han = text => /\p{Script=Han}/u.test(text);
 // problems too (the consumer would show "B|C").
 // For target English only, tolerate a single-word `Key|Display]` client typo where GGG omitted
 // the opening `[` (e.g. PoE2 1.0.1 `blazing_vortex`: `[Return|Returning] Projectile|Projectiles]`),
-// while keeping localized strings strictly validated.
+// while leaving intact `[...]` links (including multi-word keys like `[Two Words|Display]`)
+// untouched and keeping localized strings strictly validated.
 const MISSING_OPEN_LINK = /(^|[^[\]|A-Za-z0-9_])([A-Za-z][A-Za-z0-9_]*)\|([^[\]|<>{}\r\n]+)\]/gu;
 
+function normalizeMissingOpenLinks(text) {
+  let out = '';
+  let plainStart = 0;
+  let index = 0;
+  while (index < text.length) {
+    if (text[index] === '[') {
+      const close = text.indexOf(']', index + 1);
+      const nextOpen = text.indexOf('[', index + 1);
+      if (close < 0 || (nextOpen >= 0 && nextOpen < close)) {
+        return out + text.slice(plainStart);
+      }
+      out += text.slice(plainStart, index).replace(
+        MISSING_OPEN_LINK,
+        (_match, prefix, key, display) => `${prefix}[${key}|${display}]`,
+      );
+      out += text.slice(index, close + 1);
+      index = close + 1;
+      plainStart = index;
+    } else {
+      index++;
+    }
+  }
+  out += text.slice(plainStart).replace(
+    MISSING_OPEN_LINK,
+    (_match, prefix, key, display) => `${prefix}[${key}|${display}]`,
+  );
+  return out;
+}
+
 export function markupProblem(text, { allowMissingOpenBracket = false } = {}) {
-  const checked = allowMissingOpenBracket
-    ? text.replace(MISSING_OPEN_LINK, (_match, prefix, key, display) => `${prefix}[${key}|${display}]`)
-    : text;
+  const checked = allowMissingOpenBracket ? normalizeMissingOpenLinks(text) : text;
   let open = -1;
   for (let index = 0; index < checked.length; index++) {
     const character = checked[index];
@@ -265,11 +293,7 @@ const emptyCounts = () => ({ adopted: 0, shadowed: 0, 'not-in-game': 0, 'ambiguo
 // Display tables are not rendered by the CSD template engine. Keep explicit slot identities and
 // signs (including repeated slots), and don't accept an unsupported change in template syntax.
 function slotProblem(english, text) {
-  const normalizedEnglish = english.replace(
-    MISSING_OPEN_LINK,
-    (_match, prefix, key, display) => `${prefix}[${key}|${display}]`,
-  );
-  const en = displayTemplate(normalizedEnglish), localized = displayTemplate(text);
+  const en = displayTemplate(normalizeMissingOpenLinks(english)), localized = displayTemplate(text);
   if (!en.syntax_valid || !localized.syntax_valid) return 'unresolved-template-syntax';
   const slots = template => template.placeholders.map(({ index_raw, format_raw, sign_raw }) =>
     JSON.stringify([index_raw, format_raw, sign_raw])).sort();
