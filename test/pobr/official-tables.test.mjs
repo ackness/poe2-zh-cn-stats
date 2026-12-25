@@ -156,6 +156,20 @@ test('official tables: only the localized row whose English is the game English 
   assert.equal(markupProblem('a [] b'), 'empty-key');
   assert.equal(markupProblem('a [|b] c'), 'empty-key');
   assert.equal(markupProblem('[Flask|]'), null);
+  // Target English tolerates a missing opening `[` on a `Key|Display]` client typo (e.g. 1.0.1 blazing_vortex),
+  // while localized strings remain strict.
+  const typo = '[Return|Returning] Projectile|Projectiles] cannot be copied.';
+  assert.equal(markupProblem(typo), 'unmatched-bracket');
+  assert.equal(markupProblem(typo, { allowMissingOpenBracket: true }), null);
+  assert.equal(markupProblem('[Projectile|Projectiles|投射物]', { allowMissingOpenBracket: true }), 'extra-separator');
+  assert.equal(markupProblem('a ]b[', { allowMissingOpenBracket: true }), 'unmatched-bracket');
+  const typoPkg = tablePackage({ tables: { ActiveSkills: { blazing_vortex: [typo, '[Return|返回]的[Projectile|投射物]无法被复制。'] } } });
+  const typoPaired = pairOfficialTables(
+    [readOfficialTables(typoPkg.zip, typoPkg.spec, 'zh-CN')],
+    new Map([['ActiveSkills.Description', new Map([['blazing_vortex', typo]])]]),
+  );
+  assert.deepEqual(Object.fromEntries(typoPaired.scopes.get('ActiveSkills.Description')),
+    { blazing_vortex: [typo, '[Return|返回]的[Projectile|投射物]无法被复制。'] });
   const brokenEnglish = tablePackage({ tables: { GemEffects: { A: ['Supports [Fire|fire Skills ', '辅助[Fire|火焰]技能'] } } });
   assert.throws(() => pairOfficialTables([readOfficialTables(brokenEnglish.zip, brokenEnglish.spec, 'zh-CN')],
     new Map([['GemEffects.SupportText', new Map([['A', 'Supports [Fire|fire Skills ']])]])), /A has unmatched-bracket markup in its English/u);

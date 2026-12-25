@@ -166,9 +166,10 @@ function readNoLocaleTarget(spec, target, facts) {
     'facts: root manifest must pin facts/manifest.json and stat-descriptions/item-descriptions/{manifest,descriptions}.json');
   require(docs.gem_descriptions?._meta?.facts_manifest_sha256 === factsManifestSha,
     'target: overlay/gem_descriptions.json facts_manifest_sha256 differs from facts ZIP');
-  require(docs.minions?._meta?.target_fields?.facts_manifest_sha256 === factsManifestSha,
+  const actorFactsSha = doc => doc?._meta?.facts_manifest_sha256 ?? doc?._meta?.target_fields?.facts_manifest_sha256;
+  require(actorFactsSha(docs.minions) === factsManifestSha,
     'target: overlay/minions.json facts_manifest_sha256 differs from facts ZIP');
-  require(docs.spectres?._meta?.target_fields?.facts_manifest_sha256 === factsManifestSha,
+  require(actorFactsSha(docs.spectres) === factsManifestSha,
     'target: overlay/spectres.json facts_manifest_sha256 differs from facts ZIP');
   require(docs.stat_descriptions?._meta?.facts_manifest_sha256 === factsManifestSha,
     'target: overlay/stat_descriptions.json facts_manifest_sha256 differs from facts ZIP');
