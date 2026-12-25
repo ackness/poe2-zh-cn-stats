@@ -37,16 +37,52 @@ const han = text => /\p{Script=Han}/u.test(text);
 // shipping, a localized value that breaks them is not adopted.
 // Contract 1.3 allows exactly [A] and [A|B] with a non-empty key A, so [A|B|C], [] and [|B] are
 // problems too (the consumer would show "B|C").
-export function markupProblem(text) {
+// For target English only, tolerate a single-word `Key|Display]` client typo where GGG omitted
+// the opening `[` (e.g. PoE2 1.0.1 `blazing_vortex`: `[Return|Returning] Projectile|Projectiles]`),
+// while leaving intact `[...]` links (including multi-word keys like `[Two Words|Display]`)
+// untouched and keeping localized strings strictly validated.
+const MISSING_OPEN_LINK = /(^|[^[\]|A-Za-z0-9_])([A-Za-z][A-Za-z0-9_]*)\|([^[\]|<>{}\r\n]+)\]/gu;
+
+function normalizeMissingOpenLinks(text) {
+  let out = '';
+  let plainStart = 0;
+  let index = 0;
+  while (index < text.length) {
+    if (text[index] === '[') {
+      const close = text.indexOf(']', index + 1);
+      const nextOpen = text.indexOf('[', index + 1);
+      if (close < 0 || (nextOpen >= 0 && nextOpen < close)) {
+        return out + text.slice(plainStart);
+      }
+      out += text.slice(plainStart, index).replace(
+        MISSING_OPEN_LINK,
+        (_match, prefix, key, display) => `${prefix}[${key}|${display}]`,
+      );
+      out += text.slice(index, close + 1);
+      index = close + 1;
+      plainStart = index;
+    } else {
+      index++;
+    }
+  }
+  out += text.slice(plainStart).replace(
+    MISSING_OPEN_LINK,
+    (_match, prefix, key, display) => `${prefix}[${key}|${display}]`,
+  );
+  return out;
+}
+
+export function markupProblem(text, { allowMissingOpenBracket = false } = {}) {
+  const checked = allowMissingOpenBracket ? normalizeMissingOpenLinks(text) : text;
   let open = -1;
-  for (let index = 0; index < text.length; index++) {
-    const character = text[index];
+  for (let index = 0; index < checked.length; index++) {
+    const character = checked[index];
     if (character === '[') {
       if (open >= 0) return 'nested-bracket';
       open = index;
     } else if (character === ']') {
       if (open < 0) return 'unmatched-bracket';
-      const parts = text.slice(open + 1, index).split('|');
+      const parts = checked.slice(open + 1, index).split('|');
       if (parts.length > 2) return 'extra-separator';
       if (!parts[0]) return 'empty-key';
       open = -1;
@@ -257,7 +293,7 @@ const emptyCounts = () => ({ adopted: 0, shadowed: 0, 'not-in-game': 0, 'ambiguo
 // Display tables are not rendered by the CSD template engine. Keep explicit slot identities and
 // signs (including repeated slots), and don't accept an unsupported change in template syntax.
 function slotProblem(english, text) {
-  const en = displayTemplate(english), localized = displayTemplate(text);
+  const en = displayTemplate(normalizeMissingOpenLinks(english)), localized = displayTemplate(text);
   if (!en.syntax_valid || !localized.syntax_valid) return 'unresolved-template-syntax';
   const slots = template => template.placeholders.map(({ index_raw, format_raw, sign_raw }) =>
     JSON.stringify([index_raw, format_raw, sign_raw])).sort();
@@ -299,7 +335,7 @@ export function pairOfficialTables(sources, targets, { candidate = false } = {})
         else if (typeof text !== 'string' || !text.trim() || text === english) reason = 'untranslated';
         else if (!han(text)) reason = 'no-han';
         else {
-          const problem = markupProblem(english);
+          const problem = markupProblem(english, { allowMissingOpenBracket: true });
           if (!candidate) require(!problem, `official_tables: ${scope} ${id} has ${problem} markup in its English: ${JSON.stringify(english)}`);
           reason = problem ? 'broken-target-markup' : markupProblem(text) ? 'broken-markup' : candidate ? slotProblem(english, text) : null;
           if (!reason) {

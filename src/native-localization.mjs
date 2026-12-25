@@ -102,9 +102,9 @@ function validateDocument(document, identity, summary) {
     resource(name);
     fields(file, ['path', 'encoding', 'bytes', 'sha256', 'records', 'stat_index'], 'native file');
     require(file.path === name && file.encoding === 'BOM UTF-16LE' && integer(file.bytes) && file.bytes >= 2
-      && file.bytes <= 32 * 1024 * 1024 && digest(file.sha256) && Array.isArray(file.records)
+      && file.bytes <= 64 * 1024 * 1024 && digest(file.sha256) && Array.isArray(file.records)
       && object(file.stat_index) && same({ bytes: file.bytes, sha256: file.sha256 }, identity.raw_resources[name]), 'Invalid native file identity');
-    rawBytes += file.bytes; require(rawBytes <= 64 * 1024 * 1024, 'Native raw source exceeds producer byte limit');
+    rawBytes += file.bytes; require(rawBytes <= 128 * 1024 * 1024, 'Native raw source exceeds producer byte limit');
     const index = new Map();
     let offset = 2;
     for (let ri = 0; ri < file.records.length; ri++) {

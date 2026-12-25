@@ -115,7 +115,7 @@
   },
   "target_compiler": {
     "repository": "ackness/pobr",
-    "revision": "af6826e7d00dea0c8d7ea3da7cc3e4a28686747c",
+    "revision": "2de7953bca6590ed1ad3f913bdd78f76a70889b6",
     "crate": "pobr-pack",
     "rules_path": "rules"
   },
